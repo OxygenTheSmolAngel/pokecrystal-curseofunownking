@@ -1475,7 +1475,9 @@
 	const EVENT_PUZZLEREADY
 	const EVENT_ILEX_FOREST_EGG_ROOM
 	const EVENT_GOT_EGG_FROM_MAN
-; Unused: next 46 events
+	const EVENT_READ_VOLUME1
+	const EVENT_READ_VOLUME2
+; Unused: next 44 events
 
 	const_next 2048
 DEF NUM_EVENTS EQU const_value ; 800

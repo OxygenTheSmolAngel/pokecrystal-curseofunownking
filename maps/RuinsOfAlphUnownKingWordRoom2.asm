@@ -27,53 +27,13 @@ RuinsOfAlphUnownKingWordRoom2Tile:
 	end
 
 FoundCollectedTile2Text:
-	text "This god was"
-	line "once feared"
-	cont "in the past"
-	cont "despite his"
-	cont "calm nature."
+	text "If this beast"
+	line "awakens, he will"
+	cont "consume all."
 
-	para "But whenever he"
-	line "gets hungry, he"
-	cont "hunts down any"
-	cont "living being he"
-	cont "comes across."
-
-    para "He then kills and"
-    line "devours his prey"
-	cont "mercilessly."
-
-	para "He was given this"
-	line "trait to keep a"
-	cont "balance in the"
-	cont "population."
-	
-	para "But one day..."
-	line "He was feeling"
-	cont "neglected by the"
-	cont "four gods."
-	
-    para "He feels as if"
-	line "they treated him"
-	cont "as disposable"
-	cont "and worthless."
-
-	para "In a fit of rage,"
-	line "he planned to do"
-	cont "something to get"
-	cont "his revenge."
-	
-	para "He planned to"
-	line "exterminate the"
-	cont "human race and"
-	cont "leave Johto and"
-	cont "Kanto in ruin."
-
-	para "Through this"
-	line "rampage would he"
-	cont "hope to prove his"
-	cont "strenght to his"
-	cont "superiors."
+	para "No living being"
+	line "will be left"
+	cont "alive."
 	done
 
 TileNoRoom2:

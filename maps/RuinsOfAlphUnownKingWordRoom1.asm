@@ -27,45 +27,12 @@ RuinsOfAlphUnownKingWordRoom1Tile:
 	end
 
 FoundCollectedTileText:
-	text "Long ago, there"
-	line "were four gods"
-	cont "that created the"
-	cont "world we live in."
+	text "Beware of the"
+	line "hungry beast."
 
-	para "Three of those"
-	line "gods helped form"
-	cont "certain concepts."
-	
-	para "Those concepts"
-	line "were Time, Space,"
-	cont "and Antimatter."
-	
-    para "And then there's"
-    line "their creator, the"
-	cont "one who made"
-	cont "everything."
-
-	para "However, there"
-	line "was one god that"
-	cont "was forgotten."
-	
-	para "He who feeds on"
-	line "the flesh of any"
-	cont "living being."
-	
-	para "The fabled god of"
-	line "power and famine"
-	cont "that was lost to"
-	cont "time."
-	
-	para "This god was not"
-	line "as well known as"
-	cont "the others."
-	
-	para "He was only a"
-	line "rumor amongst"
-	cont "the residents"
-	cont "of Johto."
+	para "He will not"
+	line "spare anyone"
+	cont "he meets."
 	done
 
 TileNoRoom1:

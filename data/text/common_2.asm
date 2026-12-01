@@ -1570,6 +1570,196 @@ _OakText5::
 	line "#MON every day."
 	prompt
 
+RuinsOfAlphResearchCenterUnownKingVolume1Text::
+	text "Long ago, there"
+	line "were four gods"
+	cont "that created the"
+	cont "world we live in."
+
+	para "Three of those"
+	line "gods helped form"
+	cont "certain concepts."
+
+	para "Those concepts"
+	line "were Time, Space,"
+	cont "and Antimatter."
+
+	para "And then there"
+	line "was their"
+	cont "creator, who"
+	cont "is the one"
+	cont "who made"
+	cont "everything."
+
+	para "However, there"
+	line "was one god that"
+	cont "was forgotten."
+
+	para "He who feeds on"
+	line "the flesh of any"
+	cont "living being."
+
+	para "The fabled god of"
+	line "power and famine"
+	cont "that was lost to"
+	cont "time."
+
+	para "This god was not"
+	line "as well known as"
+	cont "the others."
+
+	para "He was only a"
+	line "rumor among"
+	cont "the residents"
+	cont "of Johto."
+
+	para "However, very"
+	line "few believed"
+	cont "in this god's"
+	cont "existence."
+
+	para "And those few"
+	line "worshipped and"
+	cont "cherished him"
+	cont "every day."
+
+	para "So at least he"
+	line "had his own"
+	cont "followers..."
+
+	para "END OF"
+	line "VOLUME 1"
+
+	para ""
+	done
+
+RuinsOfAlphResearchCenterUnownKingVolume2Text::
+	text "These followers"
+	line "saw a god who"
+	cont "provided power"
+	cont "and well-being"
+	cont "in exchange for"
+	cont "worship."
+
+	para "But to the rest"
+	line "of Johto, he was"
+	cont "feared despite"
+	cont "his calm nature."
+
+	para "Whenever he got"
+	line "hungry, he hunted"
+	cont "down any living"
+	cont "being he came"
+	cont "across."
+
+	para "He then killed"
+	line "and devoured his"
+	cont "prey mercilessly."
+
+	para "He was given this"
+	line "trait to keep a"
+	cont "balance in the"
+	cont "population."
+
+	para "But they saw a"
+	line "beast who would"
+	cont "feast on their"
+	cont "flesh if they"
+	cont "didn't worship"
+	cont "him."
+
+	para "One day, all of"
+	line "this neglect"
+	cont "from the people"
+	cont "of Johto and"
+	cont "even his fellow"
+	cont "gods fueled his"
+	cont "anger."
+
+	para "He felt as if"
+	line "they had treated"
+	cont "him as a"
+	cont "bloodthirsty"
+	cont "menace."
+
+	para "In a fit of rage,"
+	line "he planned to do"
+	cont "something to get"
+	cont "his revenge."
+
+	para "He planned to"
+	line "exterminate the"
+	cont "human race and"
+	cont "leave Johto and"
+	cont "Kanto in ruins."
+
+	para "Through this"
+	line "rampage, he hoped"
+	cont "to prove his"
+	cont "purpose to his"
+	cont "worshippers and"
+	cont "his superiors."
+
+	para "END OF"
+	line "VOLUME 2"
+
+	para ""
+	done
+
+RuinsOfAlphResearchCenterUnownKingVolume3Text::
+	text "And so, the great"
+	line "massacre has begun."
+
+	para "This god went around"
+	line "Johto, killing and"
+	cont "eating whoever"
+	cont "crossed his path."
+
+	para "It was a dark time"
+	line "for both the Johto"
+	cont "and Kanto regions."
+
+	para "But after days of"
+	line "calamity, he was"
+	cont "sealed away in the"
+	cont "Ruins of Alph..."
+
+	para "...Never to be"
+	line "seen again for"
+	cont "many, many years."
+
+	para "All while the"
+	line "world moved on"
+	cont "without him."
+
+	para "It was an unfair"
+	line "punishment for a"
+	cont "neglected deity"
+	cont "depicted as a"
+	cont "monster."
+
+	para "But soon, he"
+	line "will arise from"
+	cont "his millennia-"
+	cont "long slumber and"
+	cont "be set free from"
+	cont "his prison."
+
+	para "And when that"
+	line "happens..."
+
+	text "He will devour"
+	line "everything."
+
+	para "Until there is"
+	line "nothing left."
+
+	para "END OF"
+	line "FINAL VOLUME"
+
+	para "..."
+	done
+
 _CreditsText::
 	text "Pokémon: Curse of"
 	line "the Unown King GSC"
@@ -1653,7 +1843,6 @@ _CreditsText::
 	line "to me."
 
     prompt
-
 
 
 

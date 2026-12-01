@@ -216,14 +216,14 @@ RuinsOfAlphUnownKingChamberDescriptionText:
 RuinsOfAlphUnownKingChamberMissingTilesText:
 	text "It's a tile puzzle."
 
-	para "There seems to be"
+	para "There seem to be"
 	line "two missing tiles…"
 	done
 
 RuinsOfAlphUnownKingChamberMissingTilesAltText:
 	text "It's a tile puzzle."
 
-	para "There seems to be"
+	para "There seem to be"
 	line "two missing tiles…"
 	
 	para "SUSEJ places the"
@@ -247,43 +247,16 @@ BrokenSealText:
 	done
 
 PanelText:
-	text "After the great"
-	line "calamity, he was"
-	cont "sealed away in the"
-	cont "Ruins of Alph..."
+	text "You have allowed"
+	line "the Unown King to"
+	cont "awaken."
 
-	para "...Never to be"
-	line "seen again for"
-	cont "many, many years."
-
-	para "And so, he"
-	line "slumbered for"
-	cont "millions of"
-	cont "years."
-	
-	para "All while the"
-	line "world moved on"
-	cont "without him."
-	
-	para "It was an unfair"
-	line "punishment for a"
-	cont "neglected deity."
-	
-	para "But soon..."
-	line "When he rises"
-	cont "from his rest."
-	
-	para "When he is set"
-	line "free from his"
-	cont "prison..."
+	para "And with it?"
 	done
 
 FinalPanelSilentText:
-	text "He will devour"
-	line "everything."
-	
-	para "Until there is"
-	line "nothing left."
+	text "The end of all"
+	line "humanity."
 	done
 
 AlreadyBrokenSealText:

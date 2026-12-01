@@ -171,7 +171,103 @@ RuinsOfAlphResearchCenterPhoto: ; unreferenced
 	jumptext RuinsOfAlphResearchCenterProfSilktreePhotoText
 
 RuinsOfAlphResearchCenterBookshelf:
-	jumptext RuinsOfAlphResearchCenterAcademicBooksText
+	opentext
+	writetext RuinsOfAlphResearchCenterAcademicBooksText
+	waitbutton
+	checkevent EVENT_UNOWNKING_AWAKENING
+	iffalse .Done
+	pause 10
+	showemote EMOTE_SHOCK, PLAYER, 15
+	writetext RuinsOfAlphResearchCenterUnkiBookText
+	yesorno
+	iftrue .BookMenu
+	closetext
+	end
+
+.BookMenu:
+	checkevent EVENT_READ_VOLUME2
+	iftrue .AllVolumesAvailable
+	checkevent EVENT_READ_VOLUME1
+	iftrue .TwoVolumesAvailable
+	loadmenu .Volume1MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .ReadVolume1
+	sjump .Done
+
+.TwoVolumesAvailable:
+	loadmenu .Volume2MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .ReadVolume1
+	ifequal 2, .ReadVolume2
+	sjump .Done
+
+.AllVolumesAvailable:
+	loadmenu .Volume3MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .ReadVolume1
+	ifequal 2, .ReadVolume2
+	ifequal 3, .ReadVolume3
+	sjump .Done
+
+.ReadVolume1:
+	farwritetext RuinsOfAlphResearchCenterUnownKingVolume1Text
+	setevent EVENT_READ_VOLUME1
+	sjump .BookMenu
+
+.ReadVolume2:
+	farwritetext RuinsOfAlphResearchCenterUnownKingVolume2Text
+	setevent EVENT_READ_VOLUME2
+	sjump .BookMenu
+
+.ReadVolume3:
+	farwritetext RuinsOfAlphResearchCenterUnownKingVolume3Text
+	sjump .BookMenu
+
+.Done:
+	closetext
+	end
+
+.Volume1MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .Volume1MenuData
+	db 1 ; default option
+
+.Volume1MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 2 ; items
+	db "VOLUME 1@"
+	db "CANCEL@"
+
+.Volume2MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .Volume2MenuData
+	db 1 ; default option
+
+.Volume2MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 3 ; items
+	db "VOLUME 1@"
+	db "VOLUME 2@"
+	db "CANCEL@"
+
+.Volume3MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .Volume3MenuData
+	db 1 ; default option
+
+.Volume3MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "VOLUME 1@"
+	db "VOLUME 2@"
+	db "VOLUME 3@"
+	db "CANCEL@"
 
 RuinsOfAlphResearchCenterApproachesComputerMovement:
 	step UP
@@ -385,6 +481,21 @@ RuinsOfAlphResearchCenterAcademicBooksText:
 	para "Ancient Ruins…"
 	line "Mysteries of the"
 	cont "Ancients…"
+	done
+
+RuinsOfAlphResearchCenterUnkiBookText:
+	text "There seems to"
+	line "be a few books"
+	cont "here that catch"
+	cont "your attention."
+
+	para "All of them are"
+	line "titled:"
+
+	para "'The Legendary"
+	line "Unown King'"
+
+	para "Read?"
 	done
 
 RuinsOfAlphResearchCenter_MapEvents:
