@@ -351,18 +351,18 @@ UnkiSecretTalk:
 	
 	para "Screw this, I'm"
 	line "going back to"
-	line "my chamber."
+	cont "my chamber."
 	
 	para "My work here is"
 	line "already done."
 	
 	para "Plus, I've lost"
-	cont "motivation to."
+	line "motivation to."
 	cont "continue killing."
 	
 	para "Enjoy living in"
 	line "an empty region,"
-	cont "you fool."
+	cont "idiot."
 	done
 	
 OaksLab_MapEvents:

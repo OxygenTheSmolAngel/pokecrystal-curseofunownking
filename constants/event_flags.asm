@@ -1477,6 +1477,7 @@
 	const EVENT_GOT_EGG_FROM_MAN
 	const EVENT_READ_VOLUME1
 	const EVENT_READ_VOLUME2
+	const EVENT_TALKEDTOUNKI
 ; Unused: next 44 events
 
 	const_next 2048

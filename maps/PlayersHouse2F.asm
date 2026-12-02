@@ -141,6 +141,8 @@ PlayersHousePCScript:
     end
 
 BedtimeScript:
+    checkevent EVENT_UNOWNKING_AWAKENING
+	iftrue .GoToSanctuary
     opentext
     writetext PlayersBedText1
 	yesorno 
@@ -184,9 +186,35 @@ BedtimeScript:
     closetext
     end
 
+.GoToSanctuary
+    opentext
+    writetext PlayersBedText1Alt
+	yesorno 
+	iffalse .BedDoNothing
+	checkevent EVENT_TALKEDTOUNKI
+	iftrue .NoTimeToSleep
+	closetext
+    pause 15
+    refreshscreen
+    refreshmap
+    callasm SlowFadeOut
+    applymovement PLAYER, HideObjectMovement
+	pause 30
+	clearflag ENGINE_UNOWNKING_TRIGGER
+	playsound SFX_WARP_FROM
+	pause 30
+	warp SANCTUARY, 13, 48
+	end
+
 .BedDoNothing
     closetext
     end
+
+.NoTimeToSleep
+    writetext PlayersBedTextNoSleep
+	waitbutton
+	closetext
+	end
 
 ShowObjectMovement:
 	show_object
@@ -269,11 +297,21 @@ PlayersBedText1:
 	line "and go to sleep?"
 	done
 
+PlayersBedText1Alt:
+	text "This bed looks"
+	line "very comfy."
+
+	para "Go to sleep?"
+	done
+
 PlayersBedText2:
 	text "<PLAYER>'s party"
 	line "feels refreshed."
 	done
 
+PlayersBedTextNoSleep:
+	text "No time to sleep."
+	done
 
 PlayersHouse2F_MapEvents:
 	db 0, 0 ; filler

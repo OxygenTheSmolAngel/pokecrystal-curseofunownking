@@ -1024,6 +1024,9 @@ RuinsOfAlphUnownKingWordRoom1_Blocks:
 RuinsOfAlphUnownKingWordRoom2_Blocks:
 	INCBIN "maps/RuinsOfAlphUnownKingWordRoom2.blk"
 
+Sanctuary_Blocks:
+	INCBIN "maps/Sanctuary.blk"
+
 DragonShrine_Blocks:
 	INCBIN "maps/DragonShrine.blk"
 

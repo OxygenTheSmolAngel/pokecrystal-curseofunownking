@@ -157,6 +157,7 @@ ENDM
 	map_const RUINS_OF_ALPH_UNOWNKING_CHAMBER,             10, 20 ; 92
 	map_const RUINS_OF_ALPH_UNOWNKING_WORD_ROOM1,          10,  7 ; 93
 	map_const RUINS_OF_ALPH_UNOWNKING_WORD_ROOM2,          10,  7 ; 94
+	map_const SANCTUARY,                                   15, 27 ; 95
 	endgroup
 
 	newgroup ECRUTEAK                                             ;  4
