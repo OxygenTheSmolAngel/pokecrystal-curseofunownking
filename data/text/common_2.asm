@@ -1708,11 +1708,13 @@ RuinsOfAlphResearchCenterUnownKingVolume2Text::
 
 RuinsOfAlphResearchCenterUnownKingVolume3Text::
 	text "And so, the great"
-	line "massacre has begun."
+	line "massacre has"
+	cont "begun."
 
-	para "This god went around"
-	line "Johto, killing and"
-	cont "eating whoever"
+	para "This god went"
+	line "around Johto,"
+	cont "killing and"
+	cont "eating anyone who"
 	cont "crossed his path."
 
 	para "It was a dark time"
@@ -1748,7 +1750,7 @@ RuinsOfAlphResearchCenterUnownKingVolume3Text::
 	para "And when that"
 	line "happens..."
 
-	text "He will devour"
+	para "He will devour"
 	line "everything."
 
 	para "Until there is"
