@@ -160,7 +160,8 @@ EcruteakGroupSprites:
 	db SPRITE_COOLTRAINER_M
 	db SPRITE_BUG_CATCHER
 	db SPRITE_SUPER_NERD
-	; 8 of max 9 walking sprites
+	db SPRITE_TWIN
+	; 9 of max 9 walking sprites
 	db SPRITE_ROCK
 	db SPRITE_SUDOWOODO ; variable sprite: becomes SPRITE_SUDOWOODO and SPRITE_TWIN
 	db SPRITE_POKE_BALL
@@ -175,8 +176,9 @@ AzaleaGroupSprites:
 	db SPRITE_POKEFAN_M
 	db SPRITE_TEACHER
 	db SPRITE_ROCKET ; variable sprite: becomes SPRITE_ROCKET and SPRITE_RIVAL
+	db SPRITE_RIVAL
 	db SPRITE_LASS
-	; 6 of max 9 walking sprites
+	; 7 of max 9 walking sprites
 	db SPRITE_ROCK
 	db SPRITE_FRUIT_TREE
 	db SPRITE_SLOWPOKE

@@ -23,11 +23,15 @@ ElmsLab_MapScripts:
 ElmsLabMeetElmScene:
 	checkevent EVENT_UNOWNKING_AWAKENING
 	iftrue .EventDeactivated
+	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
+	iftrue .EventDeactivated
 	sdefer ElmsLabWalkUpToElmScript
 	end
 
 .EventDeactivated
-    end
+    setmapscene NEW_BARK_TOWN, SCENE_NEWBARKTOWN_NOOP
+	setscene SCENE_ELMSLAB_NOOP
+	end
 
 ElmsLabNoop1Scene:
 	end

@@ -481,6 +481,7 @@ InitializeEventsScript:
 	special CheckVanillaMode
 	iftrue .VanillaMode
 	setevent EVENT_UNOWNKING_ELMS_LAB_POKEBALL_HIDDEN
+	setevent EVENT_GOT_A_POKEMON_FROM_ELM
 	givemoney YOUR_MONEY, 100000
 	givemoney YOUR_MONEY, 100000
 	givemoney YOUR_MONEY, 100000
