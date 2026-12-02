@@ -177,6 +177,8 @@ for n, 1, BATTLETOWER_PARTY_LENGTH + 1
 sBTMonPrevPrevTrainer{d:n}:: db
 endr
 
+SECTION "Vanilla Mode Flag", SRAM[$bffe], BANK[1]
+sVanillaModeFlag:: ds 2
 
 ; The PC boxes will not fit into one SRAM bank,
 ; so they use multiple SECTIONs

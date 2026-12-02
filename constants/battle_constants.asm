@@ -103,6 +103,8 @@ DEF SPDSPCDV_SHINY EQU $AA
 	const BATTLETYPE_SUICUNE
 	const BATTLETYPE_UNOWNKING
 
+DEF BATTLE_ANIM_PARAM_SLOWPOKETAIL EQU $ff
+
 ; BattleVarPairs indexes (see home/battle_vars.asm)
 	const_def
 	const BATTLE_VARS_SUBSTATUS1

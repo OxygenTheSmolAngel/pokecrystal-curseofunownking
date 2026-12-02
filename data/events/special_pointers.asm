@@ -119,6 +119,7 @@ SpecialsPointers::
 	add_special PhotoStudio
 	add_special InitRoamMons
 	add_special FadeOutMusic
+	add_special CheckVanillaMode
 	add_special Diploma
 	add_special PrintDiploma
 
@@ -192,7 +193,7 @@ SpecialsPointers::
 	add_special SacrificeMewtwoScript
 	add_special SacrificeSuicuneScript
 ;
-	add_special ResetClockScript
+	add_special ResetClockAtBedtime
 	add_special SetCaughtMon
 	add_special SetSeenMon
 	add_special SetUncaughtMon

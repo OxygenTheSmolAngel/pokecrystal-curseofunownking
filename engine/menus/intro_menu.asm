@@ -61,18 +61,38 @@ Option:
 NewGame:
 	xor a
 	ld [wDebugFlags], a
+	farcall CheckVanillaMode
+	ld a, [wScriptVar]
+	and a
+	jr nz, .VanillaMode
 	call ResetWRAM
 	call NewGame_ClearTilemapEtc
 	call InitializeWorld
 	call InitializeParty
 	call InitializeBox
 	farcall _InitTime
+	jr .Continue
 
+.VanillaMode
+	call ResetWRAM
+	call NewGame_ClearTilemapEtc
+	call PlayerProfileSetup
+	call OakSpeech
+	call InitializeWorld
+	xor a
+	ld [wGameTimeHours], a
+	ld [wGameTimeHours + 1], a
+	ld [wGameTimeMinutes], a
+	ld [wGameTimeSeconds], a
+	ld a, SPAWN_VANILLA_HOME
+	jr .SetSpawnpoint
+
+.Continue
+	ld a, SPAWN_HOME
+.SetSpawnpoint
+	ld [wDefaultSpawnpoint], a
 	ld a, LANDMARK_NEW_BARK_TOWN
 	ld [wPrevLandmark], a
-
-	ld a, SPAWN_HOME
-	ld [wDefaultSpawnpoint], a
 
 	ld a, MAPSETUP_WARP
 	ldh [hMapEntryMethod], a
@@ -644,7 +664,7 @@ OakSpeech:
 	call RotateFourPalettesLeft
 	call ClearTilemap
 
-	ld de, MUSIC_NONE
+	ld de, MUSIC_ROUTE_30
 	call PlayMusic
 
 	call RotateFourPalettesRight

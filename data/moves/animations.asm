@@ -302,6 +302,7 @@ BattleAnim_SweetScent2:
 	anim_ret
 
 BattleAnim_ThrowPokeBall:
+	anim_if_param_equal BATTLE_ANIM_PARAM_SLOWPOKETAIL, .SlowpokeTail
 	anim_if_param_equal NO_ITEM, .TheTrainerBlockedTheBall
 	anim_if_param_equal MASTER_BALL, .MasterBall
 	anim_if_param_equal ULTRA_BALL, .UltraBall
@@ -318,6 +319,14 @@ BattleAnim_ThrowPokeBall:
 	anim_obj BATTLE_ANIM_OBJ_BALL_POOF, 136, 64, $10
 	anim_wait 16
 	anim_jump .Shake
+
+.SlowpokeTail:
+	anim_2gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj BATTLE_ANIM_OBJ_POKE_BALL, 68, 92, $40
+	anim_wait 36
+	anim_keepsprites
+	anim_ret
 
 .TheTrainerBlockedTheBall:
 	anim_2gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_HIT

@@ -1,8 +1,18 @@
 DEF TIMESET_UP_ARROW   EQU '♂' ; $ef
 DEF TIMESET_DOWN_ARROW EQU '♀' ; $f5
+DEF TIMESET_MODE_INTRO EQU 0
+DEF TIMESET_MODE_BEDTIME EQU 1
 
 InitClock:
+	ld a, TIMESET_MODE_INTRO
+	jr InitClockCommon
+
+InitClockAtBedtime:
+	ld a, TIMESET_MODE_BEDTIME
+
+InitClockCommon:
 ; Ask the player to set the time.
+	ld [wTimeSetBufferEnd - 1], a
 	ldh a, [hInMenu]
 	push af
 	ld a, $1
@@ -12,12 +22,27 @@ InitClock:
 	ld [wSpriteUpdatesEnabled], a
 	ld a, $10
 	ld [wMusicFade], a
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	ld a, LOW(MUSIC_NONE)
+	jr nz, .SetMusicFade
 	ld a, LOW(MUSIC_POST_CREDITS)
+.SetMusicFade
 	ld [wMusicFadeID], a
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	ld a, HIGH(MUSIC_NONE)
+	jr nz, .SetMusicFadeHigh
 	ld a, HIGH(MUSIC_POST_CREDITS)
+.SetMusicFadeHigh
 	ld [wMusicFadeID + 1], a
 	ld c, 8
 	call DelayFrames
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .SkipInitialPaletteRotation
+	call RotateFourPalettesLeft
+.SkipInitialPaletteRotation
 	call ClearTilemap
 	call ClearSprites
 	ld b, SCGB_DIPLOMA
@@ -40,27 +65,65 @@ InitClock:
 	call .ClearScreen
 	call WaitBGMap
 	call RotateFourPalettesRight
-	ld hl, OakTimeWokeUpText
-	call PrintText
 	ld hl, wTimeSetBuffer
-	ld bc, wTimeSetBufferEnd - wTimeSetBuffer
+	ld bc, wTimeSetBufferEnd - wTimeSetBuffer - 1
 	xor a
 	call ByteFill
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	ld hl, OakTimeWokeUpText
+	jr nz, .PrintOpeningText
+	ld hl, BedtimeClockIntroText
+.PrintOpeningText
+	call PrintText
 	ld a, 10 ; default hour = 10 AM
 	ld [wInitHourBuffer], a
 
 .loop
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
 	ld hl, OakTimeWhatTimeIsItText
+	jr nz, .PrintWhatTimeIsIt
+	ld hl, BedtimeWhatTimeIsItText
+.PrintWhatTimeIsIt
 	call PrintText
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeHourBox
+	hlcoord 3, 7
+	jr .DrawHourBox
+.BedtimeHourBox
 	hlcoord 3, 3
+.DrawHourBox
 	ld b, 2
 	ld c, 15
 	call Textbox
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeHourArrows
+	hlcoord 11, 7
+	jr .DrawHourArrows
+.BedtimeHourArrows
 	hlcoord 11, 3
+.DrawHourArrows
 	ld [hl], $1
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeHourDownArrow
+	hlcoord 11, 10
+	jr .DrawHourDownArrow
+.BedtimeHourDownArrow
 	hlcoord 11, 6
+.DrawHourDownArrow
 	ld [hl], $2
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeHourDigits
+	hlcoord 4, 9
+	jr .DrawHourDigits
+.BedtimeHourDigits
 	hlcoord 4, 5
+.DrawHourDigits
 	call DisplayHourOClock
 	ld c, 10
 	call DelayFrames
@@ -73,24 +136,62 @@ InitClock:
 	ld a, [wInitHourBuffer]
 	ld [wStringBuffer2 + 1], a
 	call .ClearScreen
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
 	ld hl, OakTimeWhatHoursText
+	jr nz, .PrintWhatHours
+	ld hl, BedtimeWhatHoursText
+.PrintWhatHours
 	call PrintText
 	call YesNoBox
 	jr nc, .HourIsSet
 	call .ClearScreen
-	jr .loop
+	jp .loop
 
 .HourIsSet:
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
 	ld hl, OakTimeHowManyMinutesText
+	jr nz, .PrintHowManyMinutes
+	ld hl, BedtimeHowManyMinutesText
+.PrintHowManyMinutes
 	call PrintText
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeMinutesBox
+	hlcoord 11, 7
+	jr .DrawMinutesBox
+.BedtimeMinutesBox
 	hlcoord 11, 3
+.DrawMinutesBox
 	lb bc, 2, 7
 	call Textbox
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeMinutesArrows
+	hlcoord 15, 7
+	jr .DrawMinutesArrows
+.BedtimeMinutesArrows
 	hlcoord 15, 3
+.DrawMinutesArrows
 	ld [hl], $1
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeMinutesDownArrow
+	hlcoord 15, 10
+	jr .DrawMinutesDownArrow
+.BedtimeMinutesDownArrow
 	hlcoord 15, 6
+.DrawMinutesDownArrow
 	ld [hl], $2
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeMinutesDigits
+	hlcoord 12, 9
+	jr .DrawMinutesDigits
+.BedtimeMinutesDigits
 	hlcoord 12, 5
+.DrawMinutesDigits
 	call DisplayMinutesWithMinString
 	ld c, 10
 	call DelayFrames
@@ -103,15 +204,34 @@ InitClock:
 	ld a, [wInitMinuteBuffer]
 	ld [wStringBuffer2 + 2], a
 	call .ClearScreen
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
 	ld hl, OakTimeWhoaMinutesText
+	jr nz, .PrintWhoaMinutes
+	ld hl, BedtimeWhoaMinutesText
+.PrintWhoaMinutes
 	call PrintText
 	call YesNoBox
 	jr nc, .MinutesAreSet
 	call .ClearScreen
-	jr .HourIsSet
+	jp .HourIsSet
 
 .MinutesAreSet:
 	call InitTimeOfDay
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	jr z, .BedtimeIsSet
+	ld hl, OakText_ResponseToSetTime
+	call PrintText
+	call WaitPressAorB_BlinkCursor
+	jr .ClockSetupComplete
+
+.BedtimeIsSet
+	ld hl, BedtimeSleepingText
+	call PrintText
+	call WaitPressAorB_BlinkCursor
+
+.ClockSetupComplete
 	pop af
 	ldh [hInMenu], a
 	ret
@@ -289,8 +409,16 @@ OakTimeWokeUpText:
 	text_far _OakTimeWokeUpText
 	text_end
 
+BedtimeClockIntroText:
+	text_far _BedtimeClockIntroText
+	text_end
+
 OakTimeWhatTimeIsItText:
 	text_far _OakTimeWhatTimeIsItText
+	text_end
+
+BedtimeWhatTimeIsItText:
+	text_far _BedtimeWhatTimeIsItText
 	text_end
 
 String_oclock:
@@ -309,8 +437,24 @@ OakTimeWhatHoursText:
 	text_far _OakTimeHoursQuestionMarkText
 	text_end
 
+BedtimeWhatHoursText:
+	text_far _BedtimeWhatHoursText
+	text_asm
+	hlcoord 1, 16
+	call DisplayHourOClock
+	ld hl, .BedtimeHoursQuestionMarkText
+	ret
+
+.BedtimeHoursQuestionMarkText:
+	text_far _BedtimeHoursQuestionMarkText
+	text_end
+
 OakTimeHowManyMinutesText:
 	text_far _OakTimeHowManyMinutesText
+	text_end
+
+BedtimeHowManyMinutesText:
+	text_far _BedtimeHowManyMinutesText
 	text_end
 
 String_min:
@@ -327,6 +471,64 @@ OakTimeWhoaMinutesText:
 
 .OakTimeMinutesQuestionMarkText:
 	text_far _OakTimeMinutesQuestionMarkText
+	text_end
+
+BedtimeWhoaMinutesText:
+	text_far _BedtimeWhoaMinutesText
+	text_asm
+	hlcoord 7, 14
+	call DisplayMinutesWithMinString
+	ld hl, .BedtimeMinutesQuestionMarkText
+	ret
+
+.BedtimeMinutesQuestionMarkText:
+	text_far _BedtimeMinutesQuestionMarkText
+	text_end
+
+OakText_ResponseToSetTime:
+	text_asm
+	decoord 1, 14
+	ld a, [wInitHourBuffer]
+	ld c, a
+	call PrintHour
+	ld [hl], ':'
+	inc hl
+	ld de, wInitMinuteBuffer
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	call PrintNum
+	ld b, h
+	ld c, l
+	ld a, [wInitHourBuffer]
+	cp MORN_HOUR
+	jr c, .nite
+	cp DAY_HOUR + 1
+	jr c, .morn
+	cp NITE_HOUR
+	jr c, .day
+.nite
+	ld hl, OakTimeSoDarkText
+	ret
+.morn
+	ld hl, OakTimeOversleptText
+	ret
+.day
+	ld hl, OakTimeYikesText
+	ret
+
+OakTimeOversleptText:
+	text_far _OakTimeOversleptText
+	text_end
+
+OakTimeYikesText:
+	text_far _OakTimeYikesText
+	text_end
+
+OakTimeSoDarkText:
+	text_far _OakTimeSoDarkText
+	text_end
+
+BedtimeSleepingText:
+	text_far _SleepingText
 	text_end
 
 TimeSetBackgroundGFX:
@@ -387,13 +589,7 @@ SetDayOfWeek:
 	call LoadStandardFont
 	pop af
 	ldh [hInMenu], a
-	ld hl, .TimeToSleepText
-	call PrintText
 	ret
-
-.TimeToSleepText:
-	text_far _SleepingText
-	text_end
 
 .GetJoypadAction:
 	ldh a, [hJoyPressed]

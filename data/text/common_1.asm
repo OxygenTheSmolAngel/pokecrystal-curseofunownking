@@ -154,18 +154,37 @@ _CardFolderOpenText::
 	text_end
 
 _OakTimeWokeUpText::
+	text "<……><……><……><……><……><……>"
+	line "<……><……><……><……><……><……>"
+
+	para "Zzz… Hm? Wha…?"
+	line "You woke me up!"
+
+	para "Will you check the"
+	line "clock for me?"
+	prompt
+
+_BedtimeClockIntroText::
 	text "It's time to set"
 	line "up the alarm"
 	cont "clock."
 	prompt
 
 _OakTimeWhatTimeIsItText::
-	text "First of all, "
-	line "set the time."
+	text "What time is it?"
+	done
+
+_BedtimeWhatTimeIsItText::
+	text "What time should"
+	line "you wake up?"
 	done
 
 _OakTimeWhatHoursText::
-	text "Sleep until"
+	text "What?@"
+	text_end
+
+_BedtimeWhatHoursText::
+	text "Wake up at"
 	line "@"
 	text_end
 
@@ -173,15 +192,32 @@ _OakTimeHoursQuestionMarkText::
 	text "?"
 	done
 
+_BedtimeHoursQuestionMarkText::
+	text "?"
+	done
+
 _OakTimeHowManyMinutesText::
 	text "How many minutes?"
 	done
 
+_BedtimeHowManyMinutesText::
+	text "How many minutes"
+	line "until the alarm?"
+	done
+
 _OakTimeWhoaMinutesText::
-	text "@"
+	text "Whoa!@"
+	text_end
+
+_BedtimeWhoaMinutesText::
+	text "Alarm in @"
 	text_end
 
 _OakTimeMinutesQuestionMarkText::
+	text "?"
+	done
+
+_BedtimeMinutesQuestionMarkText::
 	text "?"
 	done
 

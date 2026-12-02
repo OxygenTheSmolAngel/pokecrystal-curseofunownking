@@ -123,6 +123,8 @@ RuinsOfAlphUnownKingChamberPuzzle:
     end
 
 RuinsOfAlphUnownKingScript:
+	checkevent EVENT_VANILLA_MODE
+	iftrue .VanillaMode
 	special FadeOutMusic
 	pause 30
 	opentext
@@ -143,7 +145,8 @@ RuinsOfAlphUnownKingScript:
 	writetext UnkiFlee
 	waitbutton
 	closetext
-    setevent EVENT_UNOWNKING_AWAKENING
+	setevent EVENT_UNOWNKING_AWAKENING
+	setevent EVENT_UNOWNKING_RUINS_KING_HIDDEN
     setevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
     setevent EVENT_GUIDE_GENT_IN_HIS_HOUSE
     setevent EVENT_ELMS_AIDE_IN_LAB
@@ -168,6 +171,8 @@ RuinsOfAlphUnownKingScript:
 	closetext
 	pause 10
     wildoff
+	end
+.VanillaMode
 	end
 
 WanderingUnownScript:
@@ -299,7 +304,7 @@ RuinsOfAlphUnownKingChamber_MapEvents:
 	bg_event 10, 20, BGEVENT_UP, RuinsOfAlphUnownKingChamberDescriptionSign
 
 	def_object_events
-    object_event  9,  9, SPRITE_UNKI, SPRITEMOVEDATA_UNKI_BLINK, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphUnownKingScript, EVENT_UNOWNKING_AWAKENING
+    object_event  9,  9, SPRITE_UNKI, SPRITEMOVEDATA_UNKI_BLINK, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphUnownKingScript, EVENT_UNOWNKING_RUINS_KING_HIDDEN
 	object_event  4,  5, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WanderingUnownScript, EVENT_UNOWNKING_AWAKENING
 	object_event 13,  2, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WanderingUnownScript, EVENT_UNOWNKING_AWAKENING
 	object_event 11, 14, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WanderingUnownScript, EVENT_UNOWNKING_AWAKENING

@@ -456,6 +456,25 @@ FadeOutMusic:
 	ld [wMusicFade], a
 	ret
 
+CheckVanillaMode:
+	ld a, BANK(sVanillaModeFlag)
+	call OpenSRAM
+	ld a, [sVanillaModeFlag]
+	cp VANILLA_MODE_MAGIC_1
+	jr nz, .disabled
+	ld a, [sVanillaModeFlag + 1]
+	cp VANILLA_MODE_MAGIC_2
+	ld a, FALSE
+	jr nz, .done
+	ld a, TRUE
+	jr .done
+.disabled
+	ld a, FALSE
+.done
+	ld [wScriptVar], a
+	call CloseSRAM
+	ret
+
 Diploma:
 	call FadeToMenu
 	farcall _Diploma
@@ -560,8 +579,8 @@ SacrificeSuicuneScript:
 	callfar RemoveMonFromPartyOrBoxAlt
 	ret
 
-ResetClockScript:
-	farcall InitClock
+ResetClockAtBedtime:
+	farcall InitClockAtBedtime
 	ret
 
 SetCaughtMon:

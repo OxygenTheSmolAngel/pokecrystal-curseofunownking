@@ -104,6 +104,8 @@ UnownKingEncounterScript:
 	loadwildmon UNOWNKING, 100
 	startbattle
 	reloadmapafterbattle
+	checkevent EVENT_UNOWNKING_SLOWPOKETAIL
+	iftrue .SlowpokeTailEnding
 	opentext
 	cry UNOWNKING
    	writetext UnkiSecretTalk
@@ -123,7 +125,40 @@ UnownKingEncounterScript:
 	pause 30
 	callasm .DeleteSaveSecret
 	pause 10
+	end
 
+.SlowpokeTailEnding:
+	opentext
+	cry UNOWNKING
+	writetext UnkiSecretTalk
+	waitbutton
+	closetext
+	callasm .VanillaModeCredits
+	end
+
+.VanillaModeCredits:
+	farcall RedCredits
+	for x, NUM_SRAM_BANKS
+	ld a, x
+	call .VanillaModeClearBank
+endr
+	ld a, BANK(sVanillaModeFlag)
+	call OpenSRAM
+	ld a, VANILLA_MODE_MAGIC_1
+	ld [sVanillaModeFlag], a
+	ld a, VANILLA_MODE_MAGIC_2
+	ld [sVanillaModeFlag + 1], a
+	call CloseSRAM
+	jp Reset
+
+.VanillaModeClearBank:
+	call OpenSRAM
+	ld hl, STARTOF(SRAM)
+	ld bc, SIZEOF(SRAM)
+	xor a
+	call ByteFill
+	call CloseSRAM
+	ret
 
 .DeleteSaveSecret:
 	for x, NUM_SRAM_BANKS

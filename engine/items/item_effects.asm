@@ -116,7 +116,7 @@ ItemEffects:
 	dw NoEffect            ; ITEM_64
 	dw NoEffect            ; PNK_APRICORN
 	dw NoEffect            ; BLACKGLASSES
-	dw NoEffect            ; SLOWPOKETAIL
+	dw SlowpokeTailEffect  ; SLOWPOKETAIL
 	dw NoEffect            ; PINK_BOW
 	dw NoEffect            ; STICK
 	dw NoEffect            ; SMOKE_BALL
@@ -2550,6 +2550,63 @@ OpenBox:
 
 NoEffect:
 	jp IsntTheTimeMessage
+
+SlowpokeTailEffect:
+	ld a, [wBattleType]
+	cp BATTLETYPE_UNOWNKING
+	jr nz, .no_effect
+	ld a, [wPartyCount]
+	cp 3
+	jr nz, .no_effect
+	ld a, [wBattleMonSpecies]
+	cp GOLD
+	jr nz, .no_effect
+
+	call ReturnToBattle_UseBall
+	ld hl, ItemUsedText
+	call PrintText
+	ld de, ANIM_THROW_POKE_BALL
+	ld a, e
+	ld [wFXAnimID], a
+	ld a, d
+	ld [wFXAnimID + 1], a
+	ld a, BATTLE_ANIM_PARAM_SLOWPOKETAIL
+	ld [wBattleAnimParam], a
+	xor a
+	ld [wWildMon], a
+	ldh [hBattleTurn], a
+	ld [wThrownBallWobbleCount], a
+	ld [wBattleAfterAnim], a
+	predef PlayBattleAnim
+	ld a, LOW(MUSIC_NONE)
+	ld [wMusicFadeID], a
+	ld a, HIGH(MUSIC_NONE)
+	ld [wMusicFadeID + 1], a
+	ld a, 2
+	ld [wMusicFade], a
+	ld c, 45
+	call DelayFrames
+	ld a, [wEnemyMonSpecies]
+	call PlayStereoCry
+	ld hl, SlowpokeTailHitUnownKingText
+	call PrintText
+	ld de, EVENT_UNOWNKING_SLOWPOKETAIL
+	ld b, SET_FLAG
+	call EventFlagAction
+	ld a, [wBattleResult]
+	and BATTLERESULT_BITMASK
+	ld [wBattleResult], a ; WIN, so reloadmapafterbattle doesn't trigger a whiteout
+	ld a, 1
+	ld [wBattleEnded], a
+	jp UseDisposableItem
+
+.no_effect
+	jp NoEffect
+
+SlowpokeTailHitUnownKingText:
+	text "The UNOWN KING"
+	line "was distracted!"
+	prompt
 
 EggEffect:
 	ld hl, EggUsedText

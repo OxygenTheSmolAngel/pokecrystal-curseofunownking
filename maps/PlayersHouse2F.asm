@@ -83,8 +83,11 @@ PlayersHouseBookshelfScript:
 	jumpstd PictureBookshelfScript
 
 PlayersHousePCScript:
+	checkevent EVENT_VANILLA_MODE
+	iftrue .VanillaPC
 	checkevent EVENT_UNOWNKING_AWAKENING
 	iftrue .BrokenPlayerPC
+.VanillaPC
 	opentext
 	special PlayersHousePC
 	iftrue .Warp
@@ -142,7 +145,29 @@ PlayersHousePCScript:
 
 BedtimeScript:
     checkevent EVENT_UNOWNKING_AWAKENING
-	iftrue .GoToSanctuary
+	iffalse .NormalBedtime
+    opentext
+    writetext PlayersBedText1Alt
+	yesorno 
+	iffalse .BedDoNothing
+	checkevent EVENT_TALKEDTOUNKI
+	iftrue .NoTimeToSleep
+	closetext
+    pause 15
+	giveitem SLOWPOKETAIL
+    refreshscreen
+    refreshmap
+    callasm SlowFadeOut
+    applymovement PLAYER, HideObjectMovement
+	pause 30
+	clearflag ENGINE_UNOWNKING_TRIGGER
+	playsound SFX_WARP_FROM
+	pause 30
+	warp SANCTUARY, 13, 48
+	end
+
+
+.NormalBedtime
     opentext
     writetext PlayersBedText1
 	yesorno 
@@ -153,8 +178,7 @@ BedtimeScript:
     refreshmap
     callasm SlowFadeOut
     applymovement PLAYER, HideObjectMovement
-    special ResetClockScript
-    special SetDayOfWeek
+    special ResetClockAtBedtime
     special FadeOutMusic
     pause 20
     playmusic MUSIC_HEAL
@@ -186,26 +210,6 @@ BedtimeScript:
     closetext
     end
 
-.GoToSanctuary
-    opentext
-    writetext PlayersBedText1Alt
-	yesorno 
-	iffalse .BedDoNothing
-	checkevent EVENT_TALKEDTOUNKI
-	iftrue .NoTimeToSleep
-	closetext
-    pause 15
-    refreshscreen
-    refreshmap
-    callasm SlowFadeOut
-    applymovement PLAYER, HideObjectMovement
-	pause 30
-	clearflag ENGINE_UNOWNKING_TRIGGER
-	playsound SFX_WARP_FROM
-	pause 30
-	warp SANCTUARY, 13, 48
-	end
-
 .BedDoNothing
     closetext
     end
@@ -214,6 +218,8 @@ BedtimeScript:
     writetext PlayersBedTextNoSleep
 	waitbutton
 	closetext
+	end
+.VanillaMode
 	end
 
 ShowObjectMovement:

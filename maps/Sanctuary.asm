@@ -16,6 +16,8 @@ SanctuaryUnownScript:
 	end
 
 SanctuaryUnownKingScript:
+	checkevent EVENT_VANILLA_MODE
+	iftrue .VanillaMode
 	opentext
 	cry UNOWNKING
    	writetext UnkiSanctuaryTalk
@@ -52,6 +54,8 @@ SanctuaryUnownKingScript:
 	setevent EVENT_TALKEDTOUNKI
 	setflag ENGINE_UNOWNKING_TRIGGER
 	warp PLAYERS_HOUSE_2F, 1, 4
+	end
+.VanillaMode
 	end
 
 SlowFadeOut2:
@@ -125,9 +129,10 @@ UnkiSanctuaryTalk2:
 	line "gonna let you in"
 	cont "on a secret."
 	
-	para "...I absolutely"
-	line "LOVE Slowpoke"
-	cont "Tail!"
+	para "...I really,"
+	line "really, really,"
+	cont "REALLY love"
+	cont "SLOWPOKETAIL!"
 	
 	para "I was given one"
 	line "as an offering,"

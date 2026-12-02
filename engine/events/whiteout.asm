@@ -129,9 +129,15 @@ GetWhiteoutSpawn:
 	farcall IsSpawnPoint
 	ld a, c
 	jr c, .yes
-	xor a ; SPAWN_HOME
-
+	ld de, EVENT_VANILLA_MODE
+	ld b, CHECK_FLAG
+	call EventFlagAction
+	ld a, c
+	and a
+	ld a, SPAWN_HOME
+	jr z, .set_spawn
+	ld a, SPAWN_VANILLA_HOME
+.set_spawn
 .yes
 	ld [wDefaultSpawnpoint], a
 	ret
-
