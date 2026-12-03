@@ -74,6 +74,7 @@ SaffronGroupSprites:
 	db SPRITE_ROCKET
 	db SPRITE_MISTY
 	; max 9 of 9 walking sprites
+	db SPRITE_BIRD
 	db SPRITE_POKE_BALL
 	db SPRITE_SLOWPOKE
 	db 0 ; end
@@ -94,16 +95,36 @@ CeladonGroupSprites:
 
 ; Route11, Route12 and Route13 are connected
 VermilionGroupSprites:
-    db SPRITE_ROCK
+    db SPRITE_POKEFAN_M
+	db SPRITE_GRAMPS
+	db SPRITE_YOUNGSTER
+	db SPRITE_FISHER
+	db SPRITE_TEACHER
+	db SPRITE_SUPER_NERD
+	db SPRITE_BIKER
+	; 7 of max 9 walking sprites
+	db SPRITE_ROCK
+	db SPRITE_BIG_SNORLAX
+	db SPRITE_MACHOP
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
-db 0 ; end
+	db 0 ; end
 ; Route6, Route11, VermilionCity
 LavenderGroupSprites:
-    db SPRITE_ROCK
+    db SPRITE_POKEFAN_M
+	db SPRITE_GRAMPS
+	db SPRITE_YOUNGSTER
+	db SPRITE_FISHER
+	db SPRITE_TEACHER
+	db SPRITE_SUPER_NERD
+	db SPRITE_BIKER
+	; 7 of max 9 walking sprites
+	db SPRITE_ROCK
+	db SPRITE_BIG_SNORLAX
+	db SPRITE_MACHOP
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
-db 0 ; end
+	db 0 ; end
 ; Route8, Route12, Route10South, LavenderTown
 FuchsiaGroupSprites:
 ; Route13, Route14, Route15, Route18, FuchsiaCity
@@ -213,7 +234,8 @@ CianwoodGroupSprites:
 	db SPRITE_SAILOR
 	db SPRITE_POKEFAN_F
 	db SPRITE_SUPER_NERD
-	; 8 of max 9 walking sprites
+	db SPRITE_RIVAL
+	; 9 of max 9 walking sprites
 	db SPRITE_TAUROS
 	db SPRITE_FRUIT_TREE
 	db SPRITE_ROCK

@@ -100,7 +100,7 @@ PlayersHousePCScript:
     checkevent EVENT_BROKEN_PC
     iftrue .PCAlreadyBroken
     opentext
-    playsound SFX_BOOT_PC 
+    playsound SFX_BOOT_PC
     writetext PlayersPCTurnOnAltText
     waitbutton
     closetext
@@ -148,7 +148,7 @@ BedtimeScript:
 	iffalse .NormalBedtime
     opentext
     writetext PlayersBedText1Alt
-	yesorno 
+	yesorno
 	iffalse .BedDoNothing
 	checkevent EVENT_TALKEDTOUNKI
 	iftrue .NoTimeToSleep
@@ -166,11 +166,10 @@ BedtimeScript:
 	warp SANCTUARY, 13, 48
 	end
 
-
 .NormalBedtime
     opentext
     writetext PlayersBedText1
-	yesorno 
+	yesorno
 	iffalse .BedDoNothing
 	closetext
     pause 15

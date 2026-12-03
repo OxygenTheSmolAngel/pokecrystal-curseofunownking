@@ -18,7 +18,7 @@ _RuinsOfAlphResearchCenterFossilsIntroText::
 	para "I've ordered this"
 	line "from someone who"
 	cont "used to work at"
-	cont "Cinnabar Lab in."
+	cont "Cinnabar Lab in"
 	cont "the past."
 
 	para "If you have a"

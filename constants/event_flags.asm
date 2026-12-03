@@ -1496,7 +1496,9 @@
 	const EVENT_BLAINE_ARTICUNO_BANTER1
 	const EVENT_BLAINE_ARTICUNO_BANTER2
 	const EVENT_BLAINE_ARTICUNO_BANTER3
-; Unused: next 27 events
+	const EVENT_BEAT_MEW
+	const EVENT_MEW_CAUGHT
+; Unused: next 25 events
 
 	const_next 2048
 DEF NUM_EVENTS EQU const_value ; 800

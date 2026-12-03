@@ -72,8 +72,6 @@ Kurt1:
 	iffalse .NoRoomForBall
 	setevent EVENT_KURT_GAVE_YOU_LURE_BALL
 .GotLureBall:
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue .WaitForApricorns
 	checkevent EVENT_GAVE_KURT_RED_APRICORN
 	iftrue .GiveLevelBall
 	checkevent EVENT_GAVE_KURT_BLU_APRICORN
@@ -167,11 +165,16 @@ Kurt1:
 
 .GaveKurtApricorns:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	setflag ENGINE_KURT_MAKING_BALLS
-.WaitForApricorns:
-	writetext KurtsHouseKurtItWillTakeADayText
+	writetext KurtsHouseKurtGetStartedText
 	waitbutton
 	closetext
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	playsound SFX_WARP_TO
+	waitsfx
+	pause 35
+	special FadeInFromBlack
+	sjump Kurt1
 	end
 
 .Cancel:
@@ -269,8 +272,20 @@ Kurt1:
 	closetext
 	setevent EVENT_GAVE_GS_BALL_TO_KURT
 	takeitem GS_BALL
-	setflag ENGINE_KURT_MAKING_BALLS
-	end
+	pause 10
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	pause 15
+	opentext
+	writetext KurtsHouseKurtAhHaISeeText
+	waitbutton
+	closetext
+	playsound SFX_WARP_TO
+	waitsfx
+	pause 35
+	special FadeInFromBlack
+	opentext
+	sjump .NotMakingBalls
 
 .GaveGSBallToKurt:
 	checkflag ENGINE_KURT_MAKING_BALLS
@@ -448,6 +463,14 @@ KurtsHouseKurtGoAroundPlayerThenExitHouseMovement:
 	big_step DOWN
 	step_end
 
+
+KurtsHouseKurtGetStartedText:
+	text "Kurt: I'll get"
+	line "started right now!"
+	done
+
+
+
 KurtsHouseKurtMakingBallsMustWaitText:
 	text "Hm? Who are you?"
 
@@ -528,14 +551,6 @@ KurtsHouseKurtAskYouHaveAnApricornText:
 	line "into a BALL."
 	done
 
-KurtsHouseKurtItWillTakeADayText:
-	text "KURT: It'll take a"
-	line "day to make you a"
-
-	para "BALL. Come back"
-	line "for it later."
-	done
-
 KurtsHouseKurtThatsALetdownText:
 	text "KURT: Oh…"
 	line "That's a letdown."
@@ -582,6 +597,9 @@ KurtsHouseKurtWhatIsThatText:
 
 	para "Let me check it"
 	line "for you."
+
+	para "This should not"
+	line "take long."
 	done
 
 KurtsHouseKurtImCheckingItNowText:
@@ -595,11 +613,16 @@ KurtsHouseKurtAhHaISeeText:
 	done
 
 KurtsHouseKurtThisBallStartedToShakeText:
-	text "<PLAYER>!"
+	text "Apologies for the"
+	line "wait, <PLAYER>."
 
-	para "This BALL started"
-	line "to shake while I"
-	cont "was checking it."
+	para "Right now, this"
+	line "BALL is acting"
+	cont "strange!"
+
+	para "It started to"
+	line "shake while I was"
+	cont "checking it."
 
 	para "There must be"
 	line "something to this!"

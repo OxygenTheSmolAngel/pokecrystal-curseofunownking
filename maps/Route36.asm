@@ -477,7 +477,7 @@ FloriaAccompanyText:
 FloriaAccompanyDeclineText:
 	text "Alright, your"
 	line "loss."
-	
+
 	para "See ya!"
 	done
 
