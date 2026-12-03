@@ -757,6 +757,12 @@ HandleEncore:
 	jp StdBattleTextbox
 
 TryEnemyFlee:
+	ld a, [wBattleType]
+	cp BATTLETYPE_CELEBI
+	jr z, .Stay
+	cp BATTLETYPE_LEGENDARY
+	jr z, .Stay
+
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .Stay
@@ -3753,6 +3759,8 @@ TryToRunAwayFromBattle:
 	cp BATTLETYPE_TRAP
 	jp z, .cant_escape
 	cp BATTLETYPE_CELEBI
+	jp z, .cant_escape
+	cp BATTLETYPE_LEGENDARY
 	jp z, .cant_escape
 	cp BATTLETYPE_FORCESHINY
 	jp z, .cant_escape
@@ -9205,6 +9213,8 @@ BattleStartMessage:
 	jr z, .PrintBattleStartText
 	ld hl, WildCelebiAppearedText
 	cp BATTLETYPE_CELEBI
+	jr z, .PrintBattleStartText
+	cp BATTLETYPE_LEGENDARY
 	jr z, .PrintBattleStartText
 	ld hl, WildUnownKingAppearedText
 	cp BATTLETYPE_UNOWNKING

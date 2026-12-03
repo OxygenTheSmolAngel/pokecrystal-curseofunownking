@@ -155,6 +155,7 @@ SECTION "Extra Songs 3", ROMX
 INCLUDE "audio/music/unownkingbattle.asm"
 INCLUDE "audio/music/ruinsofalphinteriorslow.asm"
 INCLUDE "audio/music/man.asm"
+INCLUDE "audio/music/wildbattlelegendary.asm"
 
 SECTION "Sound Effects", ROMX
 

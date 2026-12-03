@@ -22,7 +22,7 @@ Oak:
 	faceplayer
 	opentext
 	checkevent EVENT_OPENED_MT_SILVER
-	iftrue .CheckPokedex
+	iftrue .CheckBadges
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
 	iftrue .CheckBadges
 	writetext OakWelcomeKantoText
@@ -44,9 +44,20 @@ Oak:
 	end
 
 .OpenMtSilver:
+	checkevent EVENT_OPENED_MT_SILVER
+	iftrue .UnlockLegendaryBirds
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
+	jr .UnlockLegendaryBirds
+
+.UnlockLegendaryBirds:
+	checkevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	iftrue .CheckPokedex
+	setevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	clearevent EVENT_ARTICUNO_HIDDEN
+	clearevent EVENT_ZAPDOS_HIDDEN
+	clearevent EVENT_MOLTRES_HIDDEN
 	sjump .CheckPokedex
 
 .Complain:
@@ -243,6 +254,43 @@ OakOpenMtSilverText:
 
 	para "reach MT.SILVER"
 	line "from there."
+
+	para "And if you can,"
+	line "could you help"
+	cont "me out?"
+
+	para "Recently, there"
+	line "have been"
+	cont "sightings of"
+	cont "legendary #MON!"
+
+	para "One was headed to"
+	line "the Power Plant"
+	cont "in ROUTE 10;"
+
+	para "Another resides"
+	line "inside Blaine's"
+	cont "gym;"
+
+    para "And the third one"
+	line "was flying"
+	cont "towards"
+	cont "MT.SILVER."
+
+	para "These occurences"
+	line "are very rare to"
+	cont "see."
+
+	para "<PLAYER>, I will"
+	line "leave it for you"
+	cont "to investigate."
+
+	para "This could be"
+	line "great for your"
+	cont "POKEDEX."
+
+	para "...Speaking of"
+	line "which..."
 	done
 
 OakNoKantoBadgesText:

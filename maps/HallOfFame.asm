@@ -42,6 +42,39 @@ HallOfFameEnterScript:
 	iftrue .SkipPhoneCall
 	specialphonecall SPECIALCALL_SSTICKET
 .SkipPhoneCall:
+	checkevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	iffalse .SkipLegendaryBirdReset
+	checkevent EVENT_ARTICUNO_CAUGHT
+	iftrue .ArticunoCaught
+	checkevent EVENT_ARTICUNO_ENCOUNTER_STARTED
+	iffalse .ArticunoResetDone
+	clearevent EVENT_ARTICUNO_ENCOUNTER_STARTED
+	clearevent EVENT_ARTICUNO_HIDDEN
+	sjump .ArticunoResetDone
+.ArticunoCaught:
+	clearevent EVENT_ARTICUNO_ENCOUNTER_STARTED
+.ArticunoResetDone:
+	checkevent EVENT_ZAPDOS_CAUGHT
+	iftrue .ZapdosCaught
+	checkevent EVENT_ZAPDOS_ENCOUNTER_STARTED
+	iffalse .ZapdosResetDone
+	clearevent EVENT_ZAPDOS_ENCOUNTER_STARTED
+	clearevent EVENT_ZAPDOS_HIDDEN
+	sjump .ZapdosResetDone
+.ZapdosCaught:
+	clearevent EVENT_ZAPDOS_ENCOUNTER_STARTED
+.ZapdosResetDone:
+	checkevent EVENT_MOLTRES_CAUGHT
+	iftrue .MoltresCaught
+	checkevent EVENT_MOLTRES_ENCOUNTER_STARTED
+	iffalse .MoltresResetDone
+	clearevent EVENT_MOLTRES_ENCOUNTER_STARTED
+	clearevent EVENT_MOLTRES_HIDDEN
+	sjump .MoltresResetDone
+.MoltresCaught:
+	clearevent EVENT_MOLTRES_ENCOUNTER_STARTED
+.MoltresResetDone:
+.SkipLegendaryBirdReset:
 	halloffame
 	end
 

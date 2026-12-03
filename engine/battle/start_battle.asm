@@ -75,6 +75,11 @@ PlayBattleMusic:
 	ld de, MUSIC_SUICUNE_BATTLE
 	jp z, .done
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_LEGENDARY
+	ld de, MUSIC_LEGENDARY_BATTLE_KANTO
+	jp z, .done
+
 	; Are we fighting a trainer?
 	ld a, [wOtherTrainerClass]
 	and a

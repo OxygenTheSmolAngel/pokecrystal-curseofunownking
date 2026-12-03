@@ -4962,6 +4962,8 @@ BattleCommand_ForceSwitch:
 	jp z, .fail
 	cp BATTLETYPE_CELEBI
 	jp z, .fail
+	cp BATTLETYPE_LEGENDARY
+	jp z, .fail
 	cp BATTLETYPE_SUICUNE
 	jp z, .fail
 	cp BATTLETYPE_UNOWNKING

@@ -39,7 +39,41 @@ SeafoamGymBlaineScript:
 	end
 
 .FightDone:
+    checkevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	iftrue .ArticunoBanter
 	writetext BlaineFightDoneText
+	waitbutton
+	closetext
+	end
+
+.ArticunoBanter
+    checkevent EVENT_BLAINE_ARTICUNO_BANTER1
+	iftrue .ArticunoBanter2
+    writetext BlaineArticunoBanter1Text
+	waitbutton
+	closetext
+	setevent EVENT_BLAINE_ARTICUNO_BANTER1
+	end
+
+.ArticunoBanter2
+    checkevent EVENT_BLAINE_ARTICUNO_BANTER2
+	iftrue .ArticunoBanter3
+    writetext BlaineArticunoBanter2Text
+	waitbutton
+	closetext
+	end
+
+.ArticunoBanter3
+    checkevent EVENT_BLAINE_ARTICUNO_BANTER3
+	iftrue .ArticunoBanterOver
+    writetext BlaineArticunoBanter3Text
+	waitbutton
+	closetext
+	setevent EVENT_BLAINE_ARTICUNO_BANTER3
+	end
+
+.ArticunoBanterOver
+    writetext BlaineFightDoneText
 	waitbutton
 	closetext
 	end
@@ -59,6 +93,28 @@ SeafoamGymGuideScript:
 	writetext SeafoamGymGuideWinText2
 	waitbutton
 	closetext
+	end
+
+SeafoamGymArticunoScript:
+	faceplayer
+	opentext
+	writetext ArticunoText
+	cry ARTICUNO
+	pause 15
+	closetext
+	setevent EVENT_ARTICUNO_ENCOUNTER_STARTED
+	loadwildmon ARTICUNO, 65
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CELEBI
+	startbattle
+	disappear SEAFOAMGYM_ARTICUNO
+	setevent EVENT_ARTICUNO_HIDDEN
+	setevent EVENT_BLAINE_ARTICUNO_BANTER2
+	reloadmapafterbattle
+	setval ARTICUNO
+	special MonCheck
+	iffalse .DidntCatchArticuno
+	setevent EVENT_ARTICUNO_CAUGHT
+.DidntCatchArticuno:
 	end
 
 BlaineIntroText:
@@ -124,6 +180,73 @@ BlaineFightDoneText:
 	line "Just you watch!"
 	done
 
+BlaineArticunoBanter1Text:
+	text "BLAINE: Hahah!"
+	line "Hello again!"
+
+	para "You won't believe"
+	line "what just"
+	cont "happened."
+
+	para "I was just"
+	line "getting ready for"
+	cont "my next battle."
+
+	para "But then, this"
+	line "big bird here"
+	cont "came swooping"
+	cont "into my gym!"
+
+	para "And it was none"
+	line "other than"
+	cont "ARTICUNO itself!"
+
+	para "It was as if it"
+	line "came here to"
+	cont "bless me with"
+	cont "its presence."
+
+	para "I even gave it a"
+	line "BERRY as an"
+	cont "offering."
+
+	para "How majestic..."
+	done
+
+BlaineArticunoBanter2Text:
+	text "BLAINE: Oh?"
+	line "Yeah, you can"
+	cont "fight it if"
+	cont "you want."
+
+	para "My fire #MON"
+	line "would just"
+	cont "overpower it"
+	cont "easily."
+	done
+
+BlaineArticunoBanter3Text:
+	text "BLAINE: Looks"
+	line "like ARTICUNO"
+	cont "has left."
+
+	para "...Or maybe you"
+	line "caught it?"
+
+	para "I don't even"
+	line "know, hahah!"
+
+	para "I was too busy"
+	line "pondering what"
+	cont "kind of BERRY"
+	cont "is its favorite."
+
+	para "Either way, good"
+	line "luck out there,"
+	cont "<PLAYER>."
+	done
+
+
 SeafoamGymGuideWinText:
 	text "Yo!"
 
@@ -156,6 +279,10 @@ SeafoamGymGuideWinText2:
 	line "for a building."
 	done
 
+ArticunoText:
+	text "Gyaoo!"
+	done
+
 SeafoamGym_MapEvents:
 	db 0, 0 ; filler
 
@@ -169,4 +296,4 @@ SeafoamGym_MapEvents:
 	def_object_events
 	object_event  5,  2, SPRITE_BLAINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SeafoamGymBlaineScript, -1
 	object_event  6,  5, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SeafoamGymGuideScript, EVENT_SEAFOAM_GYM_GYM_GUIDE
-	object_event  4,  2, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SeafoamGymArticunoScript, -1
+	object_event  4,  2, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SeafoamGymArticunoScript, EVENT_ARTICUNO_HIDDEN
