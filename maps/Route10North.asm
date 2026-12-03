@@ -1,3 +1,6 @@
+object_const_def
+const ROUTE10NORTH_ZAPDOS
+
 Route10North_MapScripts:
 	def_scene_scripts
 
@@ -27,3 +30,4 @@ Route10North_MapEvents:
 	bg_event 12,  1, BGEVENT_READ, Route10PokecenterSign
 
 	def_object_events
+    object_event  2, 10, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route10NorthZapdosScript, -1
