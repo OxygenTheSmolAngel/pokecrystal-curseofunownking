@@ -224,7 +224,7 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	opentext
 	farwritetext _RuinsOfAlphResearchCenterRevivedOmanyteText
 	waitbutton
-	pause 10
+	pause 11
 	givepoke OMANYTE, 20
 	ifequal 2, .NoRoomClosed
 	takeitem HELIX_FOSSIL
@@ -250,7 +250,7 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	opentext
 	farwritetext _RuinsOfAlphResearchCenterRevivedKabutoText
 	waitbutton
-	pause 10
+	pause 11
 	givepoke KABUTO, 20
 	ifequal 2, .NoRoomClosed
 	takeitem DOME_FOSSIL
@@ -276,7 +276,7 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	opentext
 	farwritetext _RuinsOfAlphResearchCenterRevivedAerodactylText
 	waitbutton
-	pause 10
+	pause 11
 	givepoke AERODACTYL, 20
 	ifequal 2, .NoRoomClosed
 	takeitem OLD_AMBER
