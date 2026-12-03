@@ -300,13 +300,20 @@ _CGB_BillsPC:
 	call GetPredefPal
 	call LoadHLPaletteIntoDE
 	ld a, [wCurPartySpecies]
-	cp $ff
+	cp BOXLIST_END
 	jr nz, .GetMonPalette
 	ld hl, BillsPCOrangePalette
 	call LoadHLPaletteIntoDE
 	jr .GotPalette
 
 .GetMonPalette:
+	cp EGG
+	jr nz, .GetPokemonPalette
+	ld hl, BillsPCEggPalette
+	call LoadPalette_White_Col1_Col2_Black
+	jr .GotPalette
+
+.GetPokemonPalette:
 	ld bc, wTempMonDVs
 	call GetPlayerOrMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
@@ -347,6 +354,9 @@ _CGB_Unknown: ; unreferenced
 
 BillsPCOrangePalette:
 INCLUDE "gfx/pc/orange.pal"
+
+BillsPCEggPalette:
+INCBIN "gfx/pokemon/egg/front.gbcpal", middle_colors
 
 _CGB_PokedexUnownMode:
 	ld de, wBGPals1

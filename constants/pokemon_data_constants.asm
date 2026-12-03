@@ -143,6 +143,7 @@ DEF BOXLIST_SPECIES rb
 DEF BOXLIST_BOXNUM  rb
 DEF BOXLIST_INDEX   rb
 DEF BOXLIST_SIZE EQU _RS
+DEF BOXLIST_END EQU $fe ; distinct from EGG ($ff)
 
 ; hall of fame
 ; hof_mon: species, id, dvs, level, nicknames

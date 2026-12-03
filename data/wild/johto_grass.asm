@@ -318,7 +318,7 @@ JohtoGrassWildMons:
 	db 16, KOFFING
 	db 15, ZUBAT
 	db 12, KOFFING
-	db 16, KOFFING
+	db 16, CYNDAQUIL
 	db 16, WEEZING
 	; day
 	db 14, RATTATA
@@ -334,7 +334,7 @@ JohtoGrassWildMons:
 	db 16, KOFFING
 	db 15, ZUBAT
 	db 12, KOFFING
-	db 16, KOFFING
+	db 16, CHARMANDER
 	db 16, WEEZING
 	end_grass_wildmons
 
@@ -571,7 +571,7 @@ JohtoGrassWildMons:
 	db 7, KAKUNA
 	db 7, PIDGEY
 	db 6, PARAS
-	db 6, PARAS
+	db 6, CHIKORITA
 	; day
 	db 5, CATERPIE
 	db 5, WEEDLE
@@ -587,7 +587,7 @@ JohtoGrassWildMons:
 	db 7, PSYDUCK
 	db 7, HOOTHOOT
 	db 6, PARAS
-	db 6, PARAS
+	db 6, BULBASAUR
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
@@ -627,7 +627,7 @@ JohtoGrassWildMons:
 	db 14, RATICATE
 	db 15, ZUBAT
 	db 15, GOLBAT
-	db 15, GOLBAT
+	db 15, VULPIX
 	; day
 	db 13, GEODUDE
 	db 14, RATTATA
@@ -635,7 +635,7 @@ JohtoGrassWildMons:
 	db 14, RATICATE
 	db 15, ZUBAT
 	db 15, GOLBAT
-	db 15, GOLBAT
+	db 15, VULPIX
 	; nite
 	db 13, GEODUDE
 	db 14, RATTATA
@@ -643,7 +643,7 @@ JohtoGrassWildMons:
 	db 14, ZUBAT
 	db 15, MARILL
 	db 15, GOLBAT
-	db 15, GOLBAT
+	db 15, VULPIX
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_2F_INSIDE
@@ -655,7 +655,7 @@ JohtoGrassWildMons:
 	db 30, RATICATE
 	db 28, MACHOP
 	db 30, GOLBAT
-	db 30, GOLBAT
+	db 30, QUILAVA
 	; day
 	db 31, GRAVELER
 	db 32, MACHOKE
@@ -671,7 +671,7 @@ JohtoGrassWildMons:
 	db 30, GOLBAT
 	db 28, MARILL
 	db 32, GOLBAT
-	db 32, GOLBAT
+	db 32, CHARMELEON
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_B1F
@@ -1324,7 +1324,7 @@ JohtoGrassWildMons:
 	db 4, EKANS
 	db 5, RATTATA
 	db 7, BELLSPROUT
-	db 6, HOPPIP
+	db 6, MAREEP
 	db 7, PIDGEY
 	db 7, HOPPIP
 	db 7, HOPPIP
@@ -1332,7 +1332,7 @@ JohtoGrassWildMons:
 	db 4, EKANS
 	db 5, RATTATA
 	db 7, BELLSPROUT
-	db 6, HOPPIP
+	db 6, MAREEP
 	db 7, PIDGEY
 	db 7, HOPPIP
 	db 7, HOPPIP
@@ -1447,7 +1447,7 @@ JohtoGrassWildMons:
 	db 5, GROWLITHE
 	db 5, PIDGEY
 	db 6, PIDGEY
-	db 6, PIDGEY
+	db 6, VULPIX
 	; nite
 	db 4, SPINARAK
 	db 4, HOOTHOOT
@@ -1474,8 +1474,8 @@ JohtoGrassWildMons:
 	db 15, PIDGEY
 	db 16, GROWLITHE
 	db 15, PIDGEOTTO
-	db 15, PIDGEY
-	db 15, PIDGEY
+	db 15, VULPIX
+	db 16, VULPIX
 	; nite
 	db 13, SPINARAK
 	db 14, STANTLER
@@ -1546,48 +1546,48 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
 	db 13, EKANS
-	db 14, SPEAROW
-	db 15, RATTATA
+	db 14, MANKEY
+	db 15, MAREEP
 	db 16, RATICATE
 	db 15, ARBOK
 	db 16, FEAROW
-	db 16, FEAROW
+	db 16, FLAAFFY
 	; day
 	db 13, EKANS
-	db 14, SPEAROW
-	db 15, RATTATA
+	db 14, MANKEY
+	db 15, MAREEP
 	db 16, RATICATE
 	db 15, ARBOK
 	db 16, FEAROW
-	db 16, FEAROW
+	db 16, FLAAFFY
 	; nite
-	db 13, RATTATA
+	db 13, MAREEP
 	db 14, ZUBAT
 	db 15, RATICATE
 	db 16, GOLBAT
 	db 15, MARILL
 	db 16, GOLBAT
-	db 16, GOLBAT
+	db 16, FLAAFFY
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_43
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 15, SENTRET
+	db 15, MAREEP
 	db 16, PIDGEOTTO
 	db 16, FARFETCH_D
 	db 15, FURRET
-	db 17, RATICATE
+	db 17, FLAAFFY
 	db 17, FURRET
-	db 17, FURRET
+	db 17, GIRAFARIG
 	; day
 	db 15, SENTRET
 	db 16, PIDGEOTTO
 	db 16, FARFETCH_D
 	db 15, FURRET
 	db 17, RATICATE
-	db 17, FURRET
-	db 17, FURRET
+	db 17, FLAAFFY
+	db 17, GIRAFARIG
 	; nite
 	db 15, VENONAT
 	db 16, NOCTOWL
@@ -1595,7 +1595,7 @@ JohtoGrassWildMons:
 	db 17, VENONAT
 	db 17, RATICATE
 	db 17, VENOMOTH
-	db 17, VENOMOTH
+	db 17, GIRAFARIG
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_44
@@ -1605,7 +1605,7 @@ JohtoGrassWildMons:
 	db 22, LICKITUNG
 	db 22, BELLSPROUT
 	db 24, WEEPINBELL
-	db 24, LICKITUNG
+	db 24, REMORAID
 	db 26, LICKITUNG
 	db 26, LICKITUNG
 	; day
@@ -1613,7 +1613,7 @@ JohtoGrassWildMons:
 	db 22, LICKITUNG
 	db 22, BELLSPROUT
 	db 24, WEEPINBELL
-	db 24, LICKITUNG
+	db 24, REMORAID
 	db 26, LICKITUNG
 	db 26, LICKITUNG
 	; nite
@@ -1621,7 +1621,7 @@ JohtoGrassWildMons:
 	db 22, POLIWAG
 	db 22, BELLSPROUT
 	db 24, WEEPINBELL
-	db 24, POLIWHIRL
+	db 24, REMORAID
 	db 26, POLIWHIRL
 	db 26, POLIWHIRL
 	end_grass_wildmons

@@ -2,6 +2,7 @@
 	const RUINSOFALPHRESEARCHCENTER_SCIENTIST1
 	const RUINSOFALPHRESEARCHCENTER_SCIENTIST2
 	const RUINSOFALPHRESEARCHCENTER_SCIENTIST3
+	const RUINSOFALPHRESEARCHCENTER_SCIENTIST4
 
 RuinsOfAlphResearchCenter_MapScripts:
 	def_scene_scripts
@@ -72,6 +73,318 @@ RuinsOfAlphResearchCenterScientist3Script:
 	waitbutton
 	closetext
 	end
+
+RuinsOfAlphResearchCenterFossilRevivalScript:
+	faceplayer
+	opentext
+	checkevent EVENT_TALKED_TO_FOSSIL_REVIVAL_SCIENTIST
+	iftrue .FossilIntroDone
+	farwritetext _RuinsOfAlphResearchCenterFossilsIntroText
+	waitbutton
+	setevent EVENT_TALKED_TO_FOSSIL_REVIVAL_SCIENTIST
+	closetext
+	pause 10
+	opentext
+.FossilIntroDone:
+	checkflag ENGINE_FOGBADGE
+	iffalse .NeedFogBadge
+	checkitem HELIX_FOSSIL
+	iftrue .HasHelix
+	checkitem DOME_FOSSIL
+	iftrue .NoHelixDome
+	checkitem OLD_AMBER
+	iftrue .OnlyAmber
+	farwritetext _RuinsOfAlphResearchCenterNoFossilsText
+	waitbutton
+	closetext
+	end
+
+.NeedFogBadge:
+	farwritetext _RuinsOfAlphResearchCenterNeedFogBadgeText
+	waitbutton
+	closetext
+	end
+
+.HasHelix:
+	checkitem DOME_FOSSIL
+	iftrue .HelixDome
+	checkitem OLD_AMBER
+	iftrue .HelixAmber
+	farwritetext _RuinsOfAlphResearchCenterHasOneFossilText
+	waitbutton
+	loadmenu .HelixMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskHelix
+	closetext
+	end
+
+.NoHelixDome:
+	checkitem OLD_AMBER
+	iftrue .DomeAmber
+	farwritetext _RuinsOfAlphResearchCenterHasOneFossilText
+	waitbutton
+	loadmenu .DomeMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskDome
+	closetext
+	end
+
+	; Menu variants contain only fossils currently in the bag.
+.OnlyAmber:
+	farwritetext _RuinsOfAlphResearchCenterHasOneFossilText
+	waitbutton
+	loadmenu .AmberMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskOldAmber
+	closetext
+	end
+
+.HelixDome:
+	checkitem OLD_AMBER
+	iftrue .AllFossils
+	farwritetext _RuinsOfAlphResearchCenterHasMultipleFossilsText
+	waitbutton
+	loadmenu .HelixDomeMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskHelix
+	ifequal 2, .AskDome
+	closetext
+	end
+
+.HelixAmber:
+	farwritetext _RuinsOfAlphResearchCenterHasMultipleFossilsText
+	waitbutton
+	loadmenu .HelixAmberMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskHelix
+	ifequal 2, .AskOldAmber
+	closetext
+	end
+
+.DomeAmber:
+	farwritetext _RuinsOfAlphResearchCenterHasMultipleFossilsText
+	waitbutton
+	loadmenu .DomeAmberMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskDome
+	ifequal 2, .AskOldAmber
+	closetext
+	end
+
+.AllFossils:
+	farwritetext _RuinsOfAlphResearchCenterHasMultipleFossilsText
+	waitbutton
+	loadmenu .AllFossilsMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AskHelix
+	ifequal 2, .AskDome
+	ifequal 3, .AskOldAmber
+	closetext
+	end
+
+.AskHelix:
+	farwritetext _RuinsOfAlphResearchCenterAskHelixText
+	yesorno
+	iftrue .ReviveHelix
+	sjump .MaybeLater
+
+.AskDome:
+	farwritetext _RuinsOfAlphResearchCenterAskDomeText
+	yesorno
+	iftrue .ReviveDome
+	sjump .MaybeLater
+
+.AskOldAmber:
+	farwritetext _RuinsOfAlphResearchCenterAskOldAmberText
+	yesorno
+	iftrue .ReviveOldAmber
+	sjump .MaybeLater
+
+.ReviveHelix:
+	farwritetext _RuinsOfAlphResearchCenterRevivingText
+	waitbutton
+	closetext
+	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, UP
+	playsound SFX_BOOT_PC
+	waitsfx
+	pause 30
+	playsound SFX_4_NOTE_DITTY
+	waitsfx
+	pause 30
+	playsound SFX_SHUT_DOWN_PC
+	waitsfx
+	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, DOWN
+	opentext
+	farwritetext _RuinsOfAlphResearchCenterRevivedOmanyteText
+	waitbutton
+	pause 10
+	writetext FossilRevivalPlayerReceivedOmanyteText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke OMANYTE, 20
+	ifequal 2, .NoRoomClosed
+	takeitem HELIX_FOSSIL
+	jump .RevivalComplete
+
+.ReviveDome:
+	farwritetext _RuinsOfAlphResearchCenterRevivingText
+	waitbutton
+	closetext
+	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, UP
+	playsound SFX_BOOT_PC
+	waitsfx
+	pause 30
+	playsound SFX_4_NOTE_DITTY
+	waitsfx
+	pause 30
+	playsound SFX_SHUT_DOWN_PC
+	waitsfx
+	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, DOWN
+	opentext
+	farwritetext _RuinsOfAlphResearchCenterRevivedKabutoText
+	waitbutton
+	pause 10
+	writetext FossilRevivalPlayerReceivedKabutoText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke KABUTO, 20
+	ifequal 2, .NoRoomClosed
+	takeitem DOME_FOSSIL
+	jump .RevivalComplete
+
+.ReviveOldAmber:
+	farwritetext _RuinsOfAlphResearchCenterRevivingText
+	waitbutton
+	closetext
+	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, UP
+	playsound SFX_BOOT_PC
+	waitsfx
+	pause 30
+	playsound SFX_4_NOTE_DITTY
+	waitsfx
+	pause 30
+	playsound SFX_SHUT_DOWN_PC
+	waitsfx
+	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, DOWN
+	opentext
+	farwritetext _RuinsOfAlphResearchCenterRevivedAerodactylText
+	waitbutton
+	pause 10
+	writetext FossilRevivalPlayerReceivedAerodactylText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke AERODACTYL, 20
+	ifequal 2, .NoRoomClosed
+	takeitem OLD_AMBER
+
+.RevivalComplete:
+	opentext
+	farwritetext _RuinsOfAlphResearchCenterFossilRevivedText
+	waitbutton
+	closetext
+	end
+
+.NoRoomClosed:
+	opentext
+	farwritetext _RuinsOfAlphResearchCenterNoRoomText
+	waitbutton
+	closetext
+	end
+
+.MaybeLater:
+	farwritetext _RuinsOfAlphResearchCenterMaybeLaterText
+	waitbutton
+	closetext
+	end
+
+.HelixMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .HelixMenuData
+	db 1
+.HelixMenuData:
+	db STATICMENU_CURSOR
+	db 2
+	db "HELIX FOSSIL@"
+	db "CANCEL@"
+
+.DomeMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .DomeMenuData
+	db 1
+.DomeMenuData:
+	db STATICMENU_CURSOR
+	db 2
+	db "DOME FOSSIL@"
+	db "CANCEL@"
+
+.AmberMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .AmberMenuData
+	db 1
+.AmberMenuData:
+	db STATICMENU_CURSOR
+	db 2
+	db "OLD AMBER@"
+	db "CANCEL@"
+
+.HelixDomeMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .HelixDomeMenuData
+	db 1
+.HelixDomeMenuData:
+	db STATICMENU_CURSOR
+	db 3
+	db "HELIX FOSSIL@"
+	db "DOME FOSSIL@"
+	db "CANCEL@"
+
+.HelixAmberMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .HelixAmberMenuData
+	db 1
+.HelixAmberMenuData:
+	db STATICMENU_CURSOR
+	db 3
+	db "HELIX FOSSIL@"
+	db "OLD AMBER@"
+	db "CANCEL@"
+
+.DomeAmberMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .DomeAmberMenuData
+	db 1
+.DomeAmberMenuData:
+	db STATICMENU_CURSOR
+	db 3
+	db "DOME FOSSIL@"
+	db "OLD AMBER@"
+	db "CANCEL@"
+
+.AllFossilsMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .AllFossilsMenuData
+	db 1
+.AllFossilsMenuData:
+	db STATICMENU_CURSOR
+	db 4
+	db "HELIX FOSSIL@"
+	db "DOME FOSSIL@"
+	db "OLD AMBER@"
+	db "CANCEL@"
 
 RuinsOfAlphResearchCenterScientist1Script:
 	faceplayer
@@ -283,6 +596,21 @@ RuinsOfAlphResearchCenterApproachesPlayerMovement:
 RuinsOfAlphResearchCenterLeavesPlayerMovement:
 	step UP
 	step_end
+
+FossilRevivalPlayerReceivedOmanyteText:
+	text "<PLAYER> received"
+	line "OMANYTE!"
+	done
+
+FossilRevivalPlayerReceivedKabutoText:
+	text "<PLAYER> received"
+	line "KABUTO!"
+	done
+
+FossilRevivalPlayerReceivedAerodactylText:
+	text "<PLAYER> received"
+	line "AERODACTYL!"
+	done
 
 RuinsOfAlphResearchCenterModifiedDexText:
 	text "Done!"
@@ -516,3 +844,4 @@ RuinsOfAlphResearchCenter_MapEvents:
 	object_event  4,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist1Script, EVENT_UNOWNKING_AWAKENING
 	object_event  5,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist2Script, EVENT_UNOWNKING_AWAKENING
 	object_event  2,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist3Script, EVENT_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
+	object_event  0,  1, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterFossilRevivalScript, EVENT_UNOWNKING_AWAKENING

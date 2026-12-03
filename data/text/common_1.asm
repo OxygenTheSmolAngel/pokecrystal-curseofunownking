@@ -3,6 +3,153 @@ _FruitBearingTreeText::
 	line "bearing tree."
 	done
 
+_RuinsOfAlphResearchCenterFossilsIntroText::
+	text "Ah! <PLAYER>!"
+
+	para "Good to see you"
+	line "here. I was just"
+	cont "getting this"
+	cont "machine set up."
+
+	para "This machine is"
+	line "capable of"
+	cont "reviving fossils!"
+
+	para "I've ordered this"
+	line "from someone who"
+	cont "used to work at"
+	cont "Cinnabar Lab in."
+	cont "the past."
+
+	para "If you have a"
+	line "fossil, you can"
+	cont "come here to get"
+	cont "it restored."
+
+	para "You can find"
+	line "fossils while"
+	cont "breaking rocks."
+
+	para "But they are"
+	line "quite rare..."
+
+	para "Either way, if"
+	line "you find one,"
+	cont "bring it here."
+	done
+
+_RuinsOfAlphResearchCenterNoFossilsText::
+	text "I can restore"
+	line "ancient #MON"
+	cont "from fossils."
+
+	para "Bring me a fossil"
+	line "if you find one."
+	done
+
+_RuinsOfAlphResearchCenterHasOneFossilText::
+	text "Oh? You brought a"
+	line "fossil? That's"
+	cont "great!"
+
+	para "Let's see what we"
+	line "got here."
+	done
+
+_RuinsOfAlphResearchCenterHasMultipleFossilsText::
+	text "Oh? You brought"
+	line "some fossils?"
+	cont "That's great!"
+
+	para "Let's see what we"
+	line "got here."
+	done
+
+_RuinsOfAlphResearchCenterNeedFogBadgeText::
+	text "Sorry. This"
+	line "machine is not"
+	cont "ready to restore"
+	cont "fossils yet."
+
+	para "Please come back"
+	line "at a later time."
+	done
+
+_RuinsOfAlphResearchCenterAskHelixText::
+	text "Shall I restore"
+	line "the HELIX FOSSIL?"
+	done
+
+_RuinsOfAlphResearchCenterAskDomeText::
+	text "Shall I restore"
+	line "the DOME FOSSIL?"
+	done
+
+_RuinsOfAlphResearchCenterAskOldAmberText::
+	text "Shall I restore"
+	line "the OLD AMBER?"
+	done
+
+_RuinsOfAlphResearchCenterRevivingText::
+	text "I'll begin the"
+	line "restoration now!"
+	done
+
+_RuinsOfAlphResearchCenterRevivedOmanyteText::
+	text "The restoration"
+	line "is complete!"
+
+	para "This fossil is"
+	line "of the #MON"
+	cont "OMANYTE."
+
+	para "Here you go!"
+	done
+
+_RuinsOfAlphResearchCenterRevivedKabutoText::
+	text "The restoration"
+	line "is complete!"
+
+	para "This fossil is"
+	line "of the #MON"
+	cont "KABUTO."
+
+	para "Here you go!"
+	done
+
+_RuinsOfAlphResearchCenterRevivedAerodactylText::
+	text "The restoration"
+	line "is complete!"
+
+	para "This fossil is"
+	line "of the #MON"
+	cont "AERODACTYL."
+
+	para "Here you go!"
+	done
+
+_RuinsOfAlphResearchCenterFossilRevivedText::
+	text "Take good care"
+	line "of your #MON."
+
+	para "If you find any"
+	line "more fossils, do"
+	cont "come back."
+	done
+
+_RuinsOfAlphResearchCenterNoRoomText::
+	text "Your party and PC"
+	line "BOXES are full."
+	cont "Make room before"
+	cont "restoring a #MON."
+	done
+
+_RuinsOfAlphResearchCenterMaybeLaterText::
+	text "Let me know if"
+	line "you change your"
+	cont "mind."
+	done
+
 _HeyItsFruitText::
 	text "Hey! It's"
 	line "@"

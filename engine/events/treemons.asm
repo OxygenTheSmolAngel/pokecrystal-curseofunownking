@@ -38,12 +38,6 @@ RockMonEncounter:
 	call GetTreeMons
 	jr nc, .no_battle
 
-	; 40% chance of an encounter
-	ld a, 10
-	call RandomRange
-	cp 4
-	jr nc, .no_battle
-
 	call SelectTreeMon
 	jr nc, .no_battle
 
@@ -51,6 +45,69 @@ RockMonEncounter:
 
 .no_battle
 	xor a
+	ret
+
+RockSmashReward:
+	ld hl, RockMonMaps
+	call GetTreeMonSet
+	jr nc, .no_reward
+	cp TREEMON_SET_ROCK
+	jr nz, .no_reward
+
+	; 5% fossil, 15% treasure, 40% encounter, 40% no reward.
+	ld a, 100
+	call RandomRange
+	cp 5
+	jr c, .fossil
+	cp 20
+	jr c, .treasure
+	cp 60
+	jr c, .rock_encounter
+	jr .no_reward
+
+.fossil
+	; 10% chance of finding a fossil
+	ld a, 3
+	call RandomRange
+	inc a
+	ld [wScriptVar], a
+	ret
+
+.treasure
+	; Select one item using relative weights: Pearl 50, Stardust 30,
+	; Star Piece 25, Nugget 15.
+	ld a, 120
+	call RandomRange
+	cp 50
+	jr c, .pearl
+	cp 80
+	jr c, .stardust
+	cp 105
+	jr c, .star_piece
+	ld a, 7
+	jr .set_reward
+
+.pearl
+	ld a, 4
+	jr .set_reward
+.stardust
+	ld a, 5
+	jr .set_reward
+.star_piece
+	ld a, 6
+	jr .set_reward
+
+.rock_encounter
+	call RockMonEncounter
+	jr nc, .no_reward
+	ld a, 8
+.set_reward
+	ld [wScriptVar], a
+	ret
+
+.no_reward
+	xor a
+	ld [wScriptVar], a
 	ret
 
 	db 5 ; unused

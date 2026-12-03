@@ -59,11 +59,15 @@ FishGroups:
 	db  85 percent + 1, MAGIKARP,   10
 	db 100 percent,     GOLDEEN,    10
 .Lake_Good:
+	db   5 percent,     SQUIRTLE,   20
+	db  15 percent,     TOTODILE,   20
 	db  35 percent,     MAGIKARP,   20
 	db  70 percent,     GOLDEEN,    20
 	db  90 percent + 1, GOLDEEN,    20
 	db 100 percent,     time_group 4
 .Lake_Super:
+	db  10 percent,     WARTORTLE,  35
+	db  20 percent,     CROCONAW,   35
 	db  40 percent,     GOLDEEN,    40
 	db  70 percent,     time_group 5
 	db  90 percent + 1, MAGIKARP,   40
@@ -74,11 +78,15 @@ FishGroups:
 	db  85 percent + 1, MAGIKARP,   10
 	db 100 percent,     POLIWAG,    10
 .Pond_Good:
+	db   5 percent,     SQUIRTLE,   20
+	db  15 percent,     TOTODILE,   20
 	db  35 percent,     MAGIKARP,   20
 	db  70 percent,     POLIWAG,    20
 	db  90 percent + 1, POLIWAG,    20
 	db 100 percent,     time_group 6
 .Pond_Super:
+	db  10 percent,     WARTORTLE,  35
+	db  20 percent,     CROCONAW,   35
 	db  40 percent,     POLIWAG,    40
 	db  70 percent,     time_group 7
 	db  90 percent + 1, MAGIKARP,   40

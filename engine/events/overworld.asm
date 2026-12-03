@@ -1368,6 +1368,45 @@ RockSmashScript:
 	applymovementlasttalked MovementData_RockSmash
 	disappear LAST_TALKED
 
+	callasm RockSmashReward
+	ifequal 1, .helix_fossil
+	ifequal 2, .dome_fossil
+	ifequal 3, .old_amber
+	ifequal 4, .pearl
+	ifequal 5, .stardust
+	ifequal 6, .star_piece
+	ifequal 7, .nugget
+	ifequal 8, .rock_encounter
+	end
+
+.helix_fossil
+	verbosegiveitem HELIX_FOSSIL
+	jump .reward_done
+.dome_fossil
+	verbosegiveitem DOME_FOSSIL
+	jump .reward_done
+.old_amber
+	verbosegiveitem OLD_AMBER
+	jump .reward_done
+
+.pearl
+	verbosegiveitem PEARL
+	jump .reward_done
+.stardust
+	verbosegiveitem STARDUST
+	jump .reward_done
+.star_piece
+	verbosegiveitem STAR_PIECE
+	jump .reward_done
+.nugget
+	verbosegiveitem NUGGET
+
+.reward_done
+	refreshmap
+	special UpdateTimePals
+	end
+
+.rock_encounter
 	callasm RockMonEncounter
 	readmem wTempWildMonSpecies
 	iffalse .done

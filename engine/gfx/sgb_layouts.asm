@@ -231,6 +231,16 @@ SGBLayoutJumptable:
 	ld de, wSGBPals
 	ld bc, PALPACKET_LENGTH
 	call CopyBytes
+	ld a, [wCurPartySpecies]
+	cp BOXLIST_END
+	jr z, .BillsPCOrange
+	cp EGG
+	jr z, .BillsPCEgg
+	ld bc, wTempMonDVs
+	call GetPlayerOrMonPalettePointer
+	jr .BillsPCMonPalette
+
+.BillsPCOrange:
 	ld hl, wSGBPals + 3
 	ld [hl], LOW(palred 31 + palgreen 20 + palblue 10)
 	inc hl
@@ -239,9 +249,9 @@ SGBLayoutJumptable:
 	ld [hl], LOW(palred 26 + palgreen 10 + palblue 6)
 	inc hl
 	ld [hl], HIGH(palred 26 + palgreen 10 + palblue 6)
-	ld a, [wCurPartySpecies]
-	ld bc, wTempMonDVs
-	call GetPlayerOrMonPalettePointer
+	ld hl, .BillsPCSGBEggPalette
+	jr .BillsPCMonPalette
+.BillsPCMonPalette:
 	ld a, [hli]
 	ld [wSGBPals + 9], a
 	ld a, [hli]
@@ -253,6 +263,13 @@ SGBLayoutJumptable:
 	ld hl, wSGBPals
 	ld de, BlkPacket_Pokedex_PC
 	ret
+
+.BillsPCEgg:
+	ld hl, .BillsPCSGBEggPalette
+	jr .BillsPCMonPalette
+
+.BillsPCSGBEggPalette:
+INCBIN "gfx/pokemon/egg/front.gbcpal", middle_colors
 
 .SGB_PokedexUnownMode:
 	call .SGB_Pokedex

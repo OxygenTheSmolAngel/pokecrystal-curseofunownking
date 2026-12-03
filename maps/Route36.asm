@@ -104,12 +104,27 @@ Route36FloriaScript:
 	setevent EVENT_MET_FLORIA
 	writetext FloriaText1
 	waitbutton
+	pause 10
+	writetext FloriaAccompanyText
+	yesorno
+	iftrue .GoToFlowerShop
+	writetext FloriaAccompanyDeclineText
 	closetext
 	clearevent EVENT_FLORIA_AT_FLOWER_SHOP
+	setevent EVENT_MET_FLORIA
+	setevent EVENT_FLORIA_AT_SUDOWOODO
 	readvar VAR_FACING
 	ifequal UP, .Up
 	applymovement ROUTE36_FLORIA, FloriaMovement1
 	disappear ROUTE36_FLORIA
+	end
+
+.GoToFlowerShop:
+	closetext
+	clearevent EVENT_FLORIA_AT_FLOWER_SHOP
+	setevent EVENT_MET_FLORIA
+	setevent EVENT_FLORIA_AT_SUDOWOODO
+	warp GOLDENROD_FLOWER_SHOP, 3, 6
 	end
 
 .Up:
@@ -451,6 +466,19 @@ FloriaText1:
 	para "I know! I'll tell"
 	line "my sis and borrow"
 	cont "her water bottle!"
+	done
+
+FloriaAccompanyText:
+	text "Would you like to"
+	line "come with me to"
+	cont "the FLOWER SHOP?"
+	done
+
+FloriaAccompanyDeclineText:
+	text "Alright, your"
+	line "loss."
+	
+	para "See ya!"
 	done
 
 FloriaText2:

@@ -60,7 +60,7 @@ _DepositPKMN:
 	ld [wBillsPC_NumMonsOnScreen], a
 	call BillsPC_RefreshTextboxes
 	call PCMonInfo
-	ld a, $ff
+	ld a, BOXLIST_END
 	ld [wCurPartySpecies], a
 	ld a, SCGB_BILLS_PC
 	call BillsPC_ApplyPalettes
@@ -95,7 +95,7 @@ _DepositPKMN:
 	call BillsPC_GetSelectedPokemonSpecies
 	and a
 	ret z
-	cp -1
+	cp BOXLIST_END
 	jr z, .b_button
 	ld a, $2
 	ld [wJumptableIndex], a
@@ -318,7 +318,7 @@ _WithdrawPKMN:
 	ld [wBillsPC_NumMonsOnScreen], a
 	call BillsPC_RefreshTextboxes
 	call PCMonInfo
-	ld a, $ff
+	ld a, BOXLIST_END
 	ld [wCurPartySpecies], a
 	ld a, SCGB_BILLS_PC
 	call BillsPC_ApplyPalettes
@@ -352,7 +352,7 @@ _WithdrawPKMN:
 	call BillsPC_GetSelectedPokemonSpecies
 	and a
 	ret z
-	cp -1
+	cp BOXLIST_END
 	jr z, .b_button
 	ld a, $2
 	ld [wJumptableIndex], a
@@ -559,7 +559,7 @@ _MovePKMNWithoutMail:
 	call BillsPC_RefreshTextboxes
 	call BillsPC_MoveMonWOMail_BoxNameAndArrows
 	call PCMonInfo
-	ld a, $ff
+	ld a, BOXLIST_END
 	ld [wCurPartySpecies], a
 	ld a, SCGB_BILLS_PC
 	call BillsPC_ApplyPalettes
@@ -603,7 +603,7 @@ _MovePKMNWithoutMail:
 	call BillsPC_GetSelectedPokemonSpecies
 	and a
 	ret z
-	cp -1
+	cp BOXLIST_END
 	jr z, .b_button
 	ld a, $2
 	ld [wJumptableIndex], a
@@ -1032,7 +1032,7 @@ PCMonInfo:
 	call BillsPC_GetSelectedPokemonSpecies
 	and a
 	ret z
-	cp -1
+	cp BOXLIST_END
 	ret z
 
 	ld [wTempSpecies], a
@@ -1261,7 +1261,7 @@ endr
 	ld a, [de]
 	and a
 	ret z
-	cp -1
+	cp BOXLIST_END
 	jr nz, .get_nickname
 	ld de, .CancelString
 	call PlaceString
@@ -1372,11 +1372,10 @@ endr
 
 MACRO copy_box_data
 .loop\@
-	ld a, [hl]
-	cp -1
-	jr z, .done\@
+	ld a, b
 	and a
 	jr z, .done\@
+	ld a, [hl]
 	ld [de], a ; BOXLIST_SPECIES
 	inc de
 	ld a, [wBillsPC_LoadedBox]
@@ -1391,13 +1390,14 @@ MACRO copy_box_data
 	ld a, [wBillsPCTempBoxCount]
 	inc a
 	ld [wBillsPCTempBoxCount], a
+	dec b
 	jr .loop\@
 
 .done\@
 	if \1
 		call CloseSRAM
 	endc
-	ld a, -1
+	ld a, BOXLIST_END
 	ld [de], a
 	ld a, [wBillsPCTempBoxCount]
 	inc a
@@ -1422,19 +1422,55 @@ CopyBoxmonSpecies:
 	call GetBoxPointer
 	ld a, b
 	call OpenSRAM
-	inc hl
+	ld a, [hli]
+	ld b, a
 	copy_box_data 1
 	ret
 
 .party
 	ld hl, wPartySpecies
-	copy_box_data 0
+	ld a, [wPartyCount]
+	ld b, a
+	ld a, b
+	and a
+	jr z, .party_done
+	xor a
+	ld [wBillsPCTempListIndex], a
+	ld [wBillsPCTempBoxCount], a
+.party_loop
+	ld a, [hli]
+	ld [de], a ; BOXLIST_SPECIES
+	inc de
+	xor a
+	ld [de], a ; BOXLIST_BOXNUM
+	inc de
+	ld a, [wBillsPCTempListIndex]
+	ld [de], a ; BOXLIST_INDEX
+	inc de
+	ld a, [wBillsPCTempListIndex]
+	inc a
+	ld [wBillsPCTempListIndex], a
+	ld a, [wBillsPCTempBoxCount]
+	inc a
+	ld [wBillsPCTempBoxCount], a
+	ld a, b
+	dec a
+	ld b, a
+	jr nz, .party_loop
+.party_done
+	ld a, BOXLIST_END
+	ld [de], a
+	ld a, [wBillsPCTempBoxCount]
+	inc a
+	ld [wBillsPC_NumMonsInBox], a
 	ret
 
 .sBox
 	ld a, BANK(sBox)
 	call OpenSRAM
-	ld hl, sBoxSpecies
+	ld hl, sBoxCount
+	ld a, [hli]
+	ld b, a
 	copy_box_data 1
 	ret
 

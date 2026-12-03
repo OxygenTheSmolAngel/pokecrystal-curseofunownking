@@ -147,9 +147,9 @@ ItemDescriptions:
 	dw DragonFangDesc
 	dw QuestionMarkDesc
 	dw LeftoversDesc
-	dw QuestionMarkDesc
-	dw QuestionMarkDesc
-	dw QuestionMarkDesc
+	dw HelixFossilDesc
+	dw DomeFossilDesc
+	dw OldAmberDesc
 	dw MysteryBerryDesc
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
@@ -879,6 +879,18 @@ RainbowWingDesc:
 
 QuestionMarkDesc:
 	db   "?@"
+
+HelixFossilDesc:
+	db   "A fossil of an"
+	next "ancient #MON.@"
+
+DomeFossilDesc:
+	db   "A fossil of an"
+	next "ancient #MON.@"
+
+OldAmberDesc:
+	db   "A piece of amber"
+	next "with #MON DNA.@"
 
 BrickPieceDesc:
 	db   "A rare chunk of"
