@@ -225,12 +225,12 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	farwritetext _RuinsOfAlphResearchCenterRevivedOmanyteText
 	waitbutton
 	pause 11
-	givepoke OMANYTE, 20
-	ifequal 2, .NoRoomClosed
-	takeitem HELIX_FOSSIL
 	writetext FossilRevivalPlayerReceivedOmanyteText
 	playsound SFX_CAUGHT_MON
 	waitsfx
+	givepoke OMANYTE, 20
+	ifequal 2, .NoRoomClosed
+	takeitem HELIX_FOSSIL
 	jump .RevivalComplete
 
 .ReviveDome:
@@ -251,12 +251,12 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	farwritetext _RuinsOfAlphResearchCenterRevivedKabutoText
 	waitbutton
 	pause 11
-	givepoke KABUTO, 20
-	ifequal 2, .NoRoomClosed
-	takeitem DOME_FOSSIL
 	writetext FossilRevivalPlayerReceivedKabutoText
 	playsound SFX_CAUGHT_MON
 	waitsfx
+	givepoke KABUTO, 20
+	ifequal 2, .NoRoomClosed
+	takeitem DOME_FOSSIL
 	jump .RevivalComplete
 
 .ReviveOldAmber:
@@ -277,12 +277,12 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	farwritetext _RuinsOfAlphResearchCenterRevivedAerodactylText
 	waitbutton
 	pause 11
-	givepoke AERODACTYL, 20
-	ifequal 2, .NoRoomClosed
-	takeitem OLD_AMBER
 	writetext FossilRevivalPlayerReceivedAerodactylText
 	playsound SFX_CAUGHT_MON
 	waitsfx
+	givepoke AERODACTYL, 20
+	ifequal 2, .NoRoomClosed
+	takeitem OLD_AMBER
 
 .RevivalComplete:
 	opentext
