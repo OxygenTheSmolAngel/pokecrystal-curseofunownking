@@ -22,6 +22,44 @@ VermilionPortFlypointCallback:
 	setflag ENGINE_FLYPOINT_VERMILION
 	endcallback
 
+VermilionPortMewScript:
+	opentext
+	writetext UnusedBoatText
+	waitbutton
+	checkevent EVENT_MEW_CAUGHT
+	iftrue .MewBattleEnded
+	checkevent EVENT_BEAT_MEW
+	iftrue .MewBattleEnded
+	writetext MewUnderBoatText
+	yesorno
+    iffalse .DoNothing
+	closetext
+	pause 20
+	opentext
+	writetext MewText
+	cry MEW
+	pause 15
+	closetext
+	loadwildmon MEW, 15
+	loadvar VAR_BATTLETYPE, BATTLETYPE_LEGENDARY
+	startbattle
+	reloadmapafterbattle
+	setval MEW
+	special MonCheck
+	iffalse .DidntCatchMew
+	setevent EVENT_MEW_CAUGHT
+.DidntCatchMew:
+	setevent EVENT_BEAT_MEW
+	end
+
+.DoNothing:
+    closetext
+	end
+
+.MewBattleEnded:
+    closetext
+	end
+
 VermilionPortLeaveShipScript:
 	applymovement PLAYER, VermilionPortLeaveFastShipMovement
 	appear VERMILIONPORT_SAILOR1
@@ -296,20 +334,48 @@ VermilionPortSuperNerdText:
 	cont "there."
 	done
 
+UnusedBoatText:
+	text "This cruise ship"
+	line "seems to be"
+	cont "unused."
+
+	para "You remember"
+	line "hearing about a"
+	cont "truck that used"
+	cont "to be here before."
+	done
+
+MewUnderBoatText:
+	text "...Huh!?"
+
+	para "You notice a pink"
+	line "tail poking out"
+	cont "from under the"
+	cont "ship."
+
+	para "Look under the"
+	line "ship?"
+	done
+
+MewText:
+	text "Myu!"
+	done
+
 VermilionPort_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  9,  5, VERMILION_PORT_PASSAGE, 5
-	warp_event  7, 17, FAST_SHIP_1F, 1
+	warp_event  9, 15, VERMILION_PORT_PASSAGE, 5
+	warp_event  7, 27, FAST_SHIP_1F, 1
 
 	def_coord_events
-	coord_event  7, 11, SCENE_VERMILIONPORT_ASK_ENTER_SHIP, VermilionPortWalkUpToShipScript
+	coord_event  7, 21, SCENE_VERMILIONPORT_ASK_ENTER_SHIP, VermilionPortWalkUpToShipScript
 
 	def_bg_events
-	bg_event 16, 13, BGEVENT_ITEM, VermilionPortHiddenIron
+	bg_event 16, 23, BGEVENT_ITEM, VermilionPortHiddenIron
+	bg_event 13,  5, BGEVENT_READ, VermilionPortMewScript
 
 	def_object_events
-	object_event  7, 17, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorAtGangwayScript, EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY
-	object_event  6, 11, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorScript, -1
-	object_event 11, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSuperNerdScript, -1
+	object_event  7, 27, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorAtGangwayScript, EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY
+	object_event  6, 21, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorScript, -1
+	object_event 11, 21, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSuperNerdScript, -1

@@ -75,6 +75,7 @@ HallOfFameEnterScript:
 	clearevent EVENT_MOLTRES_ENCOUNTER_STARTED
 .MoltresResetDone:
 .SkipLegendaryBirdReset:
+	clearevent EVENT_BEAT_MEW
 	halloffame
 	end
 
