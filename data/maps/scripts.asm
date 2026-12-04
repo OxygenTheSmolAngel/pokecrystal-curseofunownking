@@ -258,6 +258,7 @@ INCLUDE "maps/HallOfFame.asm"
 SECTION "Map Scripts 14", ROMX
 
 INCLUDE "maps/CeruleanCity.asm"
+INCLUDE "maps/CeruleanCave.asm"
 INCLUDE "maps/SproutTower1F.asm"
 INCLUDE "maps/SproutTower2F.asm"
 INCLUDE "maps/SproutTower3F.asm"

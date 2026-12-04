@@ -344,6 +344,8 @@ ENDM
 	connection west, Route4, ROUTE_4, 5
 	connection east, Route9, ROUTE_9, 9
 
+	map_attributes CeruleanCave, CERULEAN_CAVE, $09, 0
+
 	map_attributes Route9, ROUTE_9, $2c, SOUTH | WEST
 	connection south, Route10North, ROUTE_10_NORTH, 20
 	connection west, CeruleanCity, CERULEAN_CITY, -9

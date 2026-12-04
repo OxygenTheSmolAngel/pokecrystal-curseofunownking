@@ -300,6 +300,9 @@ ElmsLab_Blocks:
 CeruleanCity_Blocks:
 	INCBIN "maps/CeruleanCity.blk"
 
+CeruleanCave_Blocks:
+	INCBIN "maps/CeruleanCave.blk"
+
 Route1_Blocks:
 	INCBIN "maps/Route1.blk"
 
