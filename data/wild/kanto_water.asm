@@ -5,7 +5,7 @@ KantoWaterWildMons:
 	def_water_wildmons TOHJO_FALLS
 	db 4 percent ; encounter rate
 	db 20, GOLDEEN
-	db 20, SLOWPOKE
+	db 20, QWILFISH
 	db 20, SEAKING
 	end_water_wildmons
 
@@ -67,16 +67,16 @@ KantoWaterWildMons:
 
 	def_water_wildmons ROUTE_20
 	db 6 percent ; encounter rate
-	db 35, TENTACOOL
 	db 30, TENTACOOL
 	db 35, TENTACRUEL
+	db 35, MANTINE
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_21
 	db 6 percent ; encounter rate
-	db 35, TENTACOOL
 	db 30, TENTACOOL
 	db 35, TENTACRUEL
+	db 35, MANTINE
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_22
@@ -158,16 +158,16 @@ KantoWaterWildMons:
 
 	def_water_wildmons FUCHSIA_CITY
 	db 2 percent ; encounter rate
-	db 20, MAGIKARP
-	db 15, MAGIKARP
 	db 10, MAGIKARP
+	db 15, MAGIKARP
+	db 20, LAPRAS
 	end_water_wildmons
 
 	def_water_wildmons CINNABAR_ISLAND
 	db 6 percent ; encounter rate
 	db 35, TENTACOOL
-	db 30, TENTACOOL
-	db 35, TENTACRUEL
+	db 30, TENTACRUEL
+	db 35, LAPRAS
 	end_water_wildmons
 
 	db -1 ; end

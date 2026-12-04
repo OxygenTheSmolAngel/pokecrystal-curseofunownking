@@ -207,10 +207,10 @@ MartMahogany2:
 	db SUPER_POTION
 	db HYPER_POTION
 	db ANTIDOTE
-	db PARLYZ_HEAL
 	db SUPER_REPEL
 	db REVIVE
 	db FLOWER_MAIL
+	db RARE_CANDY
 	db -1 ; end
 
 MartBlackthorn:
@@ -322,10 +322,16 @@ MartCeladon3F:
 	db -1 ; end
 
 MartCeladon4F:
-	db 3 ; # items
+	db 9 ; # items
 	db POKE_DOLL
 	db LOVELY_MAIL
 	db SURF_MAIL
+	db FIRE_STONE
+	db WATER_STONE
+	db THUNDERSTONE
+	db LEAF_STONE
+	db SUN_STONE
+	db MOON_STONE
 	db -1 ; end
 
 MartCeladon5F1:

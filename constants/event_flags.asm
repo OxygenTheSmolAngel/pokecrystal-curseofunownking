@@ -1498,6 +1498,8 @@
 	const EVENT_BLAINE_ARTICUNO_BANTER3
 	const EVENT_BEAT_MEW
 	const EVENT_MEW_CAUGHT
+	const EVENT_BEAT_MEWTWO
+	const EVENT_MEWTWO_CAUGHT
 ; Unused: next 25 events
 
 	const_next 2048

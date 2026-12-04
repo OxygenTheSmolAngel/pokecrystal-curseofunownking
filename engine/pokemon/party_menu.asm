@@ -405,7 +405,10 @@ PlacePartyMonEvoStoneCompatibility:
 	and a
 	jr z, .nope
 	cp EVOLVE_STAT
+	jr z, .skip_extra_byte
+	cp EVOLVE_HELD
 	jr nz, .no_skip_extra_byte
+.skip_extra_byte
 	inc hl
 .no_skip_extra_byte
 	inc hl

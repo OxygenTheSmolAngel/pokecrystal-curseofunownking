@@ -37,7 +37,7 @@ KantoGrassWildMons:
 	db 8, GEODUDE
 	db 8, SANDSHREW
 	db 12, PARAS
-	db 10, GEODUDE
+	db 10, CLEFFA
 	db 8, CLEFAIRY
 	db 8, CLEFAIRY
 	; day
@@ -45,15 +45,15 @@ KantoGrassWildMons:
 	db 8, GEODUDE
 	db 8, SANDSHREW
 	db 12, PARAS
-	db 10, GEODUDE
+	db 10, CLEFFA
 	db 8, CLEFAIRY
 	db 8, CLEFAIRY
 	; nite
 	db 6, ZUBAT
 	db 8, GEODUDE
-	db 8, CLEFAIRY
+	db 8, CLEFFA
 	db 12, PARAS
-	db 10, GEODUDE
+	db 10, CLEFFA
 	db 12, CLEFAIRY
 	db 12, CLEFAIRY
 	end_grass_wildmons
@@ -179,7 +179,7 @@ KantoGrassWildMons:
 	db 3, PIDGEY
 	db 6, FURRET
 	db 4, PIDGEY
-	db 4, PIDGEY
+	db 4, PHANPY
 	; day
 	db 2, PIDGEY
 	db 2, RATTATA
@@ -187,7 +187,7 @@ KantoGrassWildMons:
 	db 3, PIDGEY
 	db 6, FURRET
 	db 4, PIDGEY
-	db 4, PIDGEY
+	db 4, PHANPY
 	; nite
 	db 2, HOOTHOOT
 	db 2, RATTATA
@@ -195,7 +195,7 @@ KantoGrassWildMons:
 	db 3, HOOTHOOT
 	db 6, RATICATE
 	db 4, HOOTHOOT
-	db 4, HOOTHOOT
+	db 4, MURKROW
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_2
@@ -203,27 +203,27 @@ KantoGrassWildMons:
 	; morn
 	db 3, CATERPIE
 	db 3, LEDYBA
-	db 5, PIDGEY
 	db 7, BUTTERFREE
+	db 5, PICHU
 	db 7, LEDIAN
 	db 4, PIKACHU
-	db 4, PIKACHU
+	db 4, PINECO
 	; day
 	db 3, CATERPIE
 	db 3, PIDGEY
-	db 5, PIDGEY
 	db 7, BUTTERFREE
+	db 5, PICHU
 	db 7, PIDGEOTTO
 	db 4, PIKACHU
-	db 4, PIKACHU
+	db 4, PINSIR
 	; nite
 	db 3, HOOTHOOT
 	db 3, SPINARAK
-	db 5, HOOTHOOT
 	db 7, NOCTOWL
+	db 5, PICHU
 	db 7, ARIADOS
 	db 4, NOCTOWL
-	db 4, NOCTOWL
+	db 4, HERACROSS
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_3
@@ -250,7 +250,7 @@ KantoGrassWildMons:
 	db 10, RATICATE
 	db 6, ZUBAT
 	db 5, RATTATA
-	db 6, CLEFAIRY
+	db 6, CLEFFA
 	db 6, CLEFAIRY
 	end_grass_wildmons
 
@@ -278,7 +278,7 @@ KantoGrassWildMons:
 	db 10, RATICATE
 	db 6, ZUBAT
 	db 5, RATTATA
-	db 6, CLEFAIRY
+	db 6, CLEFFA
 	db 6, CLEFAIRY
 	end_grass_wildmons
 
@@ -289,25 +289,25 @@ KantoGrassWildMons:
 	db 13, SNUBBULL
 	db 15, PIDGEOTTO
 	db 12, ABRA
+	db 14, IGGLYBUFF
+	db 14, ABRA
 	db 14, JIGGLYPUFF
-	db 14, ABRA
-	db 14, ABRA
 	; day
 	db 13, PIDGEY
 	db 13, SNUBBULL
 	db 15, PIDGEOTTO
 	db 12, ABRA
+	db 14, IGGLYBUFF
+	db 14, ABRA
 	db 14, JIGGLYPUFF
-	db 14, ABRA
-	db 14, ABRA
 	; nite
 	db 13, HOOTHOOT
 	db 13, MEOWTH
 	db 15, NOCTOWL
 	db 12, ABRA
+	db 14, IGGLYBUFF
+	db 14, ABRA
 	db 14, JIGGLYPUFF
-	db 14, ABRA
-	db 14, ABRA
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_6
@@ -333,8 +333,8 @@ KantoGrassWildMons:
 	db 13, DROWZEE
 	db 14, MAGNEMITE
 	db 15, PSYDUCK
-	db 12, JIGGLYPUFF
-	db 15, RATICATE
+	db 12, IGGLYBUFF
+	db 15, JIGGLYPUFF
 	db 15, RATICATE
 	end_grass_wildmons
 
@@ -346,7 +346,7 @@ KantoGrassWildMons:
 	db 18, SNUBBULL
 	db 18, RATICATE
 	db 18, JIGGLYPUFF
-	db 16, ABRA
+	db 16, IGGLYBUFF
 	db 16, ABRA
 	; day
 	db 17, VULPIX
@@ -354,7 +354,7 @@ KantoGrassWildMons:
 	db 18, SNUBBULL
 	db 18, RATICATE
 	db 18, JIGGLYPUFF
-	db 16, ABRA
+	db 16, IGGLYBUFF
 	db 16, ABRA
 	; nite
 	db 17, MEOWTH
@@ -362,7 +362,7 @@ KantoGrassWildMons:
 	db 18, HOUNDOUR
 	db 18, PERSIAN
 	db 18, JIGGLYPUFF
-	db 16, ABRA
+	db 16, IGGLYBUFF
 	db 16, ABRA
 	end_grass_wildmons
 
@@ -373,24 +373,24 @@ KantoGrassWildMons:
 	db 19, PIDGEOTTO
 	db 16, ABRA
 	db 17, GROWLITHE
-	db 16, JIGGLYPUFF
-	db 18, KADABRA
+	db 16, IGGLYBUFF
+	db 18, JIGGLYPUFF
 	db 18, KADABRA
 	; day
 	db 17, SNUBBULL
 	db 19, PIDGEOTTO
 	db 16, VULPIX
 	db 17, GROWLITHE
-	db 16, JIGGLYPUFF
-	db 18, KADABRA
+	db 16, IGGLYBUFF
+	db 18, JIGGLYPUFF
 	db 18, KADABRA
 	; nite
 	db 17, MEOWTH
 	db 20, NOCTOWL
 	db 16, ABRA
 	db 17, HAUNTER
-	db 16, JIGGLYPUFF
-	db 18, KADABRA
+	db 16, IGGLYBUFF
+	db 18, JIGGLYPUFF
 	db 18, KADABRA
 	end_grass_wildmons
 
@@ -485,7 +485,7 @@ KantoGrassWildMons:
 	db 23, NIDORINA
 	db 25, PIDGEOTTO
 	db 25, HOPPIP
-	db 27, HOPPIP
+	db 27, SCYTHER
 	db 27, HOPPIP
 	db 25, CHANSEY
 	; day
@@ -493,7 +493,7 @@ KantoGrassWildMons:
 	db 23, NIDORINA
 	db 25, PIDGEOTTO
 	db 25, HOPPIP
-	db 27, HOPPIP
+	db 27, PINSIR
 	db 27, HOPPIP
 	db 25, CHANSEY
 	; nite
@@ -502,7 +502,7 @@ KantoGrassWildMons:
 	db 25, NOCTOWL
 	db 25, VENOMOTH
 	db 25, QUAGSIRE
-	db 25, QUAGSIRE
+	db 25, HERACROSS
 	db 25, CHANSEY
 	end_grass_wildmons
 
@@ -513,7 +513,7 @@ KantoGrassWildMons:
 	db 26, NIDORINA
 	db 28, PIDGEOTTO
 	db 28, HOPPIP
-	db 30, SKIPLOOM
+	db 30, PINSIR
 	db 30, SKIPLOOM
 	db 28, CHANSEY
 	; day
@@ -521,7 +521,7 @@ KantoGrassWildMons:
 	db 26, NIDORINA
 	db 28, PIDGEOTTO
 	db 28, HOPPIP
-	db 30, SKIPLOOM
+	db 30, SCYTHER
 	db 30, SKIPLOOM
 	db 28, CHANSEY
 	; nite
@@ -530,7 +530,7 @@ KantoGrassWildMons:
 	db 28, NOCTOWL
 	db 28, VENOMOTH
 	db 28, QUAGSIRE
-	db 28, QUAGSIRE
+	db 28, HERACROSS
 	db 28, CHANSEY
 	end_grass_wildmons
 

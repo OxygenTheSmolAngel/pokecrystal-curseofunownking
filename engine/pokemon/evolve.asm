@@ -66,7 +66,7 @@ EvolveAfterBattle_MasterLoop:
 	ld b, a
 
 	cp EVOLVE_TRADE
-	jr z, .trade
+	jp z, .trade
 
 	ld a, [wLinkMode]
 	and a
@@ -87,6 +87,9 @@ EvolveAfterBattle_MasterLoop:
 	cp EVOLVE_HAPPINESS
 	jr z, .happiness
 
+	cp EVOLVE_HELD
+	jp z, .held
+
 ; EVOLVE_STAT
 	ld a, [wTempMonLevel]
 	cp [hl]
@@ -96,15 +99,34 @@ EvolveAfterBattle_MasterLoop:
 	jp z, .dont_evolve_1
 
 	push hl
-	ld de, wTempMonAttack
+	ld hl, wTempMonAttack
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
 	ld hl, wTempMonDefense
-	ld c, 2
-	call CompareBytes
-	ld a, ATK_EQ_DEF
-	jr z, .got_tyrogue_evo
-	ld a, ATK_LT_DEF
-	jr c, .got_tyrogue_evo
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+; bc = Attack, de = Defense; stats within 1 point count as equal
+	ld h, d
+	ld l, e
+	inc hl
+	ld a, l
+	sub c
+	ld a, h
+	sbc b
 	ld a, ATK_GT_DEF
+	jr c, .got_tyrogue_evo ; Defense + 1 < Attack
+	ld h, b
+	ld l, c
+	inc hl
+	ld a, l
+	sub e
+	ld a, h
+	sbc d
+	ld a, ATK_LT_DEF
+	jr c, .got_tyrogue_evo ; Attack + 1 < Defense
+	ld a, ATK_EQ_DEF
 .got_tyrogue_evo
 	pop hl
 
@@ -113,7 +135,7 @@ EvolveAfterBattle_MasterLoop:
 	jp nz, .dont_evolve_2
 
 	inc hl
-	jr .proceed
+	jp .proceed
 
 .happiness
 	ld a, [wTempMonHappiness]
@@ -180,6 +202,19 @@ EvolveAfterBattle_MasterLoop:
 	and a
 	jp nz, .dont_evolve_3
 	jr .proceed
+
+.held
+	push hl
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1Item
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld a, [hl]
+	ld b, a
+	pop hl
+	ld a, [hli]
+	cp b
+	jp nz, .dont_evolve_2
 
 .level
 	ld a, [hli]
@@ -620,10 +655,14 @@ GetPreEvolution:
 	ld a, [hli]
 	and a
 	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into wCurPartySpecies.
+	cp EVOLVE_HELD
+	jr z, .held_param
 	cp EVOLVE_STAT ; This evolution type has the extra parameter of stat comparison.
 	jr nz, .not_tyrogue
 	inc hl
 
+.held_param
+	inc hl
 .not_tyrogue
 	inc hl
 	ld a, [wCurPartySpecies]

@@ -34,13 +34,13 @@ JohtoWaterWildMons:
 	db 2 percent ; encounter rate
 	db 15, SLOWPOKE
 	db 20, SLOWPOKE
-	db 10, SLOWPOKE
+	db 10, SHELLDER
 	end_water_wildmons
 
 	def_water_wildmons SLOWPOKE_WELL_B2F
 	db 2 percent ; encounter rate
 	db 15, SLOWPOKE
-	db 20, SLOWPOKE
+	db 20, SHELLDER
 	db 20, SLOWBRO
 	end_water_wildmons
 
@@ -103,21 +103,21 @@ JohtoWaterWildMons:
 	def_water_wildmons DARK_CAVE_VIOLET_ENTRANCE
 	db 2 percent ; encounter rate
 	db 15, MAGIKARP
-	db 10, MAGIKARP
-	db 5, MAGIKARP
+	db 10, CHINCHOU
+	db 5, CHINCHOU
 	end_water_wildmons
 
 	def_water_wildmons DARK_CAVE_BLACKTHORN_ENTRANCE
 	db 2 percent ; encounter rate
 	db 15, MAGIKARP
-	db 10, MAGIKARP
-	db 5, MAGIKARP
+	db 10, CHINCHOU
+	db 5, CHINCHOU
 	end_water_wildmons
 
 	def_water_wildmons DRAGONS_DEN_B1F
 	db 4 percent ; encounter rate
 	db 15, MAGIKARP
-	db 10, MAGIKARP
+	db 10, DRATINI
 	db 10, DRATINI
 	end_water_wildmons
 
@@ -131,14 +131,14 @@ JohtoWaterWildMons:
 	def_water_wildmons ROUTE_30
 	db 2 percent ; encounter rate
 	db 20, POLIWAG
-	db 15, POLIWAG
+	db 15, DRATINI
 	db 20, POLIWHIRL
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_31
 	db 2 percent ; encounter rate
 	db 20, POLIWAG
-	db 15, POLIWAG
+	db 15, DRATINI
 	db 20, POLIWHIRL
 	end_water_wildmons
 
@@ -166,8 +166,8 @@ JohtoWaterWildMons:
 	def_water_wildmons ROUTE_40
 	db 6 percent ; encounter rate
 	db 20, TENTACOOL
-	db 15, TENTACOOL
-	db 20, TENTACRUEL
+	db 15, TENTACRUEL
+	db 20, CORSOLA
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_41
@@ -228,16 +228,16 @@ JohtoWaterWildMons:
 
 	def_water_wildmons CIANWOOD_CITY
 	db 6 percent ; encounter rate
-	db 20, TENTACOOL
 	db 15, TENTACOOL
 	db 20, TENTACRUEL
+	db 20, CORSOLA
 	end_water_wildmons
 
 	def_water_wildmons OLIVINE_CITY
 	db 6 percent ; encounter rate
-	db 20, TENTACOOL
 	db 15, TENTACOOL
 	db 20, TENTACRUEL
+	db 20, CORSOLA
 	end_water_wildmons
 
 	def_water_wildmons ECRUTEAK_CITY
