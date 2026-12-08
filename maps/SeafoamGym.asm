@@ -47,6 +47,13 @@ SeafoamGymBlaineScript:
 	end
 
 .ArticunoBanter
+	checkevent EVENT_ARTICUNO_CAUGHT
+	iffalse .ArticunoNotCaught
+	checkevent EVENT_BLAINE_ARTICUNO_BANTER2
+	iftrue .ArticunoBanter3
+	sjump .ArticunoBanterOver
+
+.ArticunoNotCaught
     checkevent EVENT_BLAINE_ARTICUNO_BANTER1
 	iftrue .ArticunoBanter2
     writetext BlaineArticunoBanter1Text

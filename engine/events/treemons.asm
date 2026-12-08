@@ -54,14 +54,14 @@ RockSmashReward:
 	cp TREEMON_SET_ROCK
 	jr nz, .no_reward
 
-	; 10% fossil, 15% treasure, 40% encounter, 40% no reward.
+	; 10% fossil, 15% treasure, 40% encounter attempt, 35% no reward.
 	ld a, 100
 	call RandomRange
 	cp 10
 	jr c, .fossil
-	cp 20
+	cp 25
 	jr c, .treasure
-	cp 60
+	cp 65
 	jr c, .rock_encounter
 	jr .no_reward
 

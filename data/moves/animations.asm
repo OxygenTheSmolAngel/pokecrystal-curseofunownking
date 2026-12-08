@@ -4608,7 +4608,7 @@ BattleAnim_BeatUp:
 
 BattleAnim_BerserkChomp:
 	anim_2gfx BATTLE_ANIM_GFX_CUT, BATTLE_ANIM_GFX_HIT
-	anim_bgp $1b
+	anim_bgeffect BATTLE_BG_EFFECT_BLOOD_RED, $0, $0, $0
 	anim_obp0 $c0
 	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $20, $2, $0
 	anim_obj BATTLE_ANIM_OBJ_BITE, 136, 56, $a8

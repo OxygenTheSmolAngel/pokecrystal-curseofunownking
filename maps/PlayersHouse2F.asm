@@ -154,7 +154,6 @@ BedtimeScript:
 	iftrue .NoTimeToSleep
 	closetext
     pause 15
-	giveitem SLOWPOKETAIL
     refreshscreen
     refreshmap
     callasm SlowFadeOut

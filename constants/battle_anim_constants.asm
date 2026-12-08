@@ -774,6 +774,7 @@ assert NUM_BATTLE_ANIM_OAMSETS <= FIRST_OAM_CMD, \
 	const BATTLE_BG_EFFECT_VIBRATE_MON                      ; 33
 	const BATTLE_BG_EFFECT_WOBBLE_PLAYER                    ; 34
 	const BATTLE_BG_EFFECT_WOBBLE_SCREEN                    ; 35
+	const BATTLE_BG_EFFECT_BLOOD_RED                        ; 36
 DEF NUM_BATTLE_BG_EFFECTS EQU const_value
 
 ; wBattleAnimTileDict keys (see wram.asm)

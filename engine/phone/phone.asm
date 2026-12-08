@@ -242,8 +242,13 @@ GetAvailableCallers:
 CheckSpecialPhoneCall::
 	ld a, [wSpecialPhoneCallID]
 	and a
+	jr nz, .HavePhoneCall
+	call .QueueFossilRevivalCall
+	ld a, [wSpecialPhoneCallID]
+	and a
 	jr z, .NoPhoneCall
 
+.HavePhoneCall:
 	dec a
 	ld c, a
 	ld b, 0
@@ -294,6 +299,21 @@ CheckSpecialPhoneCall::
 	ld hl, SpecialPhoneCallList
 	ld a, SPECIALCALL_SIZE
 	call AddNTimes
+	ret
+
+.QueueFossilRevivalCall:
+	call SpecialCallOnlyWhenOutside
+	ret nc
+	ld de, EVENT_FOSSIL_REVIVAL_CALL_PENDING
+	ld b, CHECK_FLAG
+	call EventFlagAction
+	ld a, c
+	and a
+	ret z
+	ld a, SPECIALCALL_FOSSIL_REVIVAL
+	ld [wSpecialPhoneCallID], a
+	xor a
+	ld [wSpecialPhoneCallID + 1], a
 	ret
 
 SpecialCallOnlyWhenOutside:

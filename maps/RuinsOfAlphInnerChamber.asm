@@ -211,8 +211,6 @@ RuinsOfAlphInnerChamberLastStatue:
 	refreshmap
     waitsfx
     pause 15
-    cry UNOWNKING
-    pause 5
     opentext
     writetext SacrificeSuccess
     waitbutton
@@ -220,19 +218,6 @@ RuinsOfAlphInnerChamberLastStatue:
 	takeitem ESCAPE_ROPE
 	takeitem ESCAPE_ROPE, 1
 	takeitem ESCAPE_ROPE, 2
-    special FadeOutToBlack
-    applymovement PLAYER, HideObjectMovement2
-    pause 120
-    setval UNOWNKING
-    special SetCaughtMon
-    special SetSeenMon
-    pause 5
-    playsound SFX_POTION
-    setval UNOWNKING
-	reanchormap
-    special ShowPokedexEntry
-	closetext
-    applymovement PLAYER, ShowObjectMovement2
 	special RestartMapMusic
     end
 

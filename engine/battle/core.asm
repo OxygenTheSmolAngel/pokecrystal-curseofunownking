@@ -5001,6 +5001,8 @@ BattleMenu:
 	jp z, BattleMenu_PKMN
 	cp $4
 	jp z, BattleMenu_Run
+	cp $5
+	jp z, BattleMenu_QuickBall
 	jr .loop
 
 BattleMenu_Fight:
@@ -5071,7 +5073,7 @@ BattleMenu_Pack:
 	call DoItemEffect
 
 .got_item
-	call .UseItem
+	call BattleMenu_UseItem
 	ret
 
 .didnt_use_item
@@ -5091,7 +5093,65 @@ BattleMenu_Pack:
 	call StdBattleTextbox
 	jp BattleMenu
 
-.UseItem:
+BattleMenu_QuickBall:
+	ld a, 3
+	ld [wBattleMenuCursorPosition], a
+	ld a, [wLinkMode]
+	and a
+	jp nz, BattleMenu_Pack
+	ld a, [wInBattleTowerBattle]
+	and a
+	jp nz, BattleMenu_Pack
+	ld a, [wBattleType]
+	cp BATTLETYPE_CONTEST
+	jp z, BattleMenu_Pack
+	cp BATTLETYPE_TUTORIAL
+	jp z, BattleMenu_Pack
+	cp BATTLETYPE_DEBUG
+	jp z, BattleMenu_Pack
+	ld a, [wLastThrownBall]
+	ld b, a
+	ld a, [wLastThrownBallCheck]
+	cpl
+	cp b
+	jr nz, .open_bag
+	ld a, b
+	ld hl, .BallList
+.check_ball
+	cp [hl]
+	jr z, .valid_ball
+	inc hl
+	ld c, [hl]
+	inc c
+	jr nz, .check_ball
+.open_bag
+	ld a, BALL_POCKET
+	ld [wLastPocket], a
+	jp BattleMenu_Pack
+.valid_ball
+	ld [wCurItem], a
+	ld hl, wNumItems
+	call CheckItem
+	jr nc, .open_bag
+	call LoadStandardMenuHeader
+	call DoItemEffect
+	ld a, [wItemEffectSucceeded]
+	cp 1
+	jr z, .used
+	xor a
+	ld [wBattlePlayerAction], a
+	jp BattleMenu_Pack.didnt_use_item
+.used
+	call BattleMenu_UseItem
+	ret
+
+.BallList:
+	db MASTER_BALL, ULTRA_BALL, GREAT_BALL, POKE_BALL
+	db HEAVY_BALL, LEVEL_BALL, LURE_BALL, FAST_BALL
+	db FRIEND_BALL, MOON_BALL, LOVE_BALL
+	db -1
+
+BattleMenu_UseItem:
 	ld a, [wWildMon]
 	and a
 	jr nz, .run

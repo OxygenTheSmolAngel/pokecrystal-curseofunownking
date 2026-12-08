@@ -276,6 +276,19 @@ CatchingTutorialDebriefText:
 	para "If you weaken them"
 	line "first, #MON are"
 	cont "easier to catch."
+
+	para "Oh, and one"
+	line "more thing."
+
+	para "You can press"
+	line "SELECT during"
+	cont "battle to"
+	cont "throw the last"
+	cont "POKE BALL you"
+	cont "used."
+
+	para "How convenient"
+	line "is that?"
 	done
 
 CatchingTutorialDeclinedText:
@@ -286,6 +299,19 @@ CatchingTutorialDeclinedText:
 
 	para "#MON, you have"
 	line "to walk a lot."
+
+	para "Oh, and one"
+	line "more thing."
+
+	para "You can press"
+	line "SELECT during"
+	cont "battle to"
+	cont "throw the last"
+	cont "POKE BALL you"
+	cont "used."
+
+	para "How convenient"
+	line "is that?"
 	done
 
 CatchingTutorialRepeatText:

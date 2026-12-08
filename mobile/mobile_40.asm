@@ -1726,6 +1726,9 @@ Mobile_LoadBattleMenu:
 	ret
 
 Function100b45:
+.restart
+	ld a, [wBattleMenuCursorPosition]
+	ld [wMenuCursorPosition], a
 	call Function100b7a
 .loop
 	call Mobile_SetOverworldDelay
@@ -1739,6 +1742,8 @@ Function100b45:
 	and c
 	jr z, .loop
 	farcall Mobile_GetMenuSelection
+	farcall BattleMenuShortcut
+	jr c, .restart
 	ret
 
 .asm_100b6b

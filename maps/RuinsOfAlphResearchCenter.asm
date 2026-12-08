@@ -220,7 +220,7 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	pause 30
 	playsound SFX_SHUT_DOWN_PC
 	waitsfx
-	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, DOWN
+	faceplayer
 	opentext
 	farwritetext _RuinsOfAlphResearchCenterRevivedOmanyteText
 	waitbutton
@@ -246,7 +246,7 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	pause 30
 	playsound SFX_SHUT_DOWN_PC
 	waitsfx
-	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, DOWN
+	faceplayer
 	opentext
 	farwritetext _RuinsOfAlphResearchCenterRevivedKabutoText
 	waitbutton
@@ -272,7 +272,7 @@ RuinsOfAlphResearchCenterFossilRevivalScript:
 	pause 30
 	playsound SFX_SHUT_DOWN_PC
 	waitsfx
-	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, DOWN
+	faceplayer
 	opentext
 	farwritetext _RuinsOfAlphResearchCenterRevivedAerodactylText
 	waitbutton

@@ -274,8 +274,7 @@ DEF JOHTO_POKEMON EQU const_value
 	const UNOWNKING  ; fc
 	const GOLD       ; fd
 DEF NUM_POKEMON EQU const_value - 1
-	const_skip       ; fe
-	const EGG        ; ff
+	const EGG        ; fe
 
 ; Unown forms
 ; indexes for:

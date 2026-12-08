@@ -38,7 +38,17 @@ CianwoodGymChuckScript:
 	waitbutton
 	closetext
 	winlosstext ChuckLossText, 0
+	readvar VAR_BADGES
+	ifgreater 5, .Team3
+	ifequal 5, .Team2
 	loadtrainer CHUCK, CHUCK1
+	sjump .StartBattle
+.Team2:
+	loadtrainer CHUCK, CHUCK2
+	sjump .StartBattle
+.Team3:
+	loadtrainer CHUCK, CHUCK3
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CHUCK

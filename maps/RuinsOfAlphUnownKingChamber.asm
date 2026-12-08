@@ -51,6 +51,7 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	writetext RuinsOfAlphUnownKingChamberMissingTilesText
 	waitbutton
 	closetext
+	playsound SFX_ENTER_DOOR
 	changeblock  5, 17, $34 ; left hole
 	changeblock  6, 17, $35 ; left hole2
 	refreshmap
@@ -64,6 +65,7 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	writetext RuinsOfAlphUnownKingChamberMissingTilesText
 	waitbutton
 	closetext
+	playsound SFX_ENTER_DOOR
 	changeblock  13, 17, $34 ; right hole
 	changeblock  14, 17, $35 ; right hole2
 	refreshmap
@@ -113,6 +115,19 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	writetext FinalPanelSilentText
 	waitbutton
 	closetext
+	pause 15
+	cry UNOWNKING
+    pause 15
+	special FadeOutToBlack
+    setval UNOWNKING
+    special SetCaughtMon
+    special SetSeenMon
+    pause 5
+    playsound SFX_POTION
+    setval UNOWNKING
+	reanchormap
+    special ShowPokedexEntry
+	closetext
     end
 
 .PuzzleAlreadyComplete
@@ -157,6 +172,7 @@ RuinsOfAlphUnownKingScript:
     setevent EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
     setevent EVENT_ROUTE_32_GREAT_BALL
     setevent EVENT_SLOWPOKE_WELL_ROCKETS
+	setevent EVENT_SLOWPOKETAIL_FREE
     setevent EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
     setevent EVENT_PLAYERS_HOUSE_MOM_2
     setevent EVENT_OPENED_MT_SILVER

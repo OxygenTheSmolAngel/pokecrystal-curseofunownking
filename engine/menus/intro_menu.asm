@@ -280,6 +280,10 @@ SetDefaultBoxNames:
 	ld a, c
 	cp NUM_BOXES
 	jr c, .loop
+	farcall CheckVanillaMode
+	ld a, [wScriptVar]
+	and a
+	ret nz
 	ld hl, wBoxNames
 	ld de, .FirstBox
 	call CopyName2

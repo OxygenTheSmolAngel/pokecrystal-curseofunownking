@@ -231,6 +231,7 @@ PokeBallEffect:
 
 .room_in_party
 ; BUG: Using a Park Ball in non-Contest battles has a corrupt animation (see docs/bugs_and_glitches.md)
+	call RememberThrownBall
 	xor a
 	ld [wWildMon], a
 	ld a, [wCurItem]
@@ -2642,6 +2643,7 @@ UseDisposableItem:
 	jp TossItem
 
 UseBallInTrainerBattle:
+	call RememberThrownBall
 	call ReturnToBattle_UseBall
 	ld de, ANIM_THROW_POKE_BALL
 	ld a, e
@@ -2660,6 +2662,7 @@ UseBallInTrainerBattle:
 	jr UseDisposableItem
 
 UseBallInUnkiBattle:
+	call RememberThrownBall
 	call ReturnToBattle_UseBall
 	ld de, ANIM_THROW_POKE_BALL
 	ld a, e
@@ -2677,6 +2680,19 @@ UseBallInUnkiBattle:
 	call PrintText
 	jr UseDisposableItem
 
+RememberThrownBall:
+	ld a, [wBattleType]
+	cp BATTLETYPE_CONTEST
+	ret z
+	cp BATTLETYPE_TUTORIAL
+	ret z
+	cp BATTLETYPE_DEBUG
+	ret z
+	ld a, [wCurItem]
+	ld [wLastThrownBall], a
+	cpl
+	ld [wLastThrownBallCheck], a
+	ret
 
 WontHaveAnyEffect_NotUsedMessage:
 	ld hl, ItemWontHaveEffectText

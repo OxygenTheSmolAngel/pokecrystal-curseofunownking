@@ -49,7 +49,6 @@ Oak:
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
-	jr .UnlockLegendaryBirds
 
 .UnlockLegendaryBirds:
 	checkevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS

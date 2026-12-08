@@ -12,7 +12,7 @@ RuinsOfAlphUnownKingWordRoom1Tile:
 	waitbutton
 	closetext
 	pause 10
-	refreshmap
+	reanchormap
 	verbosegiveitem PUZZLETILE_A
 	iffalse .NoRoom1
 	setevent EVENT_TILEPIECE1
