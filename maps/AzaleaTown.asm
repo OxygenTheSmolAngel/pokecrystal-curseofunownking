@@ -42,20 +42,20 @@ AzaleaTownInitializeRoomCallback:
 	iftrue .SkipInitialization
 	callasm InitializeDex
     setval SUICUNE
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval LUGIA
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval CELEBI
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval GOLD
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval UNOWNKING
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
 	jumpstd InitializeEventsScript
 	endcallback
 

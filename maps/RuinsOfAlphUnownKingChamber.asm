@@ -120,8 +120,8 @@ RuinsOfAlphUnownKingChamberPuzzle:
     pause 15
 	special FadeOutToBlack
     setval UNOWNKING
-    special SetCaughtMon
-    special SetSeenMon
+    special Script_SetCaughtMon
+    special Script_SetSeenMon
     pause 5
     playsound SFX_POTION
     setval UNOWNKING

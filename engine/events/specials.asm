@@ -42,7 +42,7 @@ GameCornerPrizeMonCheckDex:
 ShowPokedexEntry:
        ld a, [wScriptVar]
        dec a
-       call SetSeenMon
+       call Script_SetSeenMon
        call FadeToMenu
        ld a, [wScriptVar]
        ld [wNamedObjectIndex], a
@@ -583,7 +583,7 @@ ResetClockAtBedtime:
 	farcall InitClockAtBedtime
 	ret
 
-SetCaughtMon:
+Script_SetCaughtMon:
     ld a, [wScriptVar]
     dec a
     ld c, a
@@ -592,7 +592,7 @@ SetCaughtMon:
     call PokedexFlagAction
     ret
 
-SetSeenMon:
+Script_SetSeenMon:
     ld a, [wScriptVar]
     dec a
     ld c, a
@@ -601,7 +601,7 @@ SetSeenMon:
     call PokedexFlagAction
     ret
 
-SetUnseenMon:
+Script_SetUnseenMon:
     ld a, [wScriptVar]
     dec a
     ld c, a
@@ -610,7 +610,7 @@ SetUnseenMon:
     call PokedexFlagAction
     ret
 
-SetUncaughtMon:
+Script_SetUncaughtMon:
     ld a, [wScriptVar]
     dec a
     ld c, a
