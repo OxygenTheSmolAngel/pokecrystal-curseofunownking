@@ -198,6 +198,8 @@ SpecialsPointers::
 	add_special Script_SetSeenMon
 	add_special Script_SetUncaughtMon
 	add_special Script_SetUnseenMon
+	add_special FlashBloodRed
+	add_special FlashBloodRedSlow
 
 	add_special InitialSetDSTFlag
 	add_special InitialClearDSTFlag

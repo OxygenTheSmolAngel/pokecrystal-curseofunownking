@@ -496,87 +496,41 @@ TrainerHouse:
 
 
 SacrificeMewScript:
-	xor a
-	farcall SelectMonFromParty
-	jr c, SacrificeMewScript
-
-	ld a, [wCurPartySpecies]
-	cp MEW
-	jr nz, SacrificeMewScript
-
-	xor a ; REMOVE_PARTY
-	ld [wPokemonWithdrawDepositParameter], a
-	callfar RemoveMonFromPartyOrBoxAlt
-	ret
+	ld a, MEW
+	jr SacrificeSpecies
 
 SacrificeCelebiScript:
-	xor a
-	farcall SelectMonFromParty
-	jr c, SacrificeCelebiScript
-
-	ld a, [wCurPartySpecies]
-	cp CELEBI
-	jr nz, SacrificeCelebiScript
-
-	xor a ; REMOVE_PARTY
-	ld [wPokemonWithdrawDepositParameter], a
-	callfar RemoveMonFromPartyOrBoxAlt
-	ret
+	ld a, CELEBI
+	jr SacrificeSpecies
 
 SacrificeHoohScript:
-	xor a
-	farcall SelectMonFromParty
-	jr c, SacrificeHoohScript
-
-	ld a, [wCurPartySpecies]
-	cp HO_OH
-	jr nz, SacrificeHoohScript
-
-	xor a ; REMOVE_PARTY
-	ld [wPokemonWithdrawDepositParameter], a
-	callfar RemoveMonFromPartyOrBoxAlt
-	ret
+	ld a, HO_OH
+	jr SacrificeSpecies
 
 SacrificeLugiaScript:
-	xor a
-	farcall SelectMonFromParty
-	jr c, SacrificeLugiaScript
-
-	ld a, [wCurPartySpecies]
-	cp LUGIA
-	jr nz, SacrificeLugiaScript
-
-	xor a ; REMOVE_PARTY
-	ld [wPokemonWithdrawDepositParameter], a
-	callfar RemoveMonFromPartyOrBoxAlt
-	ret
+	ld a, LUGIA
+	jr SacrificeSpecies
 
 SacrificeMewtwoScript:
-	xor a
-	farcall SelectMonFromParty
-	jr c, SacrificeMewtwoScript
-
-	ld a, [wCurPartySpecies]
-	cp MEWTWO
-	jr nz, SacrificeMewtwoScript
-
-	xor a ; REMOVE_PARTY
-	ld [wPokemonWithdrawDepositParameter], a
-	callfar RemoveMonFromPartyOrBoxAlt
-	ret
+	ld a, MEWTWO
+	jr SacrificeSpecies
 
 SacrificeSuicuneScript:
+	ld a, SUICUNE
+SacrificeSpecies:
+	ld b, a
+.loop
+	push bc
 	xor a
 	farcall SelectMonFromParty
-	jr c, SacrificeSuicuneScript
-
+	pop bc
+	jr c, .loop
 	ld a, [wCurPartySpecies]
-	cp SUICUNE
-	jr nz, SacrificeSuicuneScript
-
+	cp b
+	jr nz, .loop
 	xor a ; REMOVE_PARTY
 	ld [wPokemonWithdrawDepositParameter], a
-	callfar RemoveMonFromPartyOrBoxAlt
+	farcall RemoveMonFromPartyOrBoxAlt
 	ret
 
 ResetClockAtBedtime:
@@ -653,3 +607,232 @@ CheckDiplomaPokedex:
 .done
     ld [wScriptVar], a
     ret
+
+FlashBloodRed:
+	ldh a, [hCGB]
+	and a
+	ret z
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rWBK], a
+
+	; Fill active BG and OBJ palettes with blood red
+	ld hl, wBGPals2
+	ld bc, 8 palettes
+	call .FillBloodRed
+	ld hl, wOBPals2
+	ld bc, 8 palettes
+	call .FillBloodRed
+
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ld c, 6 ; flash duration in frames (6 = ~0.1s; raise to hold longer)
+	call DelayFrames
+
+	; Restore the map and sprite palettes from wBGPals1 / wOBPals1
+	ld hl, wBGPals1
+	ld de, wBGPals2
+	ld bc, 8 palettes
+	call CopyBytes
+	ld hl, wOBPals1
+	ld de, wOBPals2
+	ld bc, 8 palettes
+	call CopyBytes
+
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	call DelayFrame
+
+	pop af
+	ldh [rWBK], a
+	ret
+
+.FillBloodRed:
+; GBC 15-bit RGB: low byte = red (0..31), high byte = 0 (green/blue = 0).
+; $18 (24) = deep blood red; $1f (31) = brightest pure red; $10 (16) = darker red.
+	ld a, $18
+	ld [hli], a
+	xor a
+	ld [hli], a
+	dec bc
+	dec bc
+	ld a, b
+	or c
+	jr nz, .FillBloodRed
+	ret
+
+FlashBloodRedSlow:
+	ldh a, [hCGB]
+	and a
+	ret z
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rWBK], a
+
+	; Start with a full blood-red flash
+	ld hl, wBGPals2
+	ld bc, 8 palettes
+	call FlashBloodRed.FillBloodRed
+	ld hl, wOBPals2
+	ld bc, 8 palettes
+	call FlashBloodRed.FillBloodRed
+
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ld c, 6 ; how long the solid-red flash holds before fading (in frames)
+	call DelayFrames
+
+	; Smoothly fade back from blood red to wBGPals1 / wOBPals1
+	ld c, 1
+.fade_loop
+	push bc
+	ld hl, wBGPals1
+	ld de, wBGPals2
+	call .FadePaletteBlock
+	pop bc
+
+	push bc
+	ld hl, wOBPals1
+	ld de, wOBPals2
+	call .FadePaletteBlock
+	pop bc
+
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	push bc
+	ld c, 4 ; frames per fade step (raise to 5-6 for a slower fade)
+	call DelayFrames
+	pop bc
+
+	inc c
+	ld a, c
+	cp 8
+	jr c, .fade_loop
+
+	; Final step: restore the exact normal palettes
+	ld hl, wBGPals1
+	ld de, wBGPals2
+	ld bc, 8 palettes
+	call CopyBytes
+	ld hl, wOBPals1
+	ld de, wOBPals2
+	ld bc, 8 palettes
+	call CopyBytes
+
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	call DelayFrame
+
+	pop af
+	ldh [rWBK], a
+	ret
+
+.FadePaletteBlock:
+	ld b, 32
+.color_loop
+	push bc
+	push de
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	push hl
+
+	; Red: blend from $18 (blood red) toward target Red
+	ld a, e
+	and $1f
+	ld l, a
+	ld b, c
+	xor a
+.r_target
+	add l
+	dec b
+	jr nz, .r_target
+	ld l, a
+	ld a, 8
+	sub c
+	ld b, a
+	ld a, l
+.r_start
+	add $18 ; keep this matching the red shade in FlashBloodRed.FillBloodRed
+	dec b
+	jr nz, .r_start
+	rrca
+	rrca
+	rrca
+	and $1f
+	ld h, a
+
+	; Green: blend from 0 toward target Green
+	ld a, e
+	rlca
+	rlca
+	rlca
+	and $07
+	ld l, a
+	ld a, d
+	and $03
+	rlca
+	rlca
+	rlca
+	or l
+	call .ScaleFromZero
+	ld l, a
+
+	and $07
+	rrca
+	rrca
+	rrca
+	or h
+	ld e, a
+
+	ld a, l
+	rrca
+	rrca
+	rrca
+	and $03
+	ld h, a
+
+	; Blue: blend from 0 toward target Blue
+	ld a, d
+	rrca
+	rrca
+	and $1f
+	call .ScaleFromZero
+	add a
+	add a
+	or h
+
+	ld b, a
+	ld c, e
+	pop hl
+	pop de
+	ld a, c
+	ld [de], a
+	inc de
+	ld a, b
+	ld [de], a
+	inc de
+
+	pop bc
+	dec b
+	jp nz, .color_loop
+	ret
+
+.ScaleFromZero:
+	ld l, a
+	ld b, c
+	xor a
+.scale_loop
+	add l
+	dec b
+	jr nz, .scale_loop
+	rrca
+	rrca
+	rrca
+	and $1f
+	ret

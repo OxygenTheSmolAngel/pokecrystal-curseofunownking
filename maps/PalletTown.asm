@@ -31,6 +31,11 @@ PalletTownSign:
 RedsHouseSign:
 	jumptext RedsHouseSignText
 
+RockByWater:
+	opentext
+	writetext RockByWaterText
+	special Reset
+
 OaksLabSign:
 	jumptext OaksLabSignText
 
@@ -65,6 +70,40 @@ RedsHouseSignText:
 	text "RED'S HOUSE"
 	done
 
+RockByWaterText:
+	text "There's a new"
+	line "rock by the"
+	cont "water."
+	cont ""
+	cont ""
+	cont ""
+	cont ""
+	cont ""
+	cont ""
+	cont "Wait, when did it"
+	cont "get here???"
+
+	para "This is not"
+	line "supposed to"
+	cont "be here."
+
+	para "Why is it"
+	line "here?"
+
+	para "Why is it"
+	line "here why is"
+	cont "it here why"
+	cont "is it here"
+	cont "why is it"
+	cont "here why is"
+	cont "it here why"
+	cont "is it here"
+	cont "why is it"
+	cont "here why is"
+	cont "it here why"
+	cont "is it here"
+	done
+
 OaksLabSignText:
 	text "OAK #MON"
 	line "RESEARCH LAB"
@@ -97,3 +136,4 @@ PalletTown_MapEvents:
 	object_event  5, 17, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PalletTownUnownScript, EVENT_UNOWNKING_ROADBLOCKS
 	object_event  6, 17, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PalletTownUnownScript, EVENT_UNOWNKING_ROADBLOCKS
 	object_event  7, 17, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PalletTownUnownScript, EVENT_UNOWNKING_ROADBLOCKS
+	object_event  2, 15, SPRITE_ROCK, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RockByWater, -1
