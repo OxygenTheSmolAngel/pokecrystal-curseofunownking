@@ -439,24 +439,24 @@ YoungsterGroup:
 
 	; YOUNGSTER (9)
 	db "WARREN@", TRAINERTYPE_NORMAL
-	db 35, FEAROW
+	db 43, FEAROW
 	db -1 ; end
 
 	; YOUNGSTER (10)
 	db "JIMMY@", TRAINERTYPE_NORMAL
-	db 33, RATICATE
-	db 33, ARBOK
+	db 41, RATICATE
+	db 41, ARBOK
 	db -1 ; end
 
 	; YOUNGSTER (11)
 	db "OWEN@", TRAINERTYPE_NORMAL
-	db 35, GROWLITHE
+	db 43, ARCANINE
 	db -1 ; end
 
 	; YOUNGSTER (12)
 	db "JASON@", TRAINERTYPE_NORMAL
-	db 33, SANDSLASH
-	db 33, CROBAT
+	db 41, SANDSLASH
+	db 41, CROBAT
 	db -1 ; end
 
 	; YOUNGSTER (13)
@@ -478,10 +478,10 @@ SchoolboyGroup:
 
 	; SCHOOLBOY (2)
 	db "KIPP@", TRAINERTYPE_NORMAL
-	db 27, VOLTORB
-	db 27, MAGNEMITE
-	db 31, VOLTORB
-	db 31, MAGNETON
+	db 37, VOLTORB
+	db 37, MAGNEMITE
+	db 41, ELECTRODE
+	db 41, MAGNETON
 	db -1 ; end
 
 	; SCHOOLBOY (3)
@@ -491,41 +491,41 @@ SchoolboyGroup:
 
 	; SCHOOLBOY (4)
 	db "JOHNNY@", TRAINERTYPE_NORMAL
-	db 29, BELLSPROUT
-	db 31, WEEPINBELL
-	db 33, VICTREEBEL
+	db 37, BELLSPROUT
+	db 39, WEEPINBELL
+	db 41, VICTREEBEL
 	db -1 ; end
 
 	; SCHOOLBOY (5)
 	db "DANNY@", TRAINERTYPE_NORMAL
-	db 31, JYNX
-	db 31, ELECTABUZZ
-	db 31, MAGMAR
+	db 41, JYNX
+	db 41, ELECTABUZZ
+	db 41, MAGMAR
 	db -1 ; end
 
 	; SCHOOLBOY (6)
 	db "TOMMY@", TRAINERTYPE_NORMAL
-	db 32, XATU
-	db 34, ALAKAZAM
+	db 40, XATU
+	db 42, ALAKAZAM
 	db -1 ; end
 
 	; SCHOOLBOY (7)
 	db "DUDLEY@", TRAINERTYPE_NORMAL
-	db 35, ODDISH
+	db 43, BELLOSSOM
 	db -1 ; end
 
 	; SCHOOLBOY (8)
 	db "JOE@", TRAINERTYPE_NORMAL
-	db 33, TANGELA
-	db 33, VAPOREON
+	db 41, TANGELA
+	db 41, VAPOREON
 	db -1 ; end
 
 	; SCHOOLBOY (9)
 	db "BILLY@", TRAINERTYPE_NORMAL
-	db 27, PARAS
-	db 27, PARAS
-	db 27, POLIWHIRL
-	db 35, DITTO
+	db 35, PARAS
+	db 35, PARASECT
+	db 35, POLIWRATH
+	db 43, DITTO
 	db -1 ; end
 
 	; SCHOOLBOY (10)
@@ -535,14 +535,14 @@ SchoolboyGroup:
 
 	; SCHOOLBOY (11)
 	db "NATE@", TRAINERTYPE_NORMAL
-	db 32, LEDIAN
-	db 32, EXEGGUTOR
+	db 42, LEDIAN
+	db 42, EXEGGUTOR
 	db -1 ; end
 
 	; SCHOOLBOY (12)
 	db "RICKY@", TRAINERTYPE_NORMAL
-	db 32, AIPOM
-	db 32, DITTO
+	db 42, AIPOM
+	db 42, DITTO
 	db -1 ; end
 
 	; SCHOOLBOY (13)
@@ -675,25 +675,25 @@ BirdKeeperGroup:
 	; BIRD_KEEPER (8)
 	db "HANK@", TRAINERTYPE_NORMAL
 	db 12, PIDGEY
-	db 34, PIDGEOT
+	db 42, PIDGEOT
 	db -1 ; end
 
 	; BIRD_KEEPER (9)
 	db "ROY@", TRAINERTYPE_NORMAL
-	db 29, FEAROW
-	db 35, FEAROW
+	db 37, FEAROW
+	db 43, FEAROW
 	db -1 ; end
 
 	; BIRD_KEEPER (10)
 	db "BORIS@", TRAINERTYPE_NORMAL
-	db 30, DODUO
-	db 28, DODUO
-	db 32, DODRIO
+	db 38, DODUO
+	db 40, DODRIO
+	db 42, DODRIO
 	db -1 ; end
 
 	; BIRD_KEEPER (11)
 	db "BOB@", TRAINERTYPE_NORMAL
-	db 34, NOCTOWL
+	db 42, NOCTOWL
 	db -1 ; end
 
 	; BIRD_KEEPER (12)
@@ -715,13 +715,13 @@ BirdKeeperGroup:
 
 	; BIRD_KEEPER (15)
 	db "PERRY@", TRAINERTYPE_NORMAL
-	db 34, FARFETCH_D
+	db 42, FARFETCH_D
 	db -1 ; end
 
 	; BIRD_KEEPER (16)
 	db "BRET@", TRAINERTYPE_NORMAL
-	db 32, PIDGEOTTO
-	db 32, FEAROW
+	db 42, PIDGEOT
+	db 42, FEAROW
 	db -1 ; end
 
 	; BIRD_KEEPER (17)
@@ -756,9 +756,9 @@ LassGroup:
 
 	; LASS (3)
 	db "ALICE@", TRAINERTYPE_NORMAL
-	db 30, GLOOM
-	db 34, ARBOK
-	db 30, GLOOM
+	db 38, VILEPLUME
+	db 42, ARBOK
+	db 38, BELLOSSOM
 	db -1 ; end
 
 	; LASS (4)
@@ -774,30 +774,30 @@ LassGroup:
 
 	; LASS (6)
 	db "LINDA@", TRAINERTYPE_NORMAL
-	db 30, BULBASAUR
-	db 32, IVYSAUR
-	db 34, VENUSAUR
+	db 38, BULBASAUR
+	db 40, IVYSAUR
+	db 42, VENUSAUR
 	db -1 ; end
 
 	; LASS (7)
 	db "LAURA@", TRAINERTYPE_NORMAL
-	db 28, GLOOM
-	db 31, PIDGEOTTO
-	db 31, BELLOSSOM
+	db 38, VILEPLUME
+	db 41, PIDGEOT
+	db 41, BELLOSSOM
 	db -1 ; end
 
 	; LASS (8)
 	db "SHANNON@", TRAINERTYPE_NORMAL
-	db 29, PARAS
-	db 29, PARAS
-	db 32, PARASECT
+	db 39, PARAS
+	db 39, PARAS
+	db 42, PARASECT
 	db -1 ; end
 
 	; LASS (9)
 	db "MICHELLE@", TRAINERTYPE_NORMAL
-	db 32, SKIPLOOM
-	db 33, HOPPIP
-	db 34, JUMPLUFF
+	db 40, SKIPLOOM
+	db 41, JUMPLUFF
+	db 42, JUMPLUFF
 	db -1 ; end
 
 	; LASS (10)
@@ -808,8 +808,8 @@ LassGroup:
 
 	; LASS (11)
 	db "ELLEN@", TRAINERTYPE_NORMAL
-	db 30, WIGGLYTUFF
-	db 34, GRANBULL
+	db 38, WIGGLYTUFF
+	db 42, GRANBULL
 	db -1 ; end
 
 	; LASS (12)
@@ -957,16 +957,16 @@ CooltrainerMGroup:
 
 	; COOLTRAINERM (16)
 	db "SEAN@", TRAINERTYPE_NORMAL
-	db 35, FLAREON
-	db 35, TANGELA
-	db 35, TAUROS
+	db 43, FLAREON
+	db 43, TANGELA
+	db 43, TAUROS
 	db -1 ; end
 
 	; COOLTRAINERM (17)
 	db "KEVIN@", TRAINERTYPE_NORMAL
-	db 38, RHYHORN
-	db 35, CHARMELEON
-	db 35, WARTORTLE
+	db 45, RHYDON
+	db 42, CHARIZARD
+	db 42, BLASTOISE
 	db -1 ; end
 
 	; COOLTRAINERM (18)
@@ -1063,15 +1063,15 @@ CooltrainerFGroup:
 
 	; COOLTRAINERF (13)
 	db "CAROL@", TRAINERTYPE_NORMAL
-	db 35, ELECTRODE
-	db 35, STARMIE
-	db 35, NINETALES
+	db 43, ELECTRODE
+	db 43, STARMIE
+	db 43, NINETALES
 	db -1 ; end
 
 	; COOLTRAINERF (14)
 	db "QUINN@", TRAINERTYPE_NORMAL
-	db 38, IVYSAUR
-	db 38, STARMIE
+	db 45, VENUSAUR
+	db 45, STARMIE
 	db -1 ; end
 
 	; COOLTRAINERF (15)
@@ -1148,8 +1148,8 @@ BeautyGroup:
 
 	; BEAUTY (6)
 	db "CASSIE@", TRAINERTYPE_NORMAL
-	db 28, VILEPLUME
-	db 34, BUTTERFREE
+	db 36, VILEPLUME
+	db 42, BUTTERFREE
 	db -1 ; end
 
 	; BEAUTY (7)
@@ -1191,9 +1191,9 @@ BeautyGroup:
 
 	; BEAUTY (14)
 	db "JULIA@", TRAINERTYPE_NORMAL
-	db 32, PARAS
-	db 32, EXEGGCUTE
-	db 35, PARASECT
+	db 40, PARAS
+	db 40, EXEGGUTOR
+	db 43, PARASECT
 	db -1 ; end
 
 	; BEAUTY (15)
@@ -1252,8 +1252,8 @@ PokemaniacGroup:
 
 	; POKEMANIAC (8)
 	db "ETHAN@", TRAINERTYPE_NORMAL
-	db 31, RHYHORN
-	db 31, RHYDON
+	db 41, RHYHORN
+	db 41, PUPITAR
 	db -1 ; end
 
 	; POKEMANIAC (9)
@@ -1493,13 +1493,13 @@ GentlemanGroup:
 
 	; GENTLEMAN (2)
 	db "EDWARD@", TRAINERTYPE_NORMAL
-	db 33, PERSIAN
+	db 41, PERSIAN
 	db -1 ; end
 
 	; GENTLEMAN (3)
 	db "GREGORY@", TRAINERTYPE_NORMAL
-	db 37, PIKACHU
-	db 33, FLAAFFY
+	db 44, RAICHU
+	db 40, AMPHAROS
 	db -1 ; end
 
 	; GENTLEMAN (4)
@@ -1526,18 +1526,18 @@ SkierGroup:
 TeacherGroup:
 	; TEACHER (1)
 	db "COLETTE@", TRAINERTYPE_NORMAL
-	db 36, CLEFAIRY
+	db 43, CLEFABLE
 	db -1 ; end
 
 	; TEACHER (2)
 	db "HILLARY@", TRAINERTYPE_NORMAL
-	db 32, AIPOM
-	db 36, CUBONE
+	db 39, AIPOM
+	db 43, MAROWAK
 	db -1 ; end
 
 	; TEACHER (3)
 	db "SHIRLEY@", TRAINERTYPE_NORMAL
-	db 35, JIGGLYPUFF
+	db 43, WIGGLYTUFF
 	db -1 ; end
 
 SabrinaGroup:
@@ -1557,15 +1557,15 @@ BugCatcherGroup:
 
 	; BUG_CATCHER (2)
 	db "ROB@", TRAINERTYPE_NORMAL
-	db 32, BEEDRILL
-	db 32, BUTTERFREE
+	db 42, BEEDRILL
+	db 42, BUTTERFREE
 	db -1 ; end
 
 	; BUG_CATCHER (3)
 	db "ED@", TRAINERTYPE_NORMAL
-	db 30, BEEDRILL
-	db 30, BEEDRILL
-	db 30, BEEDRILL
+	db 40, PINSIR
+	db 40, HERACROSS
+	db 40, BEEDRILL
 	db -1 ; end
 
 	; BUG_CATCHER (4)
@@ -1601,8 +1601,8 @@ BugCatcherGroup:
 
 	; BUG_CATCHER (9)
 	db "KEN@", TRAINERTYPE_NORMAL
-	db 30, ARIADOS
-	db 32, PINSIR
+	db 40, ARIADOS
+	db 42, PINSIR
 	db -1 ; end
 
 	; BUG_CATCHER (10)
@@ -1623,7 +1623,7 @@ BugCatcherGroup:
 
 	; BUG_CATCHER (12)
 	db "DOUG@", TRAINERTYPE_NORMAL
-	db 34, ARIADOS
+	db 42, ARIADOS
 	db -1 ; end
 
 	; BUG_CATCHER (13)
@@ -1684,14 +1684,14 @@ FisherGroup:
 
 	; FISHER (3)
 	db "ARNOLD@", TRAINERTYPE_NORMAL
-	db 34, TENTACRUEL
+	db 42, TENTACRUEL
 	db -1 ; end
 
 	; FISHER (4)
 	db "KYLE@", TRAINERTYPE_NORMAL
-	db 28, SEAKING
-	db 31, POLIWHIRL
-	db 31, SEAKING
+	db 38, SEAKING
+	db 41, POLITOED
+	db 41, SEAKING
 	db -1 ; end
 
 	; FISHER (5)
@@ -1741,31 +1741,31 @@ FisherGroup:
 
 	; FISHER (12)
 	db "JONAH@", TRAINERTYPE_NORMAL
-	db 25, SHELLDER
-	db 29, OCTILLERY
-	db 25, REMORAID
-	db 29, CLOYSTER
+	db 35, SHELLDER
+	db 39, OCTILLERY
+	db 35, REMORAID
+	db 39, CLOYSTER
 	db -1 ; end
 
 	; FISHER (13)
 	db "MARTIN@", TRAINERTYPE_NORMAL
-	db 32, REMORAID
-	db 32, REMORAID
+	db 42, REMORAID
+	db 42, OCTILLERY
 	db -1 ; end
 
 	; FISHER (14)
 	db "STEPHEN@", TRAINERTYPE_NORMAL
-	db 25, MAGIKARP
-	db 25, MAGIKARP
-	db 31, QWILFISH
-	db 31, TENTACRUEL
+	db 35, MAGIKARP
+	db 35, QWILFISH
+	db 41, GYARADOS
+	db 41, TENTACRUEL
 	db -1 ; end
 
 	; FISHER (15)
 	db "BARNEY@", TRAINERTYPE_NORMAL
-	db 30, GYARADOS
-	db 30, GYARADOS
-	db 30, GYARADOS
+	db 40, GYARADOS
+	db 40, GYARADOS
+	db 40, GYARADOS
 	db -1 ; end
 
 	; FISHER (16)
@@ -1834,8 +1834,8 @@ FisherGroup:
 SwimmerMGroup:
 	; SWIMMERM (1)
 	db "HAROLD@", TRAINERTYPE_NORMAL
-	db 32, REMORAID
-	db 30, SEADRA
+	db 42, OCTILLERY
+	db 40, KINGDRA
 	db -1 ; end
 
 	; SWIMMERM (2)
@@ -1920,16 +1920,16 @@ SwimmerMGroup:
 
 	; SWIMMERM (14)
 	db "JEROME@", TRAINERTYPE_NORMAL
-	db 26, SEADRA
-	db 28, TENTACOOL
-	db 30, TENTACRUEL
-	db 28, GOLDEEN
+	db 36, KINGDRA
+	db 38, TENTACRUEL
+	db 40, TENTACRUEL
+	db 38, SEAKING
 	db -1 ; end
 
 	; SWIMMERM (15)
 	db "TUCKER@", TRAINERTYPE_NORMAL
-	db 30, SHELLDER
-	db 34, CLOYSTER
+	db 38, CLOYSTER
+	db 42, CLOYSTER
 	db -1 ; end
 
 	; SWIMMERM (16)
@@ -1941,14 +1941,14 @@ SwimmerMGroup:
 
 	; SWIMMERM (17)
 	db "CAMERON@", TRAINERTYPE_NORMAL
-	db 34, MARILL
+	db 42, AZUMARILL
 	db -1 ; end
 
 	; SWIMMERM (18)
 	db "SETH@", TRAINERTYPE_NORMAL
-	db 29, QUAGSIRE
-	db 29, OCTILLERY
-	db 32, QUAGSIRE
+	db 39, QUAGSIRE
+	db 39, OCTILLERY
+	db 42, QUAGSIRE
 	db -1 ; end
 
 	; SWIMMERM (19)
@@ -1967,9 +1967,9 @@ SwimmerMGroup:
 
 	; SWIMMERM (21)
 	db "PARKER@", TRAINERTYPE_NORMAL
-	db 32, HORSEA
-	db 32, HORSEA
-	db 35, SEADRA
+	db 40, HORSEA
+	db 40, SEADRA
+	db 43, KINGDRA
 	db -1 ; end
 
 SwimmerFGroup:
@@ -2036,7 +2036,7 @@ SwimmerFGroup:
 
 	; SWIMMERF (12)
 	db "DAWN@", TRAINERTYPE_NORMAL
-	db 34, SEAKING
+	db 42, SEAKING
 	db -1 ; end
 
 	; SWIMMERF (13)
@@ -2046,15 +2046,15 @@ SwimmerFGroup:
 
 	; SWIMMERF (14)
 	db "NICOLE@", TRAINERTYPE_NORMAL
-	db 29, MARILL
-	db 29, MARILL
-	db 32, LAPRAS
+	db 39, AZUMARILL
+	db 39, AZUMARILL
+	db 42, LAPRAS
 	db -1 ; end
 
 	; SWIMMERF (15)
 	db "LORI@", TRAINERTYPE_NORMAL
-	db 32, STARMIE
-	db 32, STARMIE
+	db 42, STARMIE
+	db 42, STARMIE
 	db -1 ; end
 
 	; SWIMMERF (16)
@@ -2064,21 +2064,21 @@ SwimmerFGroup:
 
 	; SWIMMERF (17)
 	db "NIKKI@", TRAINERTYPE_NORMAL
-	db 28, SEEL
-	db 28, SEEL
-	db 28, SEEL
-	db 28, DEWGONG
+	db 40, SEEL
+	db 40, DEWGONG
+	db 40, DEWGONG
+	db 40, MANTINE
 	db -1 ; end
 
 	; SWIMMERF (18)
 	db "DIANA@", TRAINERTYPE_NORMAL
-	db 37, GOLDUCK
+	db 44, GOLDUCK
 	db -1 ; end
 
 	; SWIMMERF (19)
 	db "BRIANA@", TRAINERTYPE_NORMAL
-	db 35, SEAKING
-	db 35, SEAKING
+	db 43, SEAKING
+	db 43, SEAKING
 	db -1 ; end
 
 SailorGroup:
@@ -2115,28 +2115,28 @@ SailorGroup:
 
 	; SAILOR (6)
 	db "JEFF@", TRAINERTYPE_NORMAL
-	db 32, RATICATE
-	db 32, RATICATE
+	db 42, RATICATE
+	db 42, FURRET
 	db -1 ; end
 
 	; SAILOR (7)
 	db "GARRETT@", TRAINERTYPE_NORMAL
-	db 34, KINGLER
+	db 42, KINGLER
 	db -1 ; end
 
 	; SAILOR (8)
 	db "KENNETH@", TRAINERTYPE_NORMAL
-	db 28, MACHOP
-	db 28, MACHOP
-	db 28, POLIWRATH
-	db 28, MACHOP
+	db 40, MACHOP
+	db 40, MACHOKE
+	db 40, POLIWRATH
+	db 40, MACHAMP
 	db -1 ; end
 
 	; SAILOR (9)
 	db "STANLY@", TRAINERTYPE_NORMAL
-	db 31, MACHOP
-	db 33, MACHOKE
-	db 26, PSYDUCK
+	db 39, MACHOKE
+	db 41, MACHAMP
+	db 34, GOLDUCK
 	db -1 ; end
 
 	; SAILOR (10)
@@ -2194,27 +2194,28 @@ SuperNerdGroup:
 
 	; SUPER_NERD (6)
 	db "SAM@", TRAINERTYPE_NORMAL
-	db 34, GRIMER
-	db 34, MUK
+	db 42, MUK
+	db 42, WEEZING
 	db -1 ; end
 
 	; SUPER_NERD (7)
 	db "TOM@", TRAINERTYPE_NORMAL
-	db 32, MAGNEMITE
-	db 32, MAGNEMITE
-	db 32, MAGNEMITE
+	db 42, MAGNEMITE
+	db 42, MAGNEMITE
+	db 42, MAGNETON
 	db -1 ; end
 
 	; SUPER_NERD (8)
 	db "PAT@", TRAINERTYPE_NORMAL
-	db 36, PORYGON
+	db 40, PORYGON
+	db 43, PORYGON2
 	db -1 ; end
 
 	; SUPER_NERD (9)
 	db "SHAWN@", TRAINERTYPE_NORMAL
-	db 31, MAGNEMITE
-	db 33, MUK
-	db 31, MAGNEMITE
+	db 39, MAGNEMITE
+	db 41, MUK
+	db 39, MAGNETON
 	db -1 ; end
 
 	; SUPER_NERD (10)
@@ -2311,15 +2312,15 @@ Rival2Group:
 GuitaristGroup:
 	; GUITARIST (1)
 	db "CLYDE@", TRAINERTYPE_NORMAL
-	db 34, ELECTABUZZ
+	db 42, ELECTABUZZ
 	db -1 ; end
 
 	; GUITARIST (2)
 	db "VINCENT@", TRAINERTYPE_NORMAL
-	db 27, MAGNEMITE
-	db 33, VOLTORB
-	db 32, MAGNEMITE
-	db 32, MAGNEMITE
+	db 35, MAGNETON
+	db 41, ELECTRODE
+	db 40, LANTURN
+	db 40, MAGNETON
 	db -1 ; end
 
 HikerGroup:
@@ -2406,34 +2407,34 @@ HikerGroup:
 
 	; HIKER (13)
 	db "TIM@", TRAINERTYPE_NORMAL
-	db 31, GRAVELER
-	db 31, GRAVELER
-	db 31, GRAVELER
+	db 41, GRAVELER
+	db 41, GOLEM
+	db 41, PUPITAR
 	db -1 ; end
 
 	; HIKER (14)
 	db "NOLAND@", TRAINERTYPE_NORMAL
-	db 31, SANDSLASH
-	db 33, GOLEM
+	db 39, SANDSLASH
+	db 41, GOLEM
 	db -1 ; end
 
 	; HIKER (15)
 	db "SIDNEY@", TRAINERTYPE_NORMAL
-	db 34, DUGTRIO
-	db 32, ONIX
+	db 42, DUGTRIO
+	db 40, STEELIX
 	db -1 ; end
 
 	; HIKER (16)
 	db "KENNY@", TRAINERTYPE_NORMAL
-	db 27, SANDSLASH
-	db 29, GRAVELER
-	db 31, GOLEM
-	db 29, GRAVELER
+	db 37, SANDSLASH
+	db 39, GRAVELER
+	db 41, GOLEM
+	db 39, FORRETRESS
 	db -1 ; end
 
 	; HIKER (17)
 	db "JIM@", TRAINERTYPE_NORMAL
-	db 35, MACHAMP
+	db 43, MACHAMP
 	db -1 ; end
 
 	; HIKER (18)
@@ -2484,46 +2485,46 @@ BikerGroup:
 
 	; BIKER (3)
 	db "DWAYNE@", TRAINERTYPE_NORMAL
-	db 27, KOFFING
-	db 28, KOFFING
-	db 29, KOFFING
-	db 30, KOFFING
+	db 37, KOFFING
+	db 38, WEEZING
+	db 39, ARIADOS
+	db 40, CROBAT
 	db -1 ; end
 
 	; BIKER (4)
 	db "HARRIS@", TRAINERTYPE_NORMAL
-	db 34, FLAREON
+	db 42, FLAREON
 	db -1 ; end
 
 	; BIKER (5)
 	db "ZEKE@", TRAINERTYPE_NORMAL
-	db 32, KOFFING
-	db 32, KOFFING
+	db 42, WEEZING
+	db 42, WEEZING
 	db -1 ; end
 
 	; BIKER (6)
 	db "CHARLES@", TRAINERTYPE_NORMAL
-	db 30, KOFFING
-	db 30, CHARMELEON
-	db 30, WEEZING
+	db 40, WEEZING
+	db 40, CHARIZARD
+	db 40, UMBREOn
 	db -1 ; end
 
 	; BIKER (7)
 	db "RILEY@", TRAINERTYPE_NORMAL
-	db 34, WEEZING
+	db 42, WEEZING
 	db -1 ; end
 
 	; BIKER (8)
 	db "JOEL@", TRAINERTYPE_NORMAL
-	db 32, MAGMAR
-	db 32, MAGMAR
+	db 42, MAGMAR
+	db 42, MAGMAR
 	db -1 ; end
 
 	; BIKER (9)
 	db "GLENN@", TRAINERTYPE_NORMAL
-	db 28, KOFFING
-	db 30, MAGMAR
-	db 32, WEEZING
+	db 38, WEEZING
+	db 40, MAGMAR
+	db 42, WEEZING
 	db -1 ; end
 
 BlaineGroup:
@@ -2550,18 +2551,18 @@ BurglarGroup:
 
 	; BURGLAR (3)
 	db "COREY@", TRAINERTYPE_NORMAL
-	db 25, KOFFING
-	db 28, MAGMAR
-	db 25, KOFFING
-	db 30, KOFFING
+	db 35, WEEZING
+	db 38, MAGMAR
+	db 35, SNEASEL
+	db 40, MURKROW
 	db -1 ; end
 
 FirebreatherGroup:
 	; FIREBREATHER (1)
 	db "OTIS@", TRAINERTYPE_NORMAL
-	db 29, MAGMAR
-	db 32, WEEZING
-	db 29, MAGMAR
+	db 39, MAGMAR
+	db 42, WEEZING
+	db 39, NINETALES
 	db -1 ; end
 
 	; FIREBREATHER (2)
@@ -2578,8 +2579,8 @@ FirebreatherGroup:
 
 	; FIREBREATHER (4)
 	db "BURT@", TRAINERTYPE_NORMAL
-	db 32, KOFFING
-	db 32, SLUGMA
+	db 42, WEEZING
+	db 42, MAGCARGO
 	db -1 ; end
 
 	; FIREBREATHER (5)
@@ -2601,9 +2602,9 @@ FirebreatherGroup:
 
 	; FIREBREATHER (8)
 	db "LYLE@", TRAINERTYPE_NORMAL
-	db 28, KOFFING
-	db 31, FLAREON
-	db 28, KOFFING
+	db 38, WEEZING
+	db 41, FLAREON
+	db 38, TYPHLOSION
 	db -1 ; end
 
 JugglerGroup:
@@ -2617,17 +2618,17 @@ JugglerGroup:
 
 	; JUGGLER (2)
 	db "FRITZ@", TRAINERTYPE_NORMAL
-	db 29, MR__MIME
-	db 29, MAGMAR
-	db 29, MACHOKE
+	db 39, MR__MIME
+	db 39, MAGMAR
+	db 39, MACHAMP
 	db -1 ; end
 
 	; JUGGLER (3)
 	db "HORTON@", TRAINERTYPE_NORMAL
-	db 33, ELECTRODE
-	db 33, ELECTRODE
-	db 33, ELECTRODE
-	db 33, ELECTRODE
+	db 41, ELECTRODE
+	db 41, ELECTRODE
+	db 41, ELECTRODE
+	db 41, ELECTRODE
 	db -1 ; end
 
 	; JUGGLER (4)
@@ -2707,9 +2708,9 @@ BlackbeltGroup:
 
 	; BLACKBELT_T (9)
 	db "WAI@", TRAINERTYPE_NORMAL
-	db 30, MACHOKE
-	db 32, MACHOKE
-	db 34, MACHOKE
+	db 38, MACHOP
+	db 40, MACHOKE
+	db 42, MACHAMP
 	db -1 ; end
 
 ExecutiveMGroup:
@@ -2752,19 +2753,19 @@ PsychicGroup:
 
 	; PSYCHIC_T (2)
 	db "FRANKLIN@", TRAINERTYPE_NORMAL
-	db 37, KADABRA
+	db 44, ALAKAZAM
 	db -1 ; end
 
 	; PSYCHIC_T (3)
 	db "HERMAN@", TRAINERTYPE_NORMAL
-	db 30, EXEGGCUTE
-	db 30, EXEGGCUTE
-	db 30, EXEGGUTOR
+	db 40, EXEGGCUTE
+	db 40, EXEGGUTOR
+	db 40, EXEGGUTOR
 	db -1 ; end
 
 	; PSYCHIC_T (4)
 	db "FIDEL@", TRAINERTYPE_NORMAL
-	db 34, XATU
+	db 42, XATU
 	db -1 ; end
 
 	; PSYCHIC_T (5)
@@ -2805,15 +2806,15 @@ PsychicGroup:
 
 	; PSYCHIC_T (11)
 	db "JARED@", TRAINERTYPE_NORMAL
-	db 32, MR__MIME
-	db 32, EXEGGCUTE
-	db 35, EXEGGCUTE
+	db 40, MR__MIME
+	db 40, EXEGGUTOR
+	db 43, EXEGGUTOR
 	db -1 ; end
 
 	; PSYCHIC_T (12)
 	db "RODNEY@", TRAINERTYPE_NORMAL
-	db 29, DROWZEE
-	db 33, HYPNO
+	db 37, DROWZEE
+	db 41, HYPNO
 	db -1 ; end
 
 PicnickerGroup:
@@ -2841,23 +2842,23 @@ PicnickerGroup:
 
 	; PICNICKER (5)
 	db "CINDY@", TRAINERTYPE_NORMAL
-	db 36, NIDOQUEEN
+	db 43, NIDOQUEEN
 	db -1 ; end
 
 	; PICNICKER (6)
 	db "HOPE@", TRAINERTYPE_NORMAL
-	db 34, FLAAFFY
+	db 42, AMPHAROS
 	db -1 ; end
 
 	; PICNICKER (7)
 	db "SHARON@", TRAINERTYPE_NORMAL
-	db 31, FURRET
-	db 33, RAPIDASH
+	db 39, FURRET
+	db 41, RAPIDASH
 	db -1 ; end
 
 	; PICNICKER (8)
 	db "DEBRA@", TRAINERTYPE_NORMAL
-	db 33, SEAKING
+	db 41, SEAKING
 	db -1 ; end
 
 	; PICNICKER (9)
@@ -2888,14 +2889,14 @@ PicnickerGroup:
 
 	; PICNICKER (13)
 	db "HEIDI@", TRAINERTYPE_NORMAL
-	db 32, SKIPLOOM
-	db 32, SKIPLOOM
+	db 42, SKIPLOOM
+	db 42, JUMPLUFF
 	db -1 ; end
 
 	; PICNICKER (14)
 	db "EDNA@", TRAINERTYPE_NORMAL
-	db 30, NIDORINA
-	db 34, RAICHU
+	db 38, NIDOQUEEN
+	db 42, RAICHU
 	db -1 ; end
 
 	; PICNICKER (15)
@@ -2923,7 +2924,7 @@ PicnickerGroup:
 
 	; PICNICKER (19)
 	db "TANYA@", TRAINERTYPE_NORMAL
-	db 37, EXEGGUTOR
+	db 44, EXEGGUTOR
 	db -1 ; end
 
 	; PICNICKER (20)
@@ -2997,25 +2998,25 @@ CamperGroup:
 
 	; CAMPER (5)
 	db "BARRY@", TRAINERTYPE_NORMAL
-	db 36, NIDOKING
+	db 43, NIDOKING
 	db -1 ; end
 
 	; CAMPER (6)
 	db "LLOYD@", TRAINERTYPE_NORMAL
-	db 34, NIDOKING
+	db 42, NIDOKING
 	db -1 ; end
 
 	; CAMPER (7)
 	db "DEAN@", TRAINERTYPE_NORMAL
-	db 33, GOLDUCK
-	db 31, SANDSLASH
+	db 41, GOLDUCK
+	db 39, SANDSLASH
 	db -1 ; end
 
 	; CAMPER (8)
 	db "SID@", TRAINERTYPE_NORMAL
-	db 32, DUGTRIO
-	db 29, PRIMEAPE
-	db 29, POLIWRATH
+	db 42, DUGTRIO
+	db 39, PRIMEAPE
+	db 39, POLIWRATH
 	db -1 ; end
 
 	; CAMPER (9)
@@ -3081,7 +3082,7 @@ CamperGroup:
 
 	; CAMPER (18)
 	db "JERRY@", TRAINERTYPE_NORMAL
-	db 37, SANDSLASH
+	db 44, SANDSLASH
 	db -1 ; end
 
 	; CAMPER (19)
@@ -3237,14 +3238,14 @@ MediumGroup:
 
 	; MEDIUM (6)
 	db "REBECCA@", TRAINERTYPE_NORMAL
-	db 35, DROWZEE
-	db 35, HYPNO
+	db 43, MISDREAVUS
+	db 43, HYPNO
 	db -1 ; end
 
 	; MEDIUM (7)
 	db "DORIS@", TRAINERTYPE_NORMAL
-	db 34, SLOWPOKE
-	db 36, SLOWBRO
+	db 41, SLOWKING
+	db 43, SLOWBRO
 	db -1 ; end
 
 BoarderGroup:
@@ -3281,29 +3282,29 @@ PokefanMGroup:
 
 	; POKEFANM (3)
 	db "ROBERT@", TRAINERTYPE_ITEM
-	db 33, QUAGSIRE,   BERRY
+	db 41, QUAGSIRE,   BERRY
 	db -1 ; end
 
 	; POKEFANM (4)
 	db "JOSHUA@", TRAINERTYPE_ITEM
-	db 23, PIKACHU,    BERRY
-	db 23, PIKACHU,    BERRY
-	db 23, PIKACHU,    BERRY
-	db 23, PIKACHU,    BERRY
-	db 23, PIKACHU,    BERRY
-	db 23, PIKACHU,    BERRY
+	db 35, PIKACHU,    BERRY
+	db 35, PIKACHU,    BERRY
+	db 35, PIKACHU,    BERRY
+	db 35, PIKACHU,    BERRY
+	db 35, PIKACHU,    BERRY
+	db 35, PIKACHU,    BERRY
 	db -1 ; end
 
 	; POKEFANM (5)
 	db "CARTER@", TRAINERTYPE_ITEM
-	db 29, BULBASAUR,  BERRY
-	db 29, CHARMANDER, BERRY
-	db 29, SQUIRTLE,   BERRY
+	db 39, BULBASAUR,  BERRY
+	db 39, CHARMANDER, BERRY
+	db 39, SQUIRTLE,   BERRY
 	db -1 ; end
 
 	; POKEFANM (6)
 	db "TREVOR@", TRAINERTYPE_ITEM
-	db 33, PSYDUCK,    BERRY
+	db 41, PSYDUCK,    BERRY
 	db -1 ; end
 
 	; POKEFANM (7)
@@ -3313,14 +3314,14 @@ PokefanMGroup:
 
 	; POKEFANM (8)
 	db "JEREMY@", TRAINERTYPE_ITEM
-	db 28, MEOWTH,     BERRY
-	db 28, MEOWTH,     BERRY
-	db 28, MEOWTH,     BERRY
+	db 40, MEOWTH,     BERRY
+	db 40, MEOWTH,     BERRY
+	db 40, MEOWTH,     BERRY
 	db -1 ; end
 
 	; POKEFANM (9)
 	db "COLIN@", TRAINERTYPE_ITEM
-	db 32, DELIBIRD,   BERRY
+	db 42, DELIBIRD,   BERRY
 	db -1 ; end
 
 	; POKEFANM (10)
@@ -3335,19 +3336,19 @@ PokefanMGroup:
 
 	; POKEFANM (12)
 	db "ALEX@", TRAINERTYPE_ITEM
-	db 29, NIDOKING,   BERRY
-	db 29, SLOWKING,   BERRY
-	db 29, SEAKING,    BERRY
+	db 39, NIDOKING,   BERRY
+	db 39, SLOWKING,   BERRY
+	db 39, SEAKING,    BERRY
 	db -1 ; end
 
 	; POKEFANM (13)
 	db "REX@", TRAINERTYPE_ITEM
-	db 35, PHANPY,     BERRY
+	db 43, PHANPY,     BERRY
 	db -1 ; end
 
 	; POKEFANM (14)
 	db "ALLAN@", TRAINERTYPE_ITEM
-	db 35, TEDDIURSA,  BERRY
+	db 43, TEDDIURSA,  BERRY
 	db -1 ; end
 
 KimonoGirlGroup:
@@ -3410,26 +3411,26 @@ TwinsGroup:
 
 	; TWINS (5)
 	db "JO & ZOE@", TRAINERTYPE_NORMAL
-	db 35, VICTREEBEL
-	db 35, VILEPLUME
+	db 43, VICTREEBEL
+	db 43, VILEPLUME
 	db -1 ; end
 
 	; TWINS (6)
 	db "JO & ZOE@", TRAINERTYPE_NORMAL
-	db 35, VILEPLUME
-	db 35, VICTREEBEL
+	db 43, VILEPLUME
+	db 43, VICTREEBEL
 	db -1 ; end
 
 	; TWINS (7)
 	db "MEG & PEG@", TRAINERTYPE_NORMAL
-	db 31, TEDDIURSA
-	db 31, PHANPY
+	db 41, URSARING
+	db 41, DONPHAN
 	db -1 ; end
 
 	; TWINS (8)
 	db "MEG & PEG@", TRAINERTYPE_NORMAL
-	db 31, PHANPY
-	db 31, TEDDIURSA
+	db 41, DONPHAN
+	db 41, URSARING
 	db -1 ; end
 
 	; TWINS (9)
@@ -3467,11 +3468,11 @@ PokefanFGroup:
 
 	; POKEFANF (5)
 	db "GEORGIA@", TRAINERTYPE_ITEM
-	db 23, SENTRET,    BERRY
-	db 23, SENTRET,    BERRY
-	db 23, SENTRET,    BERRY
-	db 28, FURRET,     BERRY
-	db 23, SENTRET,    BERRY
+	db 35, SENTRET,    BERRY
+	db 35, SENTRET,    BERRY
+	db 35, SENTRET,    BERRY
+	db 40, FURRET,     BERRY
+	db 35, SENTRET,    BERRY
 	db -1 ; end
 
 	; POKEFANF (6)
