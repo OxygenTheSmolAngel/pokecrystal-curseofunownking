@@ -111,4 +111,5 @@ Music:
 	dba Music_UnownKingBattle
 	dba Music_RuinsOfAlphInteriorSlow
 	dba Music_LegendKanto
+	dba Music_ZeroTwo
 	assert_table_length NUM_MUSIC_SONGS

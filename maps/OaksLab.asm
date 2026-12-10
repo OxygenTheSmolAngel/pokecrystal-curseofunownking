@@ -439,7 +439,7 @@ UnkiSecretTalk:
 	line "already done."
 	
 	para "Plus, I've lost"
-	line "motivation to."
+	line "motivation to"
 	cont "continue killing."
 	
 	para "Enjoy living in"

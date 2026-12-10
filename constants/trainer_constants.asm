@@ -630,6 +630,7 @@ DEF KRIS EQU __trainer_class__
 	const GAKU
 	const MASA
 	const KOJI
+	const ELDER
 
 	trainerclass MEDIUM ; 39
 	const MARTHA

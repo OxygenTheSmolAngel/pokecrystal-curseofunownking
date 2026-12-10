@@ -109,6 +109,7 @@
 	const MUSIC_UNOWNKING_BATTLE             ; 68
 	const MUSIC_RUINS_OF_ALPH_INTERIOR_SLOW  ; 69
 	const MUSIC_LEGENDARY_BATTLE_KANTO       ; 70
+	const MUSIC_ZEROTWO						 ; 71
 DEF NUM_MUSIC_SONGS EQU const_value
 
 ; GetMapMusic picks music for this value (see home/map.asm)

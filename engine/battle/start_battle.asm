@@ -93,9 +93,9 @@ PlayBattleMusic:
 	ld de, MUSIC_JOHTO_WILD_BATTLE
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jr nz, .done
+	jp nz, .done
 	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
-	jr .done
+	jp .done
 
 .kantowild
 	ld de, MUSIC_KANTO_WILD_BATTLE
@@ -121,6 +121,15 @@ PlayBattleMusic:
 	cp SCIENTIST
 	jr z, .done
 
+	ld a, [wOtherTrainerClass]
+	cp SAGE
+	jr nz, .not_elder
+	ld a, [wOtherTrainerID]
+	cp ELDER
+	ld de, MUSIC_JOHTO_GYM_LEADER_BATTLE
+	jp z, .done
+	ld a, [wOtherTrainerClass]
+.not_elder
 
 	ld de, MUSIC_KANTO_GYM_LEADER_BATTLE
 	farcall IsKantoGymLeader

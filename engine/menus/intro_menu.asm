@@ -1022,7 +1022,7 @@ Intro_PlacePlayerSprite:
 	db 10 * TILE_WIDTH + 4,  9 * TILE_WIDTH, 2
 	db 10 * TILE_WIDTH + 4, 10 * TILE_WIDTH, 3
 
-Credits:
+MainMenuCredits:
 	call ClearTilemap
 
       ; Display text

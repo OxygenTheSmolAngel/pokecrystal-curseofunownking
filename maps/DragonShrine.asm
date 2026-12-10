@@ -3,6 +3,7 @@
 	const DRAGONSHRINE_ELDER2
 	const DRAGONSHRINE_ELDER3
 	const DRAGONSHRINE_CLAIR
+	const DRAGONSHRINE_UNKI
 
 DragonShrine_MapScripts:
 	def_scene_scripts
@@ -19,8 +20,14 @@ DragonShrineNoopScene:
 	end
 
 DragonShrineTakeTestScript:
+	disappear DRAGONSHRINE_UNKI
 	applymovement PLAYER, DragonShrinePlayerWalkInMovement
 	applymovement DRAGONSHRINE_ELDER1, DragonShrineElderStepDownMovement
+	special CheckVanillaMode
+	iffalse .NormalTest
+	checkpoke UNOWNKING
+	iftrue .UnownKingBattle
+.NormalTest:
 	opentext
 	writetext DragonShrineElderGreetingText
 	promptbutton
@@ -117,6 +124,7 @@ DragonShrineTakeTestScript:
 	writetext DragonShrinePassedTestText
 	waitbutton
 	closetext
+.ClairEnters:
 	playsound SFX_ENTER_DOOR
 	showemote EMOTE_SHOCK, PLAYER, 15
 	playmusic MUSIC_CLAIR
@@ -189,6 +197,98 @@ DragonShrineTakeTestScript:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	end
 
+.UnownKingBattle:
+	checkevent EVENT_SAGE_ELDER_BATTLE
+	iftrue .BattleRematch
+	opentext
+	writetext DragonShrineElderGreetingAltText
+	promptbutton
+	special FadeOutMusic
+	pause 10
+	writetext DragonShrineElderUnownKingIntroText
+	waitbutton
+	closetext
+	special FadeOutToWhite
+	pause 5
+	playsound SFX_BALL_BOUNCE
+	waitsfx
+	pause 5
+	playsound SFX_BALL_POOF
+	waitsfx
+	appear DRAGONSHRINE_UNKI
+	clearevent EVENT_DRAGON_SHRINE_UNKI
+	pause 5
+	special FadeInFromWhite
+	pause 10
+	applymovement DRAGONSHRINE_ELDER1, DragonShrineElderBigStepUpMovement
+	showemote EMOTE_SHOCK, DRAGONSHRINE_ELDER1, 15
+	cry UNOWNKING
+	pause 10
+	playmusic MUSIC_RUINS_OF_ALPH_INTERIOR_SLOW
+	opentext
+	writetext DragonShrineElderUnownKingComesOutText
+	waitbutton
+	pause 10
+	writetext DragonShrineElderShockedText
+	waitbutton
+	cry UNOWNKING
+	showemote EMOTE_QUESTION, DRAGONSHRINE_UNKI, 15
+	pause 5
+	writetext DragonShrineUnownKingRetortText
+	waitbutton
+	applymovement DRAGONSHRINE_ELDER1, DragonShrineElderStepDownMovement
+	pause 5
+	writetext DragonShrineElderChallengeText
+	waitbutton
+	closetext
+	setevent EVENT_SAGE_ELDER_BATTLE
+
+.BattleRematch
+	opentext
+	writetext DragonShrineElderBattleReturnText
+	waitbutton
+	closetext
+	special FadeOutToWhite
+	pause 5
+	playsound SFX_BALL_BOUNCE
+	waitsfx
+	pause 5
+	playsound SFX_BALL_POOF
+	waitsfx
+	appear DRAGONSHRINE_UNKI
+	clearevent EVENT_DRAGON_SHRINE_UNKI
+	pause 5
+	special FadeInFromWhite
+	pause 10
+	cry UNOWNKING
+	pause 10
+
+	winlosstext DragonShrineElderUnownKingWinText, 0
+	loadtrainer SAGE, ELDER ; <-- make sure ELDER matches your SAGE (13) constant name
+	startbattle
+	reloadmapafterbattle
+	opentext
+	writetext DragonShrineElderUnownKingAfterText
+	waitbutton
+	pause 5
+	setevent EVENT_BEAT_SAGE_ELDER
+	cry UNOWNKING
+	pause 10
+	writetext DragonShrineElderUnownKingLastText
+	waitbutton
+	closetext
+	pause 5
+	special FadeOutToWhite
+	pause 7
+	playsound SFX_BALL_POOF
+	waitsfx
+	disappear DRAGONSHRINE_UNKI
+	setevent EVENT_DRAGON_SHRINE_UNKI
+	pause 5
+	special FadeInFromWhite
+	pause 10
+	sjump .ClairEnters
+
 DragonShrineElder1Script:
 	faceplayer
 	opentext
@@ -243,6 +343,14 @@ DragonShrineElder1Script:
 
 .ReceivedDratini:
 	writetext DragonShrineSymbolicDragonText
+	waitbutton
+	checkevent EVENT_BEAT_SAGE_ELDER
+	iftrue .UnkiSleep
+	closetext
+	end
+
+.UnkiSleep
+	writetext DragonShrineUnkiSleepText
 	waitbutton
 	closetext
 	end
@@ -359,6 +467,12 @@ DragonShrineElderWalkAway2Movement:
 	turn_head DOWN
 	step_end
 
+DragonShrineElderBigStepUpMovement:
+	fix_facing
+	big_step UP
+	remove_fixed_facing
+	step_end
+
 DragonShrineClairWalkInMovement:
 	slow_step UP
 	slow_step UP
@@ -412,6 +526,235 @@ DragonShrineElderGreetingText:
 	cont "a few questions."
 
 	para "Ready?"
+	done
+
+DragonShrineElderGreetingAltText:
+	text "Hm… Good to see"
+	line "you here."
+
+	para "No need to explain"
+	line "why you came."
+
+	para "CLAIR sent you"
+	line "here, didn't she?"
+
+	para "That girl is a"
+	line "handful…"
+
+	para "I am sorry, but I"
+	line "must test you."
+
+	para "Not to worry, you"
+	line "are to answer only"
+	cont "a few..."
+
+	para "...Wait..."
+	done
+
+
+DragonShrineElderUnownKingIntroText:
+	text "...No, it..."
+	line "It cannot be..."
+
+	para "That #MON in"
+	line "your party..."
+
+	para "Send it out."
+
+	para "Send it out this"
+	line "instant!"
+	done
+
+DragonShrineElderUnownKingComesOutText:
+	text "UNOWNKING: Uugh."
+	line "Are we out of"
+	cont "Blackthorn yet?"
+
+	para "I'm so tireeed,"
+	line "and I want to"
+	cont "sleeeeep..."
+	done
+
+DragonShrineElderShockedText:
+	text "ELDER:"
+	line "I can't believe"
+	cont "it..."
+
+	para "It is actually"
+	line "him."
+
+	para "The beast that"
+	line "caused the"
+	cont "calamity all"
+	cont "those years ago."
+
+	para "And <PLAYER>..."
+	line "You're siding"
+	cont "with him!?"
+
+	para "This... This"
+	line "tells me all"
+	cont "that I need to"
+	cont "know."
+
+	para "Your heart is"
+	line "more impure than"
+	cont "I thought."
+
+	para "I don't know if"
+	line "you are aware of"
+	cont "the UNOWNKING's"
+	cont "deeds..."
+
+	para "But I do not want"
+	line "this evil aura to"
+	cont "defile this"
+	cont "sacred shrine."
+
+	para "Now begone!!"
+	done
+
+DragonShrineUnownKingRetortText:
+	text "UNOWNKING:"
+	line "Hey, old man!"
+	cont "Can you cut it"
+	cont "out?"
+
+	para "I get that I have"
+	line "done terrible"
+	cont "things in the"
+	cont "past."
+
+	para "But can you leave"
+	line "<PLAYER> out of"
+	cont "this."
+
+	para "Yes. They may"
+	line "have awakened me"
+	cont "in another time."
+
+	para "But now? They're"
+	line "a good kid."
+
+	para "They've been a"
+	line "trainer worthy of"
+	cont "my loyalty."
+
+	para "As for me, I have"
+	line "retired from the"
+	cont "whole 'causing"
+	cont "calamity' shtick."
+
+	para "I'm done with"
+	line "most of the"
+	cont "bloodthirsty"
+	cont "killings."
+
+	para "Now I just want"
+	line "to take it easy,"
+	cont "and stay by"
+	cont "<PLAYER>'s side."
+
+	para "So please. Let"
+	line "them pass."
+	done
+
+
+DragonShrineElderChallengeText:
+	text "ELDER:"
+	line "Interesting..."
+
+	para "So the beast has"
+	line "had a change of"
+	cont "heart."
+
+	para "Still. Seeing"
+	line "you and <PLAYER>"
+	cont "here is making me"
+	cont "doubtful."
+
+	para "...How about"
+	line "this?"
+
+	para "Beat me in a"
+	line "battle and you"
+	cont "will pass the"
+	cont "test."
+
+	para "Through this, I"
+	line "will be able to"
+	cont "see if you are"
+	cont "pure of heart"
+	cont "or not."
+
+	para "With that said,"
+	line "let us begin."
+	done
+
+DragonShrineElderBattleReturnText:
+	text "So you have"
+	line "returned."
+
+	para "You don't have"
+	line "to say anything."
+
+	para "Let's get this"
+	line "over with."
+	done
+
+DragonShrineElderUnownKingWinText:
+	text "Hmm... I see"
+	line "it now."
+
+	para "This test is"
+	line "over."
+	done
+
+DragonShrineElderUnownKingAfterText:
+	text "ELDER:"
+	line "Impressive..."
+	cont "That bond with"
+	cont "your #MON is"
+	cont "like nothing I've"
+	cont "seen before."
+
+	para "My apologies for"
+	line "my hostility."
+
+	para "But I can see it"
+	line "now."
+
+	para "You care deeply"
+	line "for #MON."
+
+	para "Even for the"
+	line "UNOWNKING, as"
+	cont "unusual as that"
+	cont "is."
+
+	para "That conviction is"
+	line "what is important!"
+
+	para "<PLAYER>, don't"
+	line "lose that belief."
+
+	para "And UNOWNKING?"
+
+	para "Please take care"
+	line "of <PLAYER>,"
+	cont "understood?"
+	done
+
+DragonShrineElderUnownKingLastText:
+	text "UNOWNKING: Oh,"
+	line "uhhhh."
+
+	para "Yeah, sure, I'll"
+	line "try my best."
+
+	para "Okay, I shall go"
+	line "back to my power"
+	cont "nap."
 	done
 
 DragonShrineQuestion1Text:
@@ -530,6 +873,20 @@ DragonShrineSymbolicDragonText:
 
 	para "entrusted with"
 	line "one."
+	done
+
+DragonShrineUnkiSleepText:
+	text "Also, how is"
+	line "the UNOWNKING"
+	cont "doing?"
+
+	para "...Ah. He is"
+	line "still sleeping."
+
+	para "Oh well. At least"
+	line "he seems to be"
+	cont "less dangerous"
+	cont "than I thought."
 	done
 
 DragonShrineClairsGrandfatherText:
@@ -671,3 +1028,4 @@ DragonShrine_MapEvents:
 	object_event  2,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DragonShrineElder2Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	object_event  7,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DragonShrineElder3Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	object_event  4,  8, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGON_SHRINE_CLAIR
+	object_event  4,  3, SPRITE_UNKI, SPRITEMOVEDATA_UNKI_BLINK, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGON_SHRINE_UNKI

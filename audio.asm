@@ -140,7 +140,6 @@ INCLUDE "audio/music/mobilecenter.asm"
 
 SECTION "Extra Songs 1", ROMX
 
-INCLUDE "audio/music/credits.asm"
 INCLUDE "audio/music/clair.asm"
 INCLUDE "audio/music/mobileadapter.asm"
 
@@ -156,6 +155,8 @@ INCLUDE "audio/music/unownkingbattle.asm"
 INCLUDE "audio/music/ruinsofalphinteriorslow.asm"
 INCLUDE "audio/music/man.asm"
 INCLUDE "audio/music/wildbattlelegendary.asm"
+INCLUDE "audio/music/zerotwo.asm"
+INCLUDE "audio/music/credits.asm"
 
 SECTION "Sound Effects", ROMX
 
