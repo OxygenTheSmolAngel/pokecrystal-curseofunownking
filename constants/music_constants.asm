@@ -112,6 +112,7 @@
 	const MUSIC_ZEROTWO						 ; 71
 	const MUSIC_HOOH_BATTLE					 ; 72
 	const MUSIC_LUGIA_BATTLE				 ; 73
+	const MUSIC_BATTLE_TOWER_BATTLE			 ; 74
 DEF NUM_MUSIC_SONGS EQU const_value
 
 ; GetMapMusic picks music for this value (see home/map.asm)

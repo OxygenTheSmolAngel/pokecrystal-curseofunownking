@@ -109,9 +109,15 @@ PlayBattleMusic:
 
 .kantowild
 	ld de, MUSIC_KANTO_WILD_BATTLE
-	jr .done
+	jp .done
 
 .trainermusic
+	ld a, [wInBattleTowerBattle]
+	and a
+	ld de, MUSIC_BATTLE_TOWER_BATTLE
+	jp nz, .done
+	ld a, [wOtherTrainerClass]
+	
 	ld de, MUSIC_CHAMPION_BATTLE
 	cp CHAMPION
 	jr z, .done

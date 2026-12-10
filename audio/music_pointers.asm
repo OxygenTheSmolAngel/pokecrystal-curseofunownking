@@ -114,4 +114,5 @@ Music:
 	dba Music_ZeroTwo
 	dba Music_HoOhBattleHGSS
 	dba Music_LugiaBattleHGSS
+	dba Music_TobyBattle
 	assert_table_length NUM_MUSIC_SONGS

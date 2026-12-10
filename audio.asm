@@ -159,6 +159,7 @@ INCLUDE "audio/music/zerotwo.asm"
 INCLUDE "audio/music/credits.asm"
 INCLUDE "audio/music/hoohbattle.asm"
 INCLUDE "audio/music/lugiabattle.asm"
+INCLUDE "audio/music/battletowerbattle.asm"
 
 SECTION "Sound Effects", ROMX
 
