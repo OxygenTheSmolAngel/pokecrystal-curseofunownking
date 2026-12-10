@@ -276,10 +276,6 @@ Kurt1:
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	pause 15
-	opentext
-	writetext KurtsHouseKurtAhHaISeeText
-	waitbutton
-	closetext
 	playsound SFX_WARP_TO
 	waitsfx
 	pause 35

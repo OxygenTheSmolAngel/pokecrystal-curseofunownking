@@ -3766,6 +3766,10 @@ TryToRunAwayFromBattle:
 	jp z, .cant_escape
 	cp BATTLETYPE_SUICUNE
 	jp z, .cant_escape
+	cp BATTLETYPE_LUGIA
+	jp z, .cant_escape
+	cp BATTLETYPE_HOOH
+	jp z, .cant_escape
 	cp BATTLETYPE_UNOWNKING
 	jp z, .cant_escape_3
 
@@ -6148,11 +6152,17 @@ LoadEnemyMon:
 ; In a wild battle, we pull from the item slots in BaseData
 
 ; Force Item1
-; Used for Ho-Oh, Lugia and Snorlax encounters
-	ld a, [wBattleType]
+ld a, [wBattleType]
 	cp BATTLETYPE_FORCEITEM
+	jr z, .force_item
+	cp BATTLETYPE_LUGIA
+	jr z, .force_item
+	cp BATTLETYPE_HOOH
+	jr nz, .no_force_item
+.force_item
 	ld a, [wBaseItem1]
-	jr z, .UpdateItem
+	jp .UpdateItem
+.no_force_item
 
 ; Failing that, it's all up to chance
 ;  Effective chances:

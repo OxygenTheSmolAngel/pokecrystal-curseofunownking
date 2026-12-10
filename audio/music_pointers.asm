@@ -112,4 +112,6 @@ Music:
 	dba Music_RuinsOfAlphInteriorSlow
 	dba Music_LegendKanto
 	dba Music_ZeroTwo
+	dba Music_HoOhBattleHGSS
+	dba Music_LugiaBattleHGSS
 	assert_table_length NUM_MUSIC_SONGS

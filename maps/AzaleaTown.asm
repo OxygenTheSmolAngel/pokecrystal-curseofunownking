@@ -20,7 +20,6 @@ AzaleaTown_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, AzaleaTownInitializeRoomCallback
-	callback MAPCALLBACK_NEWMAP, AzaleaTownFlypointCallback
 
 AzaleaTownNoop1Scene:
 	end
@@ -31,11 +30,8 @@ AzaleaTownNoop2Scene:
 AzaleaTownNoop3Scene:
 	end
 
-AzaleaTownFlypointCallback:
-	setflag ENGINE_FLYPOINT_AZALEA
-	endcallback
-
 AzaleaTownInitializeRoomCallback:
+	setflag ENGINE_FLYPOINT_AZALEA
 	special ToggleDecorationsVisibility
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
 	checkevent EVENT_INITIALIZED_EVENTS

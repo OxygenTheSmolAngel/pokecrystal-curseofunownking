@@ -80,6 +80,16 @@ PlayBattleMusic:
 	ld de, MUSIC_LEGENDARY_BATTLE_KANTO
 	jp z, .done
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_LUGIA
+	ld de, MUSIC_LUGIA_BATTLE
+	jp z, .done
+
+	ld a, [wBattleType]
+	cp BATTLETYPE_HOOH
+	ld de, MUSIC_HOOH_BATTLE
+	jp z, .done
+
 	; Are we fighting a trainer?
 	ld a, [wOtherTrainerClass]
 	and a
