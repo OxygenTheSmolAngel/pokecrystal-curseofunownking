@@ -190,7 +190,6 @@ Route2NuggetHouse_Blocks:
 PlayersNeighborsHouse_Blocks:
 Route26HealHouse_Blocks:
 DayOfWeekSiblingsHouse_Blocks:
-Route27SandstormHouse_Blocks:
 MrPsychicsHouse_Blocks:
 Route5CleanseTagHouse_Blocks:
 CherrygroveGymSpeechHouse_Blocks:
@@ -1065,5 +1064,8 @@ GoldenrodDeptStoreRoof_Blocks:
 
 EggRoom_Blocks:
 	INCBIN "maps/EggRoom.blk"
+
+Route27SandstormHouse_Blocks:
+	INCBIN "maps/Route27SandstormHouse.blk"
 
 ENDSECTION
