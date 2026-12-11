@@ -25,14 +25,31 @@ CheckForMobileBattleRules:
 	text_end
 
 _CheckForBattleTowerRules:
+; If the party holds more than three Pokémon, only the first three
+; (the ones chosen at the reception desk) are checked.
+	ld a, [wPartyCount]
+	push af
+	cp BATTLETOWER_PARTY_LENGTH + 1
+	jr c, .check
+	ld a, BATTLETOWER_PARTY_LENGTH
+	ld [wPartyCount], a
+.check
 	ld hl, wStringBuffer2
 	ld [hl], '3'
 	inc hl
 	ld [hl], '@'
 	ld de, .PointerTables
 	call BattleTower_ExecuteJumptable
-	ret z
+	jr nz, .failed
+	pop af
+	ld [wPartyCount], a
+	and a
+	ret
+
+.failed
 	call BattleTower_PleaseReturnWhenReady
+	pop af
+	ld [wPartyCount], a
 	scf
 	ret
 
@@ -175,6 +192,102 @@ BattleTower_ExecuteJumptable:
 	call .LoadTextPointer
 	call PrintText
 	pop bc
+	ret
+
+BattleTowerNeedsPartySelection:
+; special: TRUE if the player must choose three Pokémon.
+	ld a, [wPartyCount]
+	cp BATTLETOWER_PARTY_LENGTH + 1
+	ld a, FALSE
+	jr c, .done
+	ld a, TRUE
+.done
+	ld [wScriptVar], a
+	ret
+
+BattleTowerTrimParty:
+; Make the first three party slots the only active ones.
+	ld a, [wPartyCount]
+	cp BATTLETOWER_PARTY_LENGTH + 1
+	ret c
+	ld a, BATTLETOWER_PARTY_LENGTH
+	ld [wPartyCount], a
+	ret
+
+BattleTowerRestoreParty:
+; Restore the full party count from the party species list.
+	ld hl, wPartySpecies
+	ld b, 0
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .done
+	inc b
+	jr .loop
+.done
+	ld a, b
+	ld [wPartyCount], a
+	ret
+
+BattleTowerDrawPickMarker:
+; a = party slot; draw a hollow arrow next to it.
+	hlcoord 0, 1
+	ld bc, 2 * SCREEN_WIDTH
+	call AddNTimes
+	ld [hl], '▷'
+	ret
+
+MACRO battle_tower_pick_slot
+.loop\@
+	farcall InitPartyMenuLayout
+; Bit 7 marks our picker for the party icon animation, so that the
+; icons of the chosen Pokémon move right and uncover the pick arrows.
+	ld a, $80 | \1
+	ld [wSwitchMon], a
+	IF \1 > 0
+	ld a, 0
+	call BattleTowerDrawPickMarker
+	ENDC
+	IF \1 > 1
+	ld a, 1
+	call BattleTowerDrawPickMarker
+	ENDC
+	farcall WaitBGMap
+	farcall SetDefaultBGPAndOBP
+	farcall DelayFrame
+	farcall PartyMenuSelect
+	jp c, .cancel
+	ld a, [wCurPartyMon]
+	cp \1
+	jr c, .loop\@
+	ld a, \1 + 1
+	ld [wSwitchMon], a
+	farcall _SwitchPartyMons
+ENDM
+
+BattleTowerSelectParty:
+; special: let the player choose three Pokémon for the BATTLE ROOM.
+; The chosen Pokémon are moved to the first three party slots.
+	ld a, [wPartyCount]
+	cp BATTLETOWER_PARTY_LENGTH + 1
+	jp c, .ready
+	xor a
+	ld [wPartyMenuActionText], a
+	farcall DisableSpriteUpdates
+	farcall ClearBGPalettes
+	battle_tower_pick_slot 0
+	battle_tower_pick_slot 1
+	battle_tower_pick_slot 2
+	farcall ReturnToMapWithSpeechTextbox
+.ready
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
+
+.cancel
+	farcall ReturnToMapWithSpeechTextbox
+	xor a
+	ld [wScriptVar], a
 	ret
 
 BattleTower_CheckPartyLengthIs3:

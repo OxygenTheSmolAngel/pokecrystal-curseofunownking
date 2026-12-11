@@ -203,4 +203,8 @@ SpecialsPointers::
 
 	add_special InitialSetDSTFlag
 	add_special InitialClearDSTFlag
+	add_special BattleTowerNeedsPartySelection
+	add_special BattleTowerSelectParty
+	add_special BattleTowerTrimParty
+	add_special BattleTowerRestoreParty
 	add_special UnusedDummySpecial ; unused

@@ -229,8 +229,22 @@ RunBattleTowerTrainer:
 	call ReadBTTrainerParty
 	call Clears5_a89a
 
+; Only the first three Pokémon battle in the BATTLE ROOM.
+	ld a, [wPartyCount]
+	cp BATTLETOWER_PARTY_LENGTH + 1
+	jr c, .no_party_trim
+	push af
+	ld a, BATTLETOWER_PARTY_LENGTH
+	ld [wPartyCount], a
+	predef StartBattle
+	pop af
+	ld [wPartyCount], a
+	jr .battle_done
+
+.no_party_trim
 	predef StartBattle
 
+.battle_done
 	farcall LoadPokemonData
 	farcall HealParty
 	ld a, [wBattleResult]

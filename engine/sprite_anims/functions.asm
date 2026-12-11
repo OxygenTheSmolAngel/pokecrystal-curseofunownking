@@ -62,9 +62,32 @@ SpriteAnimFunc_PartyMon:
 	cp [hl]
 	jr z, SpriteAnimFunc_PartyMonSwitch
 
+; Battle Tower picker: move the icons of already chosen Pokémon one
+; tile right, so the hollow arrows are not hidden behind them.
+	ld a, [wSwitchMon]
+	bit 7, a
+	jr z, .normal_x
+	and $7f
+	ld d, a
+	ld a, [hl]
+	dec a
+	cp d
+	jr c, .picked_x
+
+.normal_x
 	ld hl, SPRITEANIMSTRUCT_XCOORD
 	add hl, bc
 	ld [hl], 8 * 2
+
+	ld hl, SPRITEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], 0
+	ret
+
+.picked_x
+	ld hl, SPRITEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld [hl], 8 * 3
 
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
