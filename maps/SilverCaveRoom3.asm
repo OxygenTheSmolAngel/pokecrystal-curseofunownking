@@ -30,7 +30,9 @@ Red:
 	special FadeInFromBlack
 	pause 30
 	special HealParty
-	checkevent EVENT_MEWTWO_CAUGHT
+	setevent EVENT_BEAT_RED
+	setval MEWTWO
+	special MonCheck
 	iftrue .SkipMewtwoCheck
 	pause 10
 	cry MEWTWO

@@ -26,7 +26,8 @@ VermilionPortMewScript:
 	opentext
 	writetext UnusedBoatText
 	waitbutton
-	checkevent EVENT_MEW_CAUGHT
+	setval MEW
+	special MonCheck
 	iftrue .MewBattleEnded
 	checkevent EVENT_BEAT_MEW
 	iftrue .MewBattleEnded

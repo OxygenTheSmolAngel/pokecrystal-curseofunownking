@@ -76,6 +76,14 @@ HallOfFameEnterScript:
 .MoltresResetDone:
 .SkipLegendaryBirdReset:
 	clearevent EVENT_BEAT_MEW
+; MEWTWO returns if it is not caught.
+	checkevent EVENT_BEAT_RED
+	iffalse .SkipMewtwoReset
+	setval MEWTWO
+	special MonCheck
+	iftrue .SkipMewtwoReset
+	clearevent EVENT_BEAT_MEWTWO
+.SkipMewtwoReset:
 	halloffame
 	end
 

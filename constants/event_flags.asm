@@ -1506,7 +1506,8 @@
 	const EVENT_DRAGON_SHRINE_UNKI
 	const EVENT_BEAT_SAGE_ELDER
 	const EVENT_SAGE_ELDER_BATTLE
-; Unused: next 21 events
+	const EVENT_BEAT_RED
+; Unused: next 20 events
 
 	const_next 2048
 DEF NUM_EVENTS EQU const_value ; 800

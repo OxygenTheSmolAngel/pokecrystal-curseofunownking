@@ -5,6 +5,16 @@ CeruleanCave_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, CeruleanCaveMewtwoCallback
+
+CeruleanCaveMewtwoCallback:
+; Keep MEWTWO hidden until RED is beaten.
+; This also fixes saves made before the hide flag was set.
+	checkevent EVENT_BEAT_RED
+	iftrue .MewtwoUnlocked
+	setevent EVENT_BEAT_MEWTWO
+.MewtwoUnlocked
+	endcallback
 
 CeruleanCaveHiddenBerserkGene:
 	hiddenitem BERSERK_GENE, EVENT_FOUND_BERSERK_GENE_IN_CERULEAN_CITY
