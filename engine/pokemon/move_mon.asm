@@ -1489,6 +1489,11 @@ RemoveMonFromPartyOrBoxAlt:
 	; Shift mail
 	ld a, BANK(sPartyMail)
 	call OpenSRAM
+	; If this is the last mon in our party, no need to shift mail.
+	ld hl, wPartyCount
+	ld a, [wCurPartyMon]
+	cp [hl]
+	jr z, .close_sram
 	; Shift our mail messages up.
 	ld hl, sPartyMail
 	ld bc, MAIL_STRUCT_LENGTH
@@ -1510,6 +1515,9 @@ RemoveMonFromPartyOrBoxAlt:
 	pop de
 	pop bc
 	inc b
+	ld a, [wPartyCount]
+	cp b
+	jr nz, .loop2
 .close_sram
 	jp CloseSRAM
 

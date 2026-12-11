@@ -264,7 +264,7 @@ DragonShrineTakeTestScript:
 	pause 10
 
 	winlosstext DragonShrineElderUnownKingWinText, 0
-	loadtrainer SAGE, ELDER ; <-- make sure ELDER matches your SAGE (13) constant name
+	loadtrainer SAGE, ELDER
 	startbattle
 	reloadmapafterbattle
 	opentext

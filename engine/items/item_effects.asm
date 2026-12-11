@@ -2556,6 +2556,8 @@ SlowpokeTailEffect:
 	ld a, [wBattleType]
 	cp BATTLETYPE_UNOWNKING
 	jr nz, .no_effect
+	; The tail only works in the Unown King fight,
+	; when GOLD is on a full 3-Pokemon team.
 	ld a, [wPartyCount]
 	cp 3
 	jr nz, .no_effect

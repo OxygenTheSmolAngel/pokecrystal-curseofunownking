@@ -285,11 +285,21 @@ SetHour:
 	ld [hl], a
 
 .okay
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	hlcoord 4, 9
+	jr nz, .ClearHourDigits
 	hlcoord 4, 5
+.ClearHourDigits
 	ld a, ' '
 	ld bc, 15
 	call ByteFill
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	hlcoord 4, 9
+	jr nz, .RedrawHourDigits
 	hlcoord 4, 5
+.RedrawHourDigits
 	call DisplayHourOClock
 	call WaitBGMap
 	and a
@@ -374,11 +384,21 @@ SetMinutes:
 	inc a
 	ld [hl], a
 .finish_dpad
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	hlcoord 12, 9
+	jr nz, .ClearMinuteDigits
 	hlcoord 12, 5
+.ClearMinuteDigits
 	ld a, ' '
 	ld bc, 7
 	call ByteFill
+	ld a, [wTimeSetBufferEnd - 1]
+	cp TIMESET_MODE_BEDTIME
+	hlcoord 12, 9
+	jr nz, .RedrawMinuteDigits
 	hlcoord 12, 5
+.RedrawMinuteDigits
 	call DisplayMinutesWithMinString
 	call WaitBGMap
 	and a

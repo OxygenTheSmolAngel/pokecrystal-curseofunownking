@@ -2644,6 +2644,8 @@ HandlePlayerMonFaint:
 	ld a, [wBattleType]
 	cp BATTLETYPE_UNOWNKING
 	jp nz, .donothing
+	; In the Unown King fight, GOLD joins the party, but only
+	; if the player did not fill the 3-Pokemon team.
 	ld a, [wPartyCount]
 	cp 3
 	jp z, .donothing
@@ -3013,9 +3015,10 @@ LostBattle:
 	ret
 
 .battle_tower
-; Remove the enemy from the screen.
+; Remove the enemy from the screen. Clear the whole battle area, not just
+; the top, because a forfeit leaves the player's back pic on screen.
 	hlcoord 0, 0
-	lb bc, 8, 21
+	lb bc, 12, 21
 	call ClearBox
 	call BattleWinSlideInEnemyTrainerFrontpic
 
