@@ -20,6 +20,8 @@ CeladonMansionRoofHouseOxygenScript:
 	opentext
 	writetext CeladonMansionRoofHouseOxygenDialogueText
 	promptbutton
+	special CheckVanillaMode
+	iftrue .OxygenVanillaModeBranch
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, .PartyFullGift
 	disappear CELADONMANSIONROOFHOUSE_POKE_BALL1
@@ -30,6 +32,14 @@ CeladonMansionRoofHouseOxygenScript:
 	writetext CeladonMansionRoofHouseOxygenGiftText
 	waitbutton
 	closetext
+	sjump .OxygenFinish
+
+.OxygenVanillaModeBranch
+	writetext CeladonMansionRoofHouseOxygenGiftAltText
+	waitbutton
+	closetext
+
+.OxygenFinish:
 	setevent EVENT_GOT_UNOWNKING
 	setevent EVENT_TALKED_TO_OXYGEN
 	end
@@ -123,18 +133,6 @@ CeladonMansionRoofHouseOxygenDialogueText:
 	cont "my passion project"
 	cont "to everyone."
 
-	para "Do note that his"
-	line "back sprite is"
-	cont "outdated."
-
-	para "He wasn't meant to"
-	line "be used outside of"
-	cont "his battle."
-
-	para "Buuuuut whatever."
-	line "I'm sure it's"
-	cont "fine."
-
 	para "Anyways, here you"
 	line "go!"
 	done
@@ -157,6 +155,50 @@ CeladonMansionRoofHouseOxygenGiftText:
 	para "But anyways, I'll"
 	line "go back to work on"
 	cont "my, uhhhh, work."
+
+	para "But before that,"
+	line "one more thing."
+
+	para "Please, never"
+	line "stop creating."
+
+	para "Let your"
+	line "creativity flow"
+	cont "through the stuff"
+	cont "you love to do."
+
+	para "That's all I"
+	line "got to say."
+
+	para "Bye bye! :3"
+	done
+
+CeladonMansionRoofHouseOxygenGiftAltText:
+	text "Oh? Wait, you"
+	line "already have him?"
+
+	para "That's nice."
+	line "Means I get to"
+	cont "keep my dearest"
+	cont "Unki!"
+
+	para "But anyways, I'll"
+	line "go back to work on"
+	cont "my, uhhhh, work."
+
+	para "But before that,"
+	line "one more thing."
+
+	para "Please, never"
+	line "stop creating."
+
+	para "Let your"
+	line "creativity flow"
+	cont "through the stuff"
+	cont "you love to do."
+
+	para "That's all I"
+	line "got to say."
 
 	para "Bye bye! :3"
 	done
