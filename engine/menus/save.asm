@@ -541,12 +541,33 @@ SaveBackupChecksum:
 	call CloseSRAM
 	ret
 
+RepairVanillaAwakening:
+; The Unown King is never awake in Vanilla Mode. Make sure of it when the save
+; loads, so a bad flag in an older save cannot show the awakened state.
+	farcall CheckVanillaMode
+	ld a, [wScriptVar]
+	and a
+	ret z
+	ld de, EVENT_VANILLA_MODE
+	ld b, SET_FLAG
+	call EventFlagAction
+	ld de, EVENT_UNOWNKING_AWAKENING
+	ld b, RESET_FLAG
+	call EventFlagAction
+	ld de, EVENT_UNOWNKING_HIDDEN
+	ld b, SET_FLAG
+	call EventFlagAction
+	ld hl, wStatusFlags2
+	res STATUSFLAGS2_UNOWNKING_TRIGGER_F, [hl]
+	ret
+
 TryLoadSaveFile:
 	call VerifyChecksum
 	jr nz, .backup
 	call LoadPlayerData
 	call LoadPokemonData
 	call LoadBox
+	call RepairVanillaAwakening
 	farcall RestorePartyMonMail
 	farcall RestoreGSBallFlag
 	farcall RestoreMysteryGift
@@ -564,6 +585,7 @@ TryLoadSaveFile:
 	call LoadBackupPlayerData
 	call LoadBackupPokemonData
 	call LoadBox
+	call RepairVanillaAwakening
 	farcall RestorePartyMonMail
 	farcall RestoreGSBallFlag
 	farcall RestoreMysteryGift

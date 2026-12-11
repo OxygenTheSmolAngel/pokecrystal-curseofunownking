@@ -664,7 +664,7 @@ InitializeEventsScript:
 
 .VanillaMode
 	setevent EVENT_VANILLA_MODE
-	setevent EVENT_UNOWNKING_RUINS_KING_HIDDEN
+	setevent EVENT_UNOWNKING_HIDDEN
 	clearevent EVENT_UNOWNKING_ELMS_LAB_POKEBALL_HIDDEN
 	setevent EVENT_PLAYERS_HOUSE_MOM_2
 	setevent EVENT_RED_IN_MT_SILVER
@@ -675,6 +675,9 @@ InitializeEventsScript:
 	clearevent EVENT_MOLTRES_CAUGHT
 	clearevent EVENT_MOLTRES_ENCOUNTER_STARTED
 	clearevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	; The Unown King must never be awake in Vanilla Mode.
+	clearevent EVENT_UNOWNKING_AWAKENING
+	clearflag ENGINE_UNOWNKING_TRIGGER
 
 .SharedInitialization
 	; Hidden until Oak unlocks the birds or Red unlocks Mewtwo.
