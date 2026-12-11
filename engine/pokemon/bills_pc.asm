@@ -971,15 +971,17 @@ BillsPC_PlaceString:
 
 BillsPC_MoveMonWOMail_BoxNameAndArrows:
 	call BillsPC_BoxName
-	hlcoord 8, 1
+	hlcoord 1, 1
 	ld [hl], $5f
-	hlcoord 19, 1
+	hlcoord 18, 1
 	ld [hl], $5e
 	ret
 
 BillsPC_BoxName:
-	hlcoord 8, 0
-	lb bc, 1, 10
+; Full-width title bar. 18 tiles inside, so "Pandora's Box" fits
+; with some space on each side.
+	hlcoord 0, 0
+	lb bc, 1, 18
 	call Textbox
 
 	ld a, [wBillsPC_LoadedBox]
@@ -993,19 +995,36 @@ BillsPC_BoxName:
 	inc a
 .gotbox
 	dec a
-	ld hl, wBoxNames
-	ld bc, BOX_NAME_LENGTH
-	call AddNTimes
-	ld e, l
-	ld d, h
+	call GetBoxNameForDisplay
 	jr .print
 
 .party
 	ld de, .PartyPKMN
 .print
-	hlcoord 10, 1
+; center the name in the bar
+	push de
+	call .StringLength ; b = length
+	pop de
+	ld a, 18
+	sub b
+	srl a
+	inc a
+	ld c, a
+	ld b, 0
+	hlcoord 0, 1
+	add hl, bc
 	call PlaceString
 	ret
+
+.StringLength:
+	ld b, 0
+.loop
+	ld a, [de]
+	inc de
+	cp '@'
+	ret z
+	inc b
+	jr .loop
 
 .PartyPKMN:
 	db "PARTY <PK><MN>@"
@@ -1021,8 +1040,9 @@ PCMonInfo:
 ; Example: Species, level, gender,
 ; whether it's holding an item.
 
-	hlcoord 0, 0
-	lb bc, 15, 8
+; do not clear the top rows: the box name box sits there
+	hlcoord 0, 3
+	lb bc, 12, 8
 	call ClearBox
 
 	hlcoord 8, 14
@@ -1222,7 +1242,7 @@ BillsPC_RefreshTextboxes:
 	call Textbox
 
 	hlcoord 8, 2
-	ld [hl], '└'
+	ld [hl], '─' ; the title bar above shares this border row
 	hlcoord 19, 2
 	ld [hl], '┘'
 
@@ -2257,6 +2277,9 @@ PCString_NoReleasingEGGS: db "No releasing EGGS!@"
 
 _ChangeBox:
 	call LoadStandardMenuHeader
+; clear any leftover switch mark, so no hollow arrow shows before a selection
+	xor a
+	ld [wSwitchItem], a
 	call BillsPC_ClearTilemap
 .loop
 	xor a
@@ -2316,7 +2339,7 @@ endr
 	push de
 	ld a, [wMenuSelection]
 	dec a
-	call GetBoxName
+	call GetBoxNameForDisplay
 	pop hl
 	call PlaceString
 	ret
@@ -2328,6 +2351,47 @@ GetBoxName:
 	ld d, h
 	ld e, l
 	ret
+
+GetBoxNameForDisplay:
+; Like GetBoxName, but the first box shows its full default name.
+; The name table holds only 9 bytes per box, so the long name is shown
+; here and not stored.
+	push af
+	call GetBoxName
+	pop af
+	and a
+	ret nz
+	push de
+	ld hl, .Default
+	call .Compare
+	pop de
+	ret nz
+	ld de, .LongName
+	ret
+
+.Compare:
+	ld c, 8
+.loop
+	ld a, [de]
+	cp [hl]
+	jr nz, .different
+	inc de
+	inc hl
+	dec c
+	jr nz, .loop
+	xor a
+	ret
+
+.different
+	ld a, 1
+	and a
+	ret
+
+.Default:
+	db "Pandora@"
+
+.LongName:
+	db "Pandora's Box@"
 
 BillsPC_PrintBoxCountAndCapacity:
 	hlcoord 11, 7
@@ -2408,13 +2472,13 @@ BillsPC_PrintBoxName:
 	ld b, 2
 	ld c, 18
 	call Textbox
-	hlcoord 1, 2
+	hlcoord 1, 1
 	ld de, .Current
 	call PlaceString
 	ld a, [wCurBox]
 	and $f
-	call GetBoxName
-	hlcoord 11, 2
+	call GetBoxNameForDisplay
+	hlcoord 1, 2
 	call PlaceString
 	ret
 

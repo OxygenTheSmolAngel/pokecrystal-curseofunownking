@@ -293,7 +293,36 @@ SetDefaultBoxNames:
 	db "BOX@"
 
 .FirstBox:
+	db "Pandora@"
+
+RepairDefaultBoxNames:
+; Fix the default names written by an older version, which copied the long
+; first box name over box 2 and left box 1 without a terminator.
+; Only the exact broken pattern is repaired, so renamed boxes are kept.
+	ld hl, wBoxNames
+	ld de, .Broken
+	ld b, 14
+.compare
+	ld a, [de]
+	cp [hl]
+	jr nz, .done
+	inc de
+	inc hl
+	dec b
+	jr nz, .compare
+	ld hl, wBoxNames + 7
+	ld [hl], '@'
+	ld hl, wBoxNames + BOX_NAME_LENGTH
+	ld de, .Box2
+	call CopyName2
+.done
+	ret
+
+.Broken:
 	db "Pandora's Box@"
+
+.Box2:
+	db "BOX2@"
 
 InitializeMagikarpHouse:
 	ld hl, wBestMagikarpLengthFeet
@@ -373,6 +402,7 @@ LoadOrRegenerateLuckyIDNumber:
 Continue:
 	farcall TryLoadSaveFile
 	jr c, .FailToLoad
+	call RepairDefaultBoxNames
 	farcall _LoadData
 	call LoadStandardMenuHeader
 	call DisplaySaveInfoOnContinue
