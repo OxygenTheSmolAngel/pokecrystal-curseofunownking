@@ -5447,6 +5447,9 @@ PassedBattleMonEntrance:
 
 BattleMenu_Run:
 	call SafeLoadTempTilemapToTilemap
+	ld a, [wInBattleTowerBattle]
+	bit IN_BATTLE_TOWER_BATTLE_F, a
+	jr nz, .battle_tower
 	ld a, $3
 	ld [wMenuCursorY], a
 	ld hl, wBattleMonSpeed
@@ -5458,6 +5461,26 @@ BattleMenu_Run:
 	ld a, [wBattlePlayerAction]
 	and a ; BATTLEPLAYERACTION_USEMOVE?
 	ret nz
+	jp BattleMenu
+
+.battle_tower
+; You cannot run from a Battle Tower battle. Ask to forfeit instead.
+	call EmptyBattleTextbox
+	call LoadTilemapToTempTilemap
+	ld hl, BattleText_ForfeitBattle
+	call StdBattleTextbox
+	lb bc, 1, 7
+	call PlaceYesNoBox
+	ld a, [wMenuCursorY]
+	dec a ; YES?
+	jr nz, .no_forfeit
+	ld a, LOSE
+	ld [wBattleResult], a
+	call LostBattle
+	scf
+	ret
+
+.no_forfeit
 	jp BattleMenu
 
 CheckAmuletCoin:
