@@ -1794,8 +1794,11 @@ _CreditsText::
 	line "pokecrystal16"
 
 	para "Unown King design"
-	line "adapted from:"
-	cont "ScorchVX"
+	line "inspired by:"
+	cont "ScorchVX and"
+	cont "their design"
+	cont "for the Unown"
+	cont "King."
 
 	para "'Vs. Unown King'"
 	line "track arranged"
