@@ -1,7 +1,6 @@
 # Pokémon Crystal - Curse of the Unown King (GSC Recreation) (Oxygen's Take)
 
-<img width="3000" height="3000" alt="image" src="https://github.com/user-attachments/assets/84afc7a1-947a-437b-addb-70438aac9a18" />
-
+<img width="3000" height="3000" alt="IMG_0633" src="https://github.com/user-attachments/assets/987b87a7-b87d-47d5-9d2e-b26b0e48f8de" />
 
 > I picked up the package, wondering what was inside. When I opened it, I found a copy of Pokémon Crystal next to an small envelope inside. It contained a note asking me to follow a set of instructions. “Well, they did give it to me as a gift, so this is the least I could do for them” I thought to myself as I inserted the cartridge into my old GameBoy Advance SP, and booted it up…
 
