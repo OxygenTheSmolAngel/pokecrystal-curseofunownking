@@ -21,7 +21,17 @@ MahoganyGymPryceScript:
 	waitbutton
 	closetext
 	winlosstext PryceText_Impressed, 0
+	readvar VAR_BADGES
+	ifgreater 5, .Team3
+	ifequal 5, .Team2
 	loadtrainer PRYCE, PRYCE1
+	sjump .StartBattle
+.Team2:
+	loadtrainer PRYCE, PRYCE2
+	sjump .StartBattle
+.Team3:
+	loadtrainer PRYCE, PRYCE3
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_PRYCE

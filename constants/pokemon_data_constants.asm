@@ -143,6 +143,7 @@ DEF BOXLIST_SPECIES rb
 DEF BOXLIST_BOXNUM  rb
 DEF BOXLIST_INDEX   rb
 DEF BOXLIST_SIZE EQU _RS
+DEF BOXLIST_END EQU $ff ; distinct from EGG ($fe)
 
 ; hall of fame
 ; hof_mon: species, id, dvs, level, nicknames
@@ -158,6 +159,7 @@ DEF NUM_HOF_TEAMS EQU 30
 	const EVOLVE_TRADE
 	const EVOLVE_HAPPINESS
 	const EVOLVE_STAT
+	const EVOLVE_HELD
 
 ; EVOLVE_HAPPINESS triggers
 	const_def 1

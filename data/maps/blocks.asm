@@ -190,7 +190,6 @@ Route2NuggetHouse_Blocks:
 PlayersNeighborsHouse_Blocks:
 Route26HealHouse_Blocks:
 DayOfWeekSiblingsHouse_Blocks:
-Route27SandstormHouse_Blocks:
 MrPsychicsHouse_Blocks:
 Route5CleanseTagHouse_Blocks:
 CherrygroveGymSpeechHouse_Blocks:
@@ -299,6 +298,9 @@ ElmsLab_Blocks:
 
 CeruleanCity_Blocks:
 	INCBIN "maps/CeruleanCity.blk"
+
+CeruleanCave_Blocks:
+	INCBIN "maps/CeruleanCave.blk"
 
 Route1_Blocks:
 	INCBIN "maps/Route1.blk"
@@ -1062,5 +1064,8 @@ GoldenrodDeptStoreRoof_Blocks:
 
 EggRoom_Blocks:
 	INCBIN "maps/EggRoom.blk"
+
+Route27SandstormHouse_Blocks:
+	INCBIN "maps/Route27SandstormHouse.blk"
 
 ENDSECTION

@@ -68,8 +68,8 @@ TreeMonSet_Route:
 	db 50, HOOTHOOT,   10
 	db 15, PINECO,     10
 	db 15, PINECO,     10
-	db 10, EXEGGCUTE,  10
-	db  5, EXEGGCUTE,  10
+	db 10, SCYTHER,    10
+	db  5, SCYTHER,  10
 	db  5, EXEGGCUTE,  10
 	db -1
 
@@ -80,15 +80,15 @@ TreeMonSet_Kanto:
 	db 15, HOOTHOOT,   10
 	db 10, EXEGGCUTE,  10
 	db  5, EXEGGCUTE,  10
-	db  5, EXEGGCUTE,  10
+	db  5, SCYTHER,    10
 	db -1
 ; rare
 	db 50, HOOTHOOT,   10
 	db 15, PINECO,     10
 	db 15, PINECO,     10
 	db 10, EXEGGCUTE,  10
-	db  5, EXEGGCUTE,  10
-	db  5, EXEGGCUTE,  10
+	db  5, SCYTHER,  10
+	db  5, PINSIR,     10
 	db -1
 
 TreeMonSet_Lake:
@@ -113,7 +113,7 @@ TreeMonSet_Forest:
 ; common
 	db 50, HOOTHOOT,   10
 	db 15, PINECO,     10
-	db 15, PINECO,     10
+	db 15, PINSIR,     10
 	db 10, NOCTOWL,    10
 	db  5, BUTTERFREE, 10
 	db  5, BEEDRILL,   10
@@ -122,9 +122,9 @@ TreeMonSet_Forest:
 	db 50, HOOTHOOT,   10
 	db 15, CATERPIE,   10
 	db 15, WEEDLE,     10
-	db 10, HOOTHOOT,   10
-	db  5, METAPOD,    10
-	db  5, KAKUNA,     10
+	db 10, PINSIR,   10
+	db  5, PINSIR,    10
+	db  5, SCYTHER,     10
 	db -1
 
 TreeMonSet_Rock:

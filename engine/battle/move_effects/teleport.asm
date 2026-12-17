@@ -6,7 +6,13 @@ BattleCommand_Teleport:
 	jr z, .failed
 	cp BATTLETYPE_CELEBI
 	jr z, .failed
+	cp BATTLETYPE_LEGENDARY
+	jr z, .failed
 	cp BATTLETYPE_SUICUNE
+	jr z, .failed
+	cp BATTLETYPE_LUGIA
+	jr z, .failed
+	cp BATTLETYPE_HOOH
 	jr z, .failed
 	cp BATTLETYPE_UNOWNKING
 	jr z, .failed

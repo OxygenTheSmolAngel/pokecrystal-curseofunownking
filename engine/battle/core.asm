@@ -757,6 +757,12 @@ HandleEncore:
 	jp StdBattleTextbox
 
 TryEnemyFlee:
+	ld a, [wBattleType]
+	cp BATTLETYPE_CELEBI
+	jr z, .Stay
+	cp BATTLETYPE_LEGENDARY
+	jr z, .Stay
+
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .Stay
@@ -2638,6 +2644,8 @@ HandlePlayerMonFaint:
 	ld a, [wBattleType]
 	cp BATTLETYPE_UNOWNKING
 	jp nz, .donothing
+	; In the Unown King fight, GOLD joins the party, but only
+	; if the player did not fill the 3-Pokemon team.
 	ld a, [wPartyCount]
 	cp 3
 	jp z, .donothing
@@ -3007,9 +3015,10 @@ LostBattle:
 	ret
 
 .battle_tower
-; Remove the enemy from the screen.
+; Remove the enemy from the screen. Clear the whole battle area, not just
+; the top, because a forfeit leaves the player's back pic on screen.
 	hlcoord 0, 0
-	lb bc, 8, 21
+	lb bc, 12, 21
 	call ClearBox
 	call BattleWinSlideInEnemyTrainerFrontpic
 
@@ -3754,9 +3763,15 @@ TryToRunAwayFromBattle:
 	jp z, .cant_escape
 	cp BATTLETYPE_CELEBI
 	jp z, .cant_escape
+	cp BATTLETYPE_LEGENDARY
+	jp z, .cant_escape
 	cp BATTLETYPE_FORCESHINY
 	jp z, .cant_escape
 	cp BATTLETYPE_SUICUNE
+	jp z, .cant_escape
+	cp BATTLETYPE_LUGIA
+	jp z, .cant_escape
+	cp BATTLETYPE_HOOH
 	jp z, .cant_escape
 	cp BATTLETYPE_UNOWNKING
 	jp z, .cant_escape_3
@@ -4993,6 +5008,8 @@ BattleMenu:
 	jp z, BattleMenu_PKMN
 	cp $4
 	jp z, BattleMenu_Run
+	cp $5
+	jp z, BattleMenu_QuickBall
 	jr .loop
 
 BattleMenu_Fight:
@@ -5063,7 +5080,7 @@ BattleMenu_Pack:
 	call DoItemEffect
 
 .got_item
-	call .UseItem
+	call BattleMenu_UseItem
 	ret
 
 .didnt_use_item
@@ -5083,7 +5100,65 @@ BattleMenu_Pack:
 	call StdBattleTextbox
 	jp BattleMenu
 
-.UseItem:
+BattleMenu_QuickBall:
+	ld a, 3
+	ld [wBattleMenuCursorPosition], a
+	ld a, [wLinkMode]
+	and a
+	jp nz, BattleMenu_Pack
+	ld a, [wInBattleTowerBattle]
+	and a
+	jp nz, BattleMenu_Pack
+	ld a, [wBattleType]
+	cp BATTLETYPE_CONTEST
+	jp z, BattleMenu_Pack
+	cp BATTLETYPE_TUTORIAL
+	jp z, BattleMenu_Pack
+	cp BATTLETYPE_DEBUG
+	jp z, BattleMenu_Pack
+	ld a, [wLastThrownBall]
+	ld b, a
+	ld a, [wLastThrownBallCheck]
+	cpl
+	cp b
+	jr nz, .open_bag
+	ld a, b
+	ld hl, .BallList
+.check_ball
+	cp [hl]
+	jr z, .valid_ball
+	inc hl
+	ld c, [hl]
+	inc c
+	jr nz, .check_ball
+.open_bag
+	ld a, BALL_POCKET
+	ld [wLastPocket], a
+	jp BattleMenu_Pack
+.valid_ball
+	ld [wCurItem], a
+	ld hl, wNumItems
+	call CheckItem
+	jr nc, .open_bag
+	call LoadStandardMenuHeader
+	call DoItemEffect
+	ld a, [wItemEffectSucceeded]
+	cp 1
+	jr z, .used
+	xor a
+	ld [wBattlePlayerAction], a
+	jp BattleMenu_Pack.didnt_use_item
+.used
+	call BattleMenu_UseItem
+	ret
+
+.BallList:
+	db MASTER_BALL, ULTRA_BALL, GREAT_BALL, POKE_BALL
+	db HEAVY_BALL, LEVEL_BALL, LURE_BALL, FAST_BALL
+	db FRIEND_BALL, MOON_BALL, LOVE_BALL
+	db -1
+
+BattleMenu_UseItem:
 	ld a, [wWildMon]
 	and a
 	jr nz, .run
@@ -5375,6 +5450,9 @@ PassedBattleMonEntrance:
 
 BattleMenu_Run:
 	call SafeLoadTempTilemapToTilemap
+	ld a, [wInBattleTowerBattle]
+	bit IN_BATTLE_TOWER_BATTLE_F, a
+	jr nz, .battle_tower
 	ld a, $3
 	ld [wMenuCursorY], a
 	ld hl, wBattleMonSpeed
@@ -5386,6 +5464,26 @@ BattleMenu_Run:
 	ld a, [wBattlePlayerAction]
 	and a ; BATTLEPLAYERACTION_USEMOVE?
 	ret nz
+	jp BattleMenu
+
+.battle_tower
+; You cannot run from a Battle Tower battle. Ask to forfeit instead.
+	call EmptyBattleTextbox
+	call LoadTilemapToTempTilemap
+	ld hl, BattleText_ForfeitBattle
+	call StdBattleTextbox
+	lb bc, 1, 7
+	call PlaceYesNoBox
+	ld a, [wMenuCursorY]
+	dec a ; YES?
+	jr nz, .no_forfeit
+	ld a, LOSE
+	ld [wBattleResult], a
+	call LostBattle
+	scf
+	ret
+
+.no_forfeit
 	jp BattleMenu
 
 CheckAmuletCoin:
@@ -6080,11 +6178,17 @@ LoadEnemyMon:
 ; In a wild battle, we pull from the item slots in BaseData
 
 ; Force Item1
-; Used for Ho-Oh, Lugia and Snorlax encounters
-	ld a, [wBattleType]
+ld a, [wBattleType]
 	cp BATTLETYPE_FORCEITEM
+	jr z, .force_item
+	cp BATTLETYPE_LUGIA
+	jr z, .force_item
+	cp BATTLETYPE_HOOH
+	jr nz, .no_force_item
+.force_item
 	ld a, [wBaseItem1]
-	jr z, .UpdateItem
+	jp .UpdateItem
+.no_force_item
 
 ; Failing that, it's all up to chance
 ;  Effective chances:
@@ -9205,6 +9309,8 @@ BattleStartMessage:
 	jr z, .PrintBattleStartText
 	ld hl, WildCelebiAppearedText
 	cp BATTLETYPE_CELEBI
+	jr z, .PrintBattleStartText
+	cp BATTLETYPE_LEGENDARY
 	jr z, .PrintBattleStartText
 	ld hl, WildUnownKingAppearedText
 	cp BATTLETYPE_UNOWNKING

@@ -229,6 +229,11 @@ BattleText_UseNextMon:
 	text "Use next #MON?"
 	done
 
+BattleText_ForfeitBattle:
+	text "Forfeit this"
+	line "battle?"
+	done
+
 UnusedRivalWinText: ; unreferenced
 	text "<RIVAL>: Yes!"
 	line "I guess I chose a"

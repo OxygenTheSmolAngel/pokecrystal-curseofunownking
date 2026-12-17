@@ -119,6 +119,7 @@ SpecialsPointers::
 	add_special PhotoStudio
 	add_special InitRoamMons
 	add_special FadeOutMusic
+	add_special CheckVanillaMode
 	add_special Diploma
 	add_special PrintDiploma
 
@@ -192,12 +193,20 @@ SpecialsPointers::
 	add_special SacrificeMewtwoScript
 	add_special SacrificeSuicuneScript
 ;
-	add_special ResetClockScript
-	add_special SetCaughtMon
-	add_special SetSeenMon
-	add_special SetUncaughtMon
-	add_special SetUnseenMon
+	add_special ResetClockAtBedtime
+	add_special Script_SetCaughtMon
+	add_special Script_SetSeenMon
+	add_special Script_SetUncaughtMon
+	add_special Script_SetUnseenMon
+	add_special FlashBloodRed
+	add_special FlashBloodRedSlow
 
 	add_special InitialSetDSTFlag
 	add_special InitialClearDSTFlag
+	add_special BattleTowerNeedsPartySelection
+	add_special BattleTowerSelectParty
+	add_special BattleTowerTrimParty
+	add_special BattleTowerRestoreParty
 	add_special UnusedDummySpecial ; unused
+	add_special SilentSaveGame
+	add_special VanillaModeCredits

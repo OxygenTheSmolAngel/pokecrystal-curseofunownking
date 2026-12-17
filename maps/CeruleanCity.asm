@@ -144,9 +144,6 @@ CeruleanCityPokecenterSign:
 CeruleanCityMartSign:
 	jumpstd MartSignScript
 
-CeruleanCityHiddenBerserkGene:
-	hiddenitem BERSERK_GENE, EVENT_FOUND_BERSERK_GENE_IN_CERULEAN_CITY
-
 CeruleanCityCooltrainerMText1:
 	text "KANTO's POWER"
 	line "PLANT?"
@@ -224,6 +221,14 @@ CeruleanCityYoungsterText2:
 
 	para "My ITEMFINDER is"
 	line "responding…"
+
+	para "It is pointed"
+	line "at that cave"
+	cont "over there."
+
+	para "Not sure if I"
+	line "want to go"
+	cont "there..."
 	done
 
 CeruleanCitySignText:
@@ -283,6 +288,7 @@ CeruleanCity_MapEvents:
 	warp_event 19, 21, CERULEAN_POKECENTER_1F, 1
 	warp_event 30, 23, CERULEAN_GYM, 1
 	warp_event 25, 29, CERULEAN_MART, 2
+	warp_event  2, 11, CERULEAN_CAVE, 1
 
 	def_coord_events
 
@@ -295,7 +301,6 @@ CeruleanCity_MapEvents:
 	bg_event 14, 29, BGEVENT_READ, CeruleanLockedDoor
 	bg_event 20, 21, BGEVENT_READ, CeruleanCityPokecenterSign
 	bg_event 26, 29, BGEVENT_READ, CeruleanCityMartSign
-	bg_event  2, 12, BGEVENT_ITEM, CeruleanCityHiddenBerserkGene
 
 	def_object_events
 	object_event 15, 23, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerMScript, -1

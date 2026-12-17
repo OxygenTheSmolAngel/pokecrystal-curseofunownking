@@ -254,8 +254,8 @@ PokemonNames::
 	dname "UNOWNKING"
 	dname "<PLAYER>"
 	assert_table_length NUM_POKEMON
-	dname "?????"
 	dname "EGG"
 	assert_table_length EGG
+	dname "?????"
 	dname "?????"
 	assert_table_length $100

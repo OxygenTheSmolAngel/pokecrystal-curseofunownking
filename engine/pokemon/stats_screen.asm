@@ -1041,6 +1041,31 @@ endc
 .picked
 	hlcoord 1, 9
 	call PlaceString
+	; Steps until the next cycle tick, which happens when wStepCount reaches $80.
+	ld a, [wStepCount]
+	cpl
+	add $81
+	ld hl, wStringBuffer1
+	ld [hl], 0
+	jr nz, .got_steps
+	ld [hl], 1 ; 256 steps
+.got_steps
+	inc hl
+	ld [hl], a
+	ld de, EggStepsLeftString
+	hlcoord 0, 16
+	call PlaceString
+	ld de, wStringBuffer1
+	hlcoord 7, 16
+	lb bc, PRINTNUM_LEFTALIGN | 2, 3
+	call PrintNum
+	ld de, EggCyclesLeftString
+	hlcoord 11, 16
+	call PlaceString
+	ld de, wTempMonHappiness
+	hlcoord 17, 16
+	lb bc, PRINTNUM_LEFTALIGN | 1, 3
+	call PrintNum
 	ld hl, wStatsScreenFlags
 	set STATS_SCREEN_ANIMATE_MON, [hl]
 	call SetDefaultBGPAndOBP
@@ -1063,14 +1088,19 @@ EggString:
 FiveQMarkString:
 	db "?????@"
 
+EggCyclesLeftString:
+	db "Cycle:@"
+
+EggStepsLeftString:
+	db "Steps:@"
+
 EggSoonString:
 	db   "It's making sounds"
 	next "inside. It's going"
 	next "to hatch soon!@"
 
 EggCloseString:
-	db   "It moves around"
-	next "inside sometimes."
+	db   "It moves around."
 	next "It must be close"
 	next "to hatching.@"
 

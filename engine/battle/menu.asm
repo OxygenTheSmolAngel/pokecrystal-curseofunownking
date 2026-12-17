@@ -1,9 +1,12 @@
 LoadBattleMenu:
 	ld hl, BattleMenuHeader
 	call LoadMenuHeader
+.loop
 	ld a, [wBattleMenuCursorPosition]
 	ld [wMenuCursorPosition], a
 	call InterpretBattleMenu
+	call BattleMenuShortcut
+	jr c, .loop
 	ld a, [wMenuCursorPosition]
 	ld [wBattleMenuCursorPosition], a
 	call ExitMenu
@@ -17,7 +20,16 @@ SafariBattleMenu: ; unreferenced
 ContestBattleMenu:
 	ld hl, ContestBattleMenuHeader
 	call LoadMenuHeader
-	; fallthrough
+.loop
+	ld a, [wBattleMenuCursorPosition]
+	ld [wMenuCursorPosition], a
+	call _2DMenu
+	call BattleMenuShortcut
+	jr c, .loop
+	ld a, [wMenuCursorPosition]
+	ld [wBattleMenuCursorPosition], a
+	call ExitMenu
+	ret
 
 CommonBattleMenu:
 	ld a, [wBattleMenuCursorPosition]
@@ -28,6 +40,35 @@ CommonBattleMenu:
 	call ExitMenu
 	ret
 
+BattleMenuShortcut:
+	call GetMenuJoypad
+	bit B_PAD_SELECT, a
+	jr nz, .select
+	bit B_PAD_B, a
+	jr z, .done
+	ld a, [wMenuCursorX]
+	cp 2
+	jr nz, .point_to_run
+	ld a, [wMenuCursorY]
+	cp 2
+	jr z, .run
+.point_to_run
+	ld a, 4
+	ld [wBattleMenuCursorPosition], a
+	scf
+	ret
+.run
+	ld a, 4
+	ld [wMenuCursorPosition], a
+.done
+	and a
+	ret
+.select
+	ld a, 5
+	ld [wMenuCursorPosition], a
+	and a
+	ret
+
 BattleMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 8, 12, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
@@ -35,7 +76,7 @@ BattleMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR | STATICMENU_ENABLE_SELECT ; flags
 	dn 2, 2 ; rows, columns
 	db 6 ; spacing
 	dba .Text
@@ -80,7 +121,7 @@ ContestBattleMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR | STATICMENU_ENABLE_SELECT ; flags
 	dn 2, 2 ; rows, columns
 	db 12 ; spacing
 	dba .Text

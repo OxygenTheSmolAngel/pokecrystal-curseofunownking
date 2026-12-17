@@ -42,12 +42,18 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass PRYCE ; 5
 	const PRYCE1
+	const PRYCE2
+	const PRYCE3
 
 	trainerclass JASMINE ; 6
 	const JASMINE1
+	const JASMINE2
+	const JASMINE3
 
 	trainerclass CHUCK ; 7
 	const CHUCK1
+	const CHUCK2
+	const CHUCK3
 
 	trainerclass CLAIR ; 8
 	const CLAIR1
@@ -624,6 +630,7 @@ DEF KRIS EQU __trainer_class__
 	const GAKU
 	const MASA
 	const KOJI
+	const ELDER
 
 	trainerclass MEDIUM ; 39
 	const MARTHA
@@ -702,5 +709,7 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass MYSTICALMAN ; 43
 	const EUSINE
+
+	trainerclass SHADOW_FIGURE ; 44
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

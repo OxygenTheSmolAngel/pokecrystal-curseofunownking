@@ -75,6 +75,21 @@ PlayBattleMusic:
 	ld de, MUSIC_SUICUNE_BATTLE
 	jp z, .done
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_LEGENDARY
+	ld de, MUSIC_LEGENDARY_BATTLE_KANTO
+	jp z, .done
+
+	ld a, [wBattleType]
+	cp BATTLETYPE_LUGIA
+	ld de, MUSIC_LUGIA_BATTLE
+	jp z, .done
+
+	ld a, [wBattleType]
+	cp BATTLETYPE_HOOH
+	ld de, MUSIC_HOOH_BATTLE
+	jp z, .done
+
 	; Are we fighting a trainer?
 	ld a, [wOtherTrainerClass]
 	and a
@@ -88,15 +103,21 @@ PlayBattleMusic:
 	ld de, MUSIC_JOHTO_WILD_BATTLE
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jr nz, .done
+	jp nz, .done
 	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
-	jr .done
+	jp .done
 
 .kantowild
 	ld de, MUSIC_KANTO_WILD_BATTLE
-	jr .done
+	jp .done
 
 .trainermusic
+	ld a, [wInBattleTowerBattle]
+	and a
+	ld de, MUSIC_BATTLE_TOWER_BATTLE
+	jp nz, .done
+	ld a, [wOtherTrainerClass]
+	
 	ld de, MUSIC_CHAMPION_BATTLE
 	cp CHAMPION
 	jr z, .done
@@ -109,6 +130,22 @@ PlayBattleMusic:
 	jr z, .done
 	cp GRUNTF
 	jr z, .done
+	cp EXECUTIVEM
+	jr z, .done
+	cp EXECUTIVEF
+	jr z, .done
+	cp SCIENTIST
+	jr z, .done
+
+	ld a, [wOtherTrainerClass]
+	cp SAGE
+	jr nz, .not_elder
+	ld a, [wOtherTrainerID]
+	cp ELDER
+	ld de, MUSIC_JOHTO_GYM_LEADER_BATTLE
+	jp z, .done
+	ld a, [wOtherTrainerClass]
+.not_elder
 
 	ld de, MUSIC_KANTO_GYM_LEADER_BATTLE
 	farcall IsKantoGymLeader

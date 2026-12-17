@@ -22,7 +22,7 @@ Oak:
 	faceplayer
 	opentext
 	checkevent EVENT_OPENED_MT_SILVER
-	iftrue .CheckPokedex
+	iftrue .CheckBadges
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
 	iftrue .CheckBadges
 	writetext OakWelcomeKantoText
@@ -44,9 +44,19 @@ Oak:
 	end
 
 .OpenMtSilver:
+	checkevent EVENT_OPENED_MT_SILVER
+	iftrue .UnlockLegendaryBirds
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
+
+.UnlockLegendaryBirds:
+	checkevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	iftrue .CheckPokedex
+	setevent EVENT_OAK_TOLD_ABOUT_LEGENDARY_BIRDS
+	clearevent EVENT_ARTICUNO_HIDDEN
+	clearevent EVENT_ZAPDOS_HIDDEN
+	clearevent EVENT_MOLTRES_HIDDEN
 	sjump .CheckPokedex
 
 .Complain:
@@ -104,6 +114,8 @@ UnownKingEncounterScript:
 	loadwildmon UNOWNKING, 100
 	startbattle
 	reloadmapafterbattle
+	checkevent EVENT_UNOWNKING_SLOWPOKETAIL
+	iftrue .SlowpokeTailEnding
 	opentext
 	cry UNOWNKING
    	writetext UnkiSecretTalk
@@ -123,7 +135,24 @@ UnownKingEncounterScript:
 	pause 30
 	callasm .DeleteSaveSecret
 	pause 10
+	end
 
+.SlowpokeTailEnding:
+	special FadeOutMusic
+	opentext
+	cry UNOWNKING
+	writetext UnkiSecretAltTalk
+	waitbutton
+	closetext
+	pause 15
+	clearflag ENGINE_UNOWNKING_TRIGGER
+	setevent EVENT_FOUGHT_UNKI
+	setevent EVENT_UNKI_RITUAL
+	special FadeOutToWhite
+	playsound SFX_WARP_FROM
+	waitsfx
+	warp SANCTUARY, 13, 48
+	end
 
 .DeleteSaveSecret:
 	for x, NUM_SRAM_BANKS
@@ -208,6 +237,42 @@ OakOpenMtSilverText:
 
 	para "reach MT.SILVER"
 	line "from there."
+
+	para "And if you can,"
+	line "could you help"
+	cont "me out?"
+
+	para "Recently, there"
+	line "have been"
+	cont "sightings of"
+	cont "legendary #MON!"
+
+	para "One was headed to"
+	line "the Power Plant"
+	cont "on ROUTE 10;"
+
+	para "Another resides"
+	line "inside Blaine's"
+	cont "gym;"
+
+    para "And the third one"
+	line "was flying"
+	cont "towards"
+	cont "MT.SILVER."
+
+	para "Such sightings"
+	line "are very rare."
+
+	para "<PLAYER>, I will"
+	line "leave it for you"
+	cont "to investigate."
+
+	para "This could be"
+	line "great for your"
+	cont "POKEDEX."
+
+	para "...Speaking of"
+	line "which..."
 	done
 
 OakNoKantoBadgesText:
@@ -357,14 +422,54 @@ UnkiSecretTalk:
 	line "already done."
 	
 	para "Plus, I've lost"
-	line "motivation to."
+	line "motivation to"
 	cont "continue killing."
 	
 	para "Enjoy living in"
 	line "an empty region,"
 	cont "idiot."
 	done
+
+UnkiSecretAltTalk:
+    text "..."
+	line "SLOWPOKETAIL..."
 	
+	para "How... How did"
+	line "you know?"
+	
+	para "This was my"
+	line "favorite food."
+
+	para "And... You're"
+	line "giving it to"
+	cont "me?"
+	
+	para "..."
+	
+	para "I see..."
+	
+	para "<PLAYER>."
+	line "Through this"
+	cont "offering, I can"
+	cont "now see that you"
+	cont "are worthy."
+	
+	para "I think you would"
+	line "make a good"
+	cont "follower."
+	
+	para "But... For you"
+	line "to become a"
+	cont "true follower..."
+	
+	para "Well... Maybe"
+	line "it's best that"
+	cont "I show you."
+
+	para "Come with me,"
+	line "<PLAYER>..."
+	done
+
 OaksLab_MapEvents:
 	db 0, 0 ; filler
 

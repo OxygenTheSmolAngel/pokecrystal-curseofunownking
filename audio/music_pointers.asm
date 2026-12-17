@@ -110,4 +110,9 @@ Music:
 	dba Music_MobileCenter
 	dba Music_UnownKingBattle
 	dba Music_RuinsOfAlphInteriorSlow
+	dba Music_LegendKanto
+	dba Music_ZeroTwo
+	dba Music_HoOhBattleHGSS
+	dba Music_LugiaBattleHGSS
+	dba Music_TobyBattle
 	assert_table_length NUM_MUSIC_SONGS

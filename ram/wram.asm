@@ -3234,7 +3234,9 @@ wPlayerMonSelection:: ds 3
 wdc5f:: db
 wdc60:: db
 
-	ds 18
+wLastThrownBall:: db
+wLastThrownBallCheck:: db
+	ds 16
 
 wStepCount:: db
 wPoisonStepCount:: db

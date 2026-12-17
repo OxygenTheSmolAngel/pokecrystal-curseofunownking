@@ -134,9 +134,77 @@ BattleBGEffects:
 	dw BattleBGEffect_VibrateMon
 	dw BattleBGEffect_WobblePlayer
 	dw BattleBGEffect_WobbleScreen
+	dw BattleBGEffect_BloodRed
 	assert_table_length NUM_BATTLE_BG_EFFECTS
 
 BattleBGEffect_End:
+	call EndBattleBGEffect
+	ret
+
+BattleBGEffect_BloodRed:
+; Tints every BG palette red by its approximate brightness. CGB only.
+; Edits the displayed palettes (wBGPals2); BattleAnim_RevertPals rebuilds them from wBGPals1.
+	ldh a, [hCGB]
+	and a
+	jr z, .done
+	push bc
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rWBK], a
+	ld hl, wBGPals2
+.loop
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	ld d, a
+	ld a, e
+	and %11111
+	ld b, a ; red
+	ld a, e
+	and %11100000
+	swap a
+	srl a
+	ld c, a
+	ld a, d
+	and %11
+	add a
+	add a
+	add a
+	or c
+	ld c, a ; green
+	ld a, d
+	srl a
+	srl a
+	and %11111 ; blue
+	add b
+	add c
+	add c
+	srl a
+	srl a
+	ld b, a ; brightness
+	srl a
+	srl a
+	srl a
+	ld c, a ; residual green and blue
+	swap a
+	add a
+	or b
+	dec hl
+	ld [hli], a
+	ld a, c
+	add a
+	add a
+	ld [hli], a
+	ld a, l
+	cp LOW(wBGPals2 + 8 palettes)
+	jr nz, .loop
+	pop af
+	ldh [rWBK], a
+	pop bc
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+.done
 	call EndBattleBGEffect
 	ret
 

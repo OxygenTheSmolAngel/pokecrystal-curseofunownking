@@ -16,7 +16,17 @@ OlivineGymJasmineScript:
 	waitbutton
 	closetext
 	winlosstext Jasmine_BetterTrainer, 0
+	readvar VAR_BADGES
+	ifgreater 5, .Team3
+	ifequal 5, .Team2
 	loadtrainer JASMINE, JASMINE1
+	sjump .StartBattle
+.Team2:
+	loadtrainer JASMINE, JASMINE2
+	sjump .StartBattle
+.Team3:
+	loadtrainer JASMINE, JASMINE3
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_JASMINE

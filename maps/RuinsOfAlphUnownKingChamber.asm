@@ -51,6 +51,7 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	writetext RuinsOfAlphUnownKingChamberMissingTilesText
 	waitbutton
 	closetext
+	playsound SFX_ENTER_DOOR
 	changeblock  5, 17, $34 ; left hole
 	changeblock  6, 17, $35 ; left hole2
 	refreshmap
@@ -64,6 +65,7 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	writetext RuinsOfAlphUnownKingChamberMissingTilesText
 	waitbutton
 	closetext
+	playsound SFX_ENTER_DOOR
 	changeblock  13, 17, $34 ; right hole
 	changeblock  14, 17, $35 ; right hole2
 	refreshmap
@@ -73,7 +75,13 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	checkevent EVENT_PUZZLEREADY
 	iftrue .PuzzleReady
 	opentext
+	checkevent EVENT_VANILLA_MODE
+	iftrue .VanillaAltText
 	writetext RuinsOfAlphUnownKingChamberMissingTilesAltText
+	sjump .TileAltTextContinue
+.VanillaAltText
+	writetext RuinsOfAlphUnownKingChamberMissingTilesVanillaAltText
+.TileAltTextContinue
 	waitbutton
 	closetext
 	setevent EVENT_PUZZLEREADY
@@ -113,6 +121,19 @@ RuinsOfAlphUnownKingChamberPuzzle:
 	writetext FinalPanelSilentText
 	waitbutton
 	closetext
+	pause 15
+	cry UNOWNKING
+    pause 15
+	special FadeOutToBlack
+    setval UNOWNKING
+    special Script_SetCaughtMon
+    special Script_SetSeenMon
+    pause 5
+    playsound SFX_POTION
+    setval UNOWNKING
+	reanchormap
+    special ShowPokedexEntry
+	closetext
     end
 
 .PuzzleAlreadyComplete
@@ -123,6 +144,8 @@ RuinsOfAlphUnownKingChamberPuzzle:
     end
 
 RuinsOfAlphUnownKingScript:
+	checkevent EVENT_VANILLA_MODE
+	iftrue .VanillaMode
 	special FadeOutMusic
 	pause 30
 	opentext
@@ -143,7 +166,8 @@ RuinsOfAlphUnownKingScript:
 	writetext UnkiFlee
 	waitbutton
 	closetext
-    setevent EVENT_UNOWNKING_AWAKENING
+	setevent EVENT_UNOWNKING_AWAKENING
+	setevent EVENT_UNOWNKING_HIDDEN
     setevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
     setevent EVENT_GUIDE_GENT_IN_HIS_HOUSE
     setevent EVENT_ELMS_AIDE_IN_LAB
@@ -154,6 +178,9 @@ RuinsOfAlphUnownKingScript:
     setevent EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
     setevent EVENT_ROUTE_32_GREAT_BALL
     setevent EVENT_SLOWPOKE_WELL_ROCKETS
+	setevent EVENT_SLOWPOKETAIL_FREE
+	setevent EVENT_FOUGHT_SNORLAX
+	setevent EVENT_GOT_LOST_ITEM_FROM_FAN_CLUB
     setevent EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
     setevent EVENT_PLAYERS_HOUSE_MOM_2
     setevent EVENT_OPENED_MT_SILVER
@@ -168,6 +195,8 @@ RuinsOfAlphUnownKingScript:
 	closetext
 	pause 10
     wildoff
+	end
+.VanillaMode
 	end
 
 WanderingUnownScript:
@@ -234,6 +263,20 @@ RuinsOfAlphUnownKingChamberMissingTilesAltText:
 	line "can be solved."
 	done
 
+RuinsOfAlphUnownKingChamberMissingTilesVanillaAltText:
+	text "It's a tile puzzle."
+
+	para "There seem to be"
+	line "two missing tiles…"
+
+	para "You place the"
+	line "tiles on the"
+	cont "puzzle."
+
+	para "Now the puzzle"
+	line "can be solved."
+	done
+
 BrokenSealText:
 	text "The seal has been"
 	line "broken."
@@ -251,7 +294,8 @@ PanelText:
 	line "the Unown King to"
 	cont "awaken."
 
-	para "And with it?"
+	para "And with it"
+	line "comes..."
 	done
 
 FinalPanelSilentText:
@@ -299,7 +343,7 @@ RuinsOfAlphUnownKingChamber_MapEvents:
 	bg_event 10, 20, BGEVENT_UP, RuinsOfAlphUnownKingChamberDescriptionSign
 
 	def_object_events
-    object_event  9,  9, SPRITE_UNKI, SPRITEMOVEDATA_UNKI_BLINK, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphUnownKingScript, EVENT_UNOWNKING_AWAKENING
+    object_event  9,  9, SPRITE_UNKI, SPRITEMOVEDATA_UNKI_BLINK, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphUnownKingScript, EVENT_UNOWNKING_HIDDEN
 	object_event  4,  5, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WanderingUnownScript, EVENT_UNOWNKING_AWAKENING
 	object_event 13,  2, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WanderingUnownScript, EVENT_UNOWNKING_AWAKENING
 	object_event 11, 14, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WanderingUnownScript, EVENT_UNOWNKING_AWAKENING

@@ -22,7 +22,7 @@ rom_obj := \
 	lib/mobile/mail.o
 
 unownking_obj         := $(rom_obj:.o=.o)
-unownking11_vc_obj    := $(rom_obj:.o=_vc.o)
+unownking_vc_obj      := $(rom_obj:.o=_vc.o)
 
 
 ### Build tools
@@ -135,7 +135,7 @@ endif
 
 RGBFIXFLAGS += -Cjv -t PM_CRYSTAL -k 01 -l 0x33 -m MBC3+TIMER+RAM+BATTERY -r 3 -p 0
 unownking.gbc:      RGBFIXFLAGS += -i BYTE -n 0
-unownking11_vc.gbc: RGBFIXFLAGS += -i BYTE -n 1
+unownking_vc.gbc:   RGBFIXFLAGS += -i BYTE -n 1
 
 %.gbc: $$(%_obj) layout.link
 	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n $*.sym -m $*.map -o $@ $(filter %.o,$^)

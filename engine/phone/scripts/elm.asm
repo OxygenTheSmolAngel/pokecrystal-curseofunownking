@@ -68,6 +68,7 @@ ElmPhoneCallerScript:
 	ifequal SPECIALCALL_WEIRDBROADCAST, .rocket
 	ifequal SPECIALCALL_SSTICKET, .gift
 	ifequal SPECIALCALL_MASTERBALL, .gift
+	ifequal SPECIALCALL_FOSSIL_REVIVAL, .fossilrevival
 	farwritetext ElmPhoneDiscoveredPokerusText
 	specialphonecall SPECIALCALL_NONE
 	end
@@ -93,6 +94,12 @@ ElmPhoneCallerScript:
 .gift
 	farwritetext ElmPhoneGiftText
 	specialphonecall SPECIALCALL_NONE
+	end
+
+.fossilrevival
+	farwritetext ElmPhoneCallAboutFossilRevivalText
+	specialphonecall SPECIALCALL_NONE
+	clearevent EVENT_FOSSIL_REVIVAL_CALL_PENDING
 	end
 
 .neat ; unreferenced

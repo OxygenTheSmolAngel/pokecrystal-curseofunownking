@@ -143,9 +143,39 @@ _OfferToSellSlowpokeTail:
 	setscene SCENE_ROUTE32_NOOP
 	opentext
 	writetext Text_MillionDollarSlowpokeTail
+	checkpoke UNOWNKING
+	iftrue .UnownKingMurdersSalesman
 	yesorno
 	iffalse .refused
 	writetext Text_ThoughtKidsWereLoaded
+	waitbutton
+	closetext
+	end
+
+.UnownKingMurdersSalesman
+	pause 10
+	writetext Text_UnownKingSeesSlowpokeTail
+	cry UNOWNKING
+	pause 5
+	closetext
+	special FadeOutToBlack
+	pause 3
+	playsound SFX_BITE
+    pause 10
+	playsound SFX_BITE
+	pause 10
+	playsound SFX_BITE
+	pause 13
+	playsound SFX_SUPER_EFFECTIVE
+	setevent EVENT_SLOWPOKETAIL_FREE
+	disappear ROUTE32_FISHER4
+	pause 15
+	special FadeInFromBlack
+	pause 10
+	reanchormap
+	opentext
+	verbosegiveitem SLOWPOKETAIL
+	writetext Text_UnownKingEatsSlowpokeTail
 	waitbutton
 	closetext
 	end
@@ -630,6 +660,24 @@ Text_MillionDollarSlowpokeTail:
 	para "You'll want this!"
 	done
 
+Text_UnownKingSeesSlowpokeTail:
+	text "UNOWN KING:"
+	line "MINE!!"
+	done
+
+Text_UnownKingEatsSlowpokeTail:
+	text "UNOWN KING:"
+	line "Mmmmmmgh, this"
+	cont "tastes soooooo"
+	cont "goooooood!"
+
+	para "Hahh... Alright,"
+	line "got it out of my"
+	cont "system."
+
+	para "Let's keep going."
+	done
+
 Text_ThoughtKidsWereLoaded:
 	text "Tch! I thought"
 	line "kids these days"
@@ -966,7 +1014,7 @@ Route32_MapEvents:
 	object_event 10, 30, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, EVENT_UNOWNKING_AWAKENING
 	object_event 19,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32CooltrainerMScript, EVENT_UNOWNKING_AWAKENING
 	object_event 11, 82, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperPeter, EVENT_UNOWNKING_AWAKENING
-	object_event  7, 70, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeTailSalesmanScript, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event  7, 70, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeTailSalesmanScript, EVENT_SLOWPOKETAIL_FREE
 	object_event  6, 53, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32GreatBall, EVENT_ROUTE_32_GREAT_BALL
 	object_event 15, 13, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32RoarTMGuyScript, EVENT_UNOWNKING_AWAKENING
 	object_event 12, 67, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FriedaScript, EVENT_ROUTE_32_FRIEDA_OF_FRIDAY

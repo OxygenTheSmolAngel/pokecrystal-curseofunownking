@@ -380,7 +380,7 @@ MainMenu_Option:
 	ret
 
 MainMenu_Credits:
-	farcall Credits
+	farcall MainMenuCredits
 	ret
 
 MainMenu_Continue:

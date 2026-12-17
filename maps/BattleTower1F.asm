@@ -75,6 +75,19 @@ Script_Menu_ChallengeExplanationCancel:
 Script_ChooseChallenge:
 	setval BATTLETOWERACTION_RESETDATA ; ResetBattleTowerTrainerSRAM
 	special BattleTowerAction
+	special BattleTowerNeedsPartySelection
+	iffalse .SkipPartySelection
+.ChooseParty:
+	writetext Text_ChooseThreeMonForBattleRoom
+	promptbutton
+	closetext
+	reanchormap
+	special BattleTowerSelectParty
+	iffalse Script_BattleTowerHopeToServeYouAgain
+	writetext Text_EnterWithTheseThreeMon
+	yesorno
+	iffalse .ChooseParty
+.SkipPartySelection:
 	special CheckForBattleTowerRules
 	ifnotequal FALSE, Script_WaitButton
 	writetext Text_SaveBeforeEnteringBattleRoom
@@ -86,7 +99,9 @@ Script_ChooseChallenge:
 	setscene SCENE_BATTLETOWER1F_NOOP
 	setval BATTLETOWERACTION_SET_EXPLANATION_READ ; set 1, [sBattleTowerSaveFileFlags]
 	special BattleTowerAction
+	special BattleTowerTrimParty
 	special BattleTowerRoomMenu
+	special BattleTowerRestoreParty
 	ifequal $a, Script_Menu_ChallengeExplanationCancel
 	ifnotequal $0, Script_MobileError
 	setval BATTLETOWERACTION_11
@@ -358,6 +373,25 @@ Text_BattleTowerWelcomesYou:
 Text_WantToGoIntoABattleRoom:
 	text "Want to go into a"
 	line "BATTLE ROOM?"
+	done
+
+Text_ChooseThreeMonForBattleRoom:
+	text "Choose three"
+	line "#MON for the"
+	cont "BATTLE ROOM."
+	done
+
+Text_EnterWithTheseThreeMon:
+	text "Enter with"
+	line "@"
+	text_ram wPartyMonNicknames
+	text ","
+	cont "@"
+	text_ram wPartyMonNicknames + MON_NAME_LENGTH
+	text " and"
+	cont "@"
+	text_ram wPartyMonNicknames + MON_NAME_LENGTH * 2
+	text "?"
 	done
 
 Text_RightThisWayToYourBattleRoom:

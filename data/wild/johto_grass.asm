@@ -7,27 +7,27 @@ JohtoGrassWildMons:
 	; morn
 	db 3, RATTATA
 	db 4, RATTATA
-	db 5, RATTATA
+	db 5, BELLSPROUT
 	db 3, RATTATA
-	db 6, RATTATA
-	db 5, RATTATA
-	db 5, RATTATA
+	db 6, BELLSPROUT
+	db 5, BELLSPROUT
+	db 5, BELLSPROUT
 	; day
 	db 3, RATTATA
 	db 4, RATTATA
-	db 5, RATTATA
+	db 5, BELLSPROUT
 	db 3, RATTATA
-	db 6, RATTATA
+	db 6, BELLSPROUT
 	db 5, RATTATA
-	db 5, RATTATA
+	db 5, BELLSPROUT
 	; nite
 	db 3, GASTLY
 	db 4, GASTLY
 	db 5, GASTLY
-	db 3, RATTATA
+	db 3, BELLSPROUT
 	db 6, GASTLY
 	db 5, RATTATA
-	db 5, RATTATA
+	db 5, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons SPROUT_TOWER_3F
@@ -35,251 +35,251 @@ JohtoGrassWildMons:
 	; morn
 	db 3, RATTATA
 	db 4, RATTATA
-	db 5, RATTATA
+	db 5, BELLSPROUT
 	db 3, RATTATA
-	db 6, RATTATA
-	db 5, RATTATA
-	db 5, RATTATA
+	db 6, BELLSPROUT
+	db 5, BELLSPROUT
+	db 5, BELLSPROUT
 	; day
 	db 3, RATTATA
 	db 4, RATTATA
-	db 5, RATTATA
+	db 5, BELLSPROUT
 	db 3, RATTATA
-	db 6, RATTATA
+	db 6, BELLSPROUT
 	db 5, RATTATA
-	db 5, RATTATA
+	db 5, BELLSPROUT
 	; nite
 	db 3, GASTLY
 	db 4, GASTLY
 	db 5, GASTLY
-	db 3, RATTATA
+	db 3, BELLSPROUT
 	db 6, GASTLY
 	db 5, RATTATA
-	db 5, RATTATA
+	db 5, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_2F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_3F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_4F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_5F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_6F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_7F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_8F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_9F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, NATU
+	db 24, NATU
 	; day
-	db 20, RATTATA
+	db 20, PIDGEY
 	db 21, RATTATA
-	db 22, RATTATA
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, SPEAROW
+	db 22, PIDGEOTTO
+	db 23, HOOTHOOT
+	db 24, HOOTHOOT
+	db 24, NATU
 	; nite
 	db 20, GASTLY
 	db 21, GASTLY
 	db 22, GASTLY
-	db 22, RATTATA
-	db 23, RATTATA
-	db 24, RATTATA
-	db 24, RATTATA
+	db 22, HOOTHOOT
+	db 23, MURKROW
+	db 24, MISDREAVUS
+	db 24, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons BURNED_TOWER_1F
@@ -289,17 +289,17 @@ JohtoGrassWildMons:
 	db 14, KOFFING
 	db 15, RATTATA
 	db 14, ZUBAT
-	db 15, RATTATA
+	db 15, SPEAROW
 	db 15, RATICATE
-	db 15, RATICATE
+	db 15, MAGBY
 	; day
 	db 13, RATTATA
 	db 14, KOFFING
 	db 15, RATTATA
 	db 14, ZUBAT
-	db 15, RATTATA
+	db 15, SPEAROW
 	db 15, RATICATE
-	db 15, RATICATE
+	db 15, MAGBY
 	; nite
 	db 13, RATTATA
 	db 14, KOFFING
@@ -307,7 +307,7 @@ JohtoGrassWildMons:
 	db 14, ZUBAT
 	db 15, RATTATA
 	db 15, RATICATE
-	db 15, RATICATE
+	db 15, MAGBY
 	end_grass_wildmons
 
 	def_grass_wildmons BURNED_TOWER_B1F
@@ -317,8 +317,8 @@ JohtoGrassWildMons:
 	db 14, KOFFING
 	db 16, KOFFING
 	db 15, ZUBAT
-	db 12, KOFFING
-	db 16, KOFFING
+	db 12, CHARMANDER
+	db 16, CYNDAQUIL
 	db 16, WEEZING
 	; day
 	db 14, RATTATA
@@ -333,8 +333,8 @@ JohtoGrassWildMons:
 	db 14, KOFFING
 	db 16, KOFFING
 	db 15, ZUBAT
-	db 12, KOFFING
-	db 16, KOFFING
+	db 12, CYNDAQUIL
+	db 16, CHARMANDER
 	db 16, WEEZING
 	end_grass_wildmons
 
@@ -344,26 +344,26 @@ JohtoGrassWildMons:
 	db 12, NIDORAN_M
 	db 12, NIDORAN_F
 	db 14, LEDYBA
-	db 13, PIDGEY
+	db 13, ELEKID
 	db 10, CATERPIE
 	db 10, WEEDLE
-	db 10, WEEDLE
+	db 10, CHIKORITA
 	; day
 	db 12, NIDORAN_F
 	db 12, NIDORAN_M
 	db 14, SUNKERN
-	db 13, PIDGEY
+	db 13, ELEKID
 	db 10, CATERPIE
 	db 10, WEEDLE
-	db 10, WEEDLE
+	db 10, FARFETCH_D
 	; nite
 	db 12, PSYDUCK
 	db 13, HOOTHOOT
 	db 14, SPINARAK
-	db 15, HOOTHOOT
-	db 10, VENONAT
+	db 15, ELEKID
+	db 10, ELEKID
 	db 12, VENONAT
-	db 12, VENONAT
+	db 12, BULBASAUR
 	end_grass_wildmons
 
 	def_grass_wildmons RUINS_OF_ALPH_OUTSIDE
@@ -371,24 +371,24 @@ JohtoGrassWildMons:
 	; morn
 	db 20, NATU
 	db 22, NATU
-	db 18, NATU
+	db 18, SMEARGLE
 	db 24, NATU
 	db 20, SMEARGLE
 	db 22, SMEARGLE
-	db 22, SMEARGLE
+	db 22, STANTLER
 	; day
 	db 20, NATU
 	db 22, NATU
-	db 18, NATU
+	db 18, SMEARGLE
 	db 24, NATU
 	db 20, SMEARGLE
 	db 22, SMEARGLE
-	db 22, SMEARGLE
+	db 22, STANTLER
 	; nite
 	db 20, NATU
 	db 22, NATU
-	db 18, NATU
-	db 24, NATU
+	db 18, STANTLER
+	db 24, WOOPER
 	db 22, WOOPER
 	db 22, QUAGSIRE
 	db 22, QUAGSIRE
@@ -429,25 +429,25 @@ JohtoGrassWildMons:
 	db 6, SANDSHREW
 	db 5, ZUBAT
 	db 4, RATTATA
-	db 7, ZUBAT
+	db 7, HOUNDOUR
 	db 6, ONIX
-	db 6, ONIX
+	db 6, RHYHORN
 	; day
 	db 6, GEODUDE
 	db 6, SANDSHREW
 	db 5, ZUBAT
 	db 4, RATTATA
-	db 7, ZUBAT
+	db 7, HOUNDOUR
 	db 6, ONIX
-	db 6, ONIX
+	db 6, RHYHORN
 	; nite
 	db 6, GEODUDE
 	db 6, RATTATA
 	db 5, WOOPER
-	db 4, RATTATA
+	db 4, HOUNDOUR
 	db 7, ZUBAT
 	db 6, ONIX
-	db 6, ONIX
+	db 6, SHUCKLE
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B1F
@@ -457,25 +457,25 @@ JohtoGrassWildMons:
 	db 6, ZUBAT
 	db 8, ZUBAT
 	db 8, ONIX
-	db 6, RATTATA
-	db 8, RATTATA
-	db 8, RATTATA
+	db 6, RHYHORN
+	db 8, SHUCKLE
+	db 8, PHANPY
 	; day
 	db 8, GEODUDE
 	db 6, ZUBAT
 	db 8, ZUBAT
 	db 8, ONIX
-	db 6, RATTATA
-	db 8, RATTATA
-	db 8, RATTATA
+	db 6, RHYHORN
+	db 8, SHUCKLE
+	db 8, PHANPY
 	; nite
 	db 8, GEODUDE
 	db 6, ZUBAT
 	db 8, WOOPER
 	db 8, ONIX
-	db 6, RATTATA
-	db 8, RATTATA
-	db 8, RATTATA
+	db 6, RHYHORN
+	db 8, PHANPY
+	db 8, SHUCKLE
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B2F
@@ -487,7 +487,7 @@ JohtoGrassWildMons:
 	db 21, RATICATE
 	db 20, GEODUDE
 	db 23, ONIX
-	db 23, ONIX
+	db 23, RHYHORN
 	; day
 	db 22, ZUBAT
 	db 22, GOLBAT
@@ -495,7 +495,7 @@ JohtoGrassWildMons:
 	db 21, RATICATE
 	db 20, GEODUDE
 	db 23, ONIX
-	db 23, ONIX
+	db 23, RHYHORN
 	; nite
 	db 22, ZUBAT
 	db 22, GOLBAT
@@ -503,7 +503,7 @@ JohtoGrassWildMons:
 	db 21, RATICATE
 	db 20, GEODUDE
 	db 23, ONIX
-	db 23, ONIX
+	db 23, RHYHORN
 	end_grass_wildmons
 
 	def_grass_wildmons SLOWPOKE_WELL_B1F
@@ -569,9 +569,9 @@ JohtoGrassWildMons:
 	db 5, WEEDLE
 	db 7, METAPOD
 	db 7, KAKUNA
-	db 7, PIDGEY
+	db 7, BULBASAUR
 	db 6, PARAS
-	db 6, PARAS
+	db 6, CHIKORITA
 	; day
 	db 5, CATERPIE
 	db 5, WEEDLE
@@ -579,15 +579,15 @@ JohtoGrassWildMons:
 	db 7, KAKUNA
 	db 7, PIDGEY
 	db 6, PARAS
-	db 6, PARAS
+	db 6, FARFETCH_D
 	; nite
 	db 5, ODDISH
 	db 5, VENONAT
 	db 7, ODDISH
 	db 7, PSYDUCK
-	db 7, HOOTHOOT
-	db 6, PARAS
-	db 6, PARAS
+	db 7, CHIKORITA
+	db 6, FARFETCH_D
+	db 6, BULBASAUR
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
@@ -597,25 +597,25 @@ JohtoGrassWildMons:
 	db 13, ZUBAT
 	db 14, MACHOP
 	db 13, GOLBAT
-	db 14, GEODUDE
-	db 16, RATICATE
-	db 16, RATICATE
+	db 14, HOUNDOUR
+	db 16, MAGBY
+	db 16, CYNDAQUIL
 	; day
 	db 14, RATTATA
 	db 13, ZUBAT
 	db 14, MACHOP
 	db 13, GOLBAT
-	db 14, GEODUDE
-	db 16, RATICATE
-	db 16, RATICATE
+	db 14, HOUNDOUR
+	db 16, MAGBY
+	db 16, MAGBY
 	; nite
 	db 14, RATTATA
 	db 13, ZUBAT
 	db 14, MARILL
 	db 13, GOLBAT
-	db 14, GEODUDE
-	db 16, RATICATE
-	db 16, RATICATE
+	db 14, HOUNDOUR
+	db 16, MAGBY
+	db 16, CHARMANDER
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_INSIDE
@@ -627,23 +627,23 @@ JohtoGrassWildMons:
 	db 14, RATICATE
 	db 15, ZUBAT
 	db 15, GOLBAT
-	db 15, GOLBAT
+	db 15, VULPIX
 	; day
 	db 13, GEODUDE
 	db 14, RATTATA
 	db 15, MACHOP
 	db 14, RATICATE
-	db 15, ZUBAT
+	db 15, MAGBY
 	db 15, GOLBAT
-	db 15, GOLBAT
+	db 15, VULPIX
 	; nite
 	db 13, GEODUDE
 	db 14, RATTATA
 	db 15, RATICATE
-	db 14, ZUBAT
+	db 14, MAGBY
 	db 15, MARILL
 	db 15, GOLBAT
-	db 15, GOLBAT
+	db 15, VULPIX
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_2F_INSIDE
@@ -655,7 +655,7 @@ JohtoGrassWildMons:
 	db 30, RATICATE
 	db 28, MACHOP
 	db 30, GOLBAT
-	db 30, GOLBAT
+	db 30, QUILAVA
 	; day
 	db 31, GRAVELER
 	db 32, MACHOKE
@@ -663,7 +663,7 @@ JohtoGrassWildMons:
 	db 30, RATICATE
 	db 28, MACHOP
 	db 30, GOLBAT
-	db 30, GOLBAT
+	db 30, MAGMAR
 	; nite
 	db 31, GRAVELER
 	db 31, GEODUDE
@@ -671,26 +671,26 @@ JohtoGrassWildMons:
 	db 30, GOLBAT
 	db 28, MARILL
 	db 32, GOLBAT
-	db 32, GOLBAT
+	db 32, CHARMELEON
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_B1F
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
 	db 15, ZUBAT
-	db 17, ZUBAT
+	db 17, MAGBY
 	db 17, GOLBAT
 	db 16, MACHOP
 	db 16, GEODUDE
-	db 18, RATICATE
+	db 18, TYROGUE
 	db 18, RATICATE
 	; day
 	db 15, ZUBAT
-	db 17, ZUBAT
+	db 17, MAGBY
 	db 17, GOLBAT
 	db 16, MACHOP
 	db 16, GEODUDE
-	db 18, RATICATE
+	db 18, TYROGUE
 	db 18, RATICATE
 	; nite
 	db 15, ZUBAT
@@ -698,7 +698,7 @@ JohtoGrassWildMons:
 	db 17, GOLBAT
 	db 16, MARILL
 	db 16, GEODUDE
-	db 18, RATICATE
+	db 18, TYROGUE
 	db 18, RATICATE
 	end_grass_wildmons
 
@@ -710,24 +710,24 @@ JohtoGrassWildMons:
 	db 22, GOLBAT
 	db 23, SWINUB
 	db 24, GOLBAT
-	db 22, GOLBAT
-	db 22, GOLBAT
+	db 22, SMOOCHUM
+	db 22, SMOOCHUM
 	; day
 	db 21, SWINUB
 	db 22, ZUBAT
 	db 22, GOLBAT
 	db 23, SWINUB
 	db 24, GOLBAT
-	db 22, GOLBAT
-	db 22, GOLBAT
+	db 22, SMOOCHUM
+	db 22, SMOOCHUM
 	; nite
 	db 21, DELIBIRD
 	db 22, ZUBAT
 	db 22, GOLBAT
 	db 23, DELIBIRD
 	db 24, GOLBAT
-	db 22, GOLBAT
-	db 22, GOLBAT
+	db 22, SNEASEL
+	db 22, SMOOCHUM
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B1F
@@ -735,10 +735,10 @@ JohtoGrassWildMons:
 	; morn
 	db 22, SWINUB
 	db 23, ZUBAT
-	db 23, GOLBAT
+	db 23, SMOOCHUM
 	db 24, SWINUB
 	db 25, GOLBAT
-	db 23, GOLBAT
+	db 23, SMOOCHUM
 	db 22, JYNX
 	; day
 	db 22, SWINUB
@@ -746,15 +746,15 @@ JohtoGrassWildMons:
 	db 23, GOLBAT
 	db 24, SWINUB
 	db 25, GOLBAT
-	db 23, GOLBAT
+	db 23, SMOOCHUM
 	db 22, JYNX
 	; nite
 	db 22, DELIBIRD
 	db 23, ZUBAT
 	db 23, GOLBAT
 	db 24, DELIBIRD
-	db 25, GOLBAT
-	db 23, GOLBAT
+	db 25, SMOOCHUM
+	db 23, SNEASEL
 	db 22, SNEASEL
 	end_grass_wildmons
 
@@ -763,7 +763,7 @@ JohtoGrassWildMons:
 	; morn
 	db 23, SWINUB
 	db 24, ZUBAT
-	db 24, GOLBAT
+	db 24, SMOOCHUM
 	db 25, SWINUB
 	db 26, GOLBAT
 	db 22, JYNX
@@ -771,7 +771,7 @@ JohtoGrassWildMons:
 	; day
 	db 23, SWINUB
 	db 24, ZUBAT
-	db 24, GOLBAT
+	db 24, SMOOCHUM
 	db 25, SWINUB
 	db 26, GOLBAT
 	db 22, JYNX
@@ -791,7 +791,7 @@ JohtoGrassWildMons:
 	; morn
 	db 23, SWINUB
 	db 24, ZUBAT
-	db 24, GOLBAT
+	db 24, SMOOCHUM
 	db 25, SWINUB
 	db 26, GOLBAT
 	db 22, JYNX
@@ -799,7 +799,7 @@ JohtoGrassWildMons:
 	; day
 	db 23, SWINUB
 	db 24, ZUBAT
-	db 24, GOLBAT
+	db 24, SMOOCHUM
 	db 25, SWINUB
 	db 26, GOLBAT
 	db 22, JYNX
@@ -818,15 +818,15 @@ JohtoGrassWildMons:
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
 	db 24, SWINUB
+	db 25, SMOOCHUM
 	db 25, ZUBAT
-	db 25, GOLBAT
 	db 26, SWINUB
 	db 22, JYNX
 	db 24, JYNX
 	db 26, JYNX
 	; day
 	db 24, SWINUB
-	db 25, ZUBAT
+	db 25, SMOOCHUM
 	db 25, GOLBAT
 	db 26, SWINUB
 	db 22, JYNX
@@ -850,16 +850,16 @@ JohtoGrassWildMons:
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; day
 	db 22, KRABBY
 	db 23, ZUBAT
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; nite
 	db 22, KRABBY
 	db 23, ZUBAT
@@ -878,16 +878,16 @@ JohtoGrassWildMons:
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; day
 	db 22, KRABBY
 	db 23, ZUBAT
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; nite
 	db 22, KRABBY
 	db 23, ZUBAT
@@ -906,16 +906,16 @@ JohtoGrassWildMons:
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; day
 	db 22, KRABBY
 	db 23, ZUBAT
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; nite
 	db 22, KRABBY
 	db 23, ZUBAT
@@ -934,16 +934,16 @@ JohtoGrassWildMons:
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; day
 	db 22, KRABBY
 	db 23, ZUBAT
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; nite
 	db 22, KRABBY
 	db 23, ZUBAT
@@ -962,24 +962,24 @@ JohtoGrassWildMons:
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; day
 	db 22, KRABBY
 	db 23, ZUBAT
 	db 22, SEEL
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, SEEL
-	db 24, SEEL
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	; nite
 	db 22, KRABBY
 	db 23, ZUBAT
 	db 22, KRABBY
 	db 24, KRABBY
 	db 25, GOLBAT
-	db 24, GOLBAT
-	db 24, GOLBAT
+	db 24, WARTORTLE
+	db 24, CROCONAW
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_B1F
@@ -990,16 +990,16 @@ JohtoGrassWildMons:
 	db 23, SEEL
 	db 25, KRABBY
 	db 26, GOLBAT
-	db 25, SEEL
-	db 25, SEEL
+	db 25, CROCONAW
+	db 25, WARTORTLE
 	; day
 	db 23, KRABBY
 	db 24, ZUBAT
 	db 23, SEEL
 	db 25, KRABBY
 	db 26, GOLBAT
-	db 25, SEEL
-	db 25, SEEL
+	db 25, WARTORTLE
+	db 25, CROCONAW
 	; nite
 	db 23, KRABBY
 	db 24, ZUBAT
@@ -1018,16 +1018,16 @@ JohtoGrassWildMons:
 	db 24, SEEL
 	db 26, KRABBY
 	db 27, GOLBAT
-	db 26, SEEL
-	db 26, SEEL
+	db 26, WARTORTLE
+	db 26, CROCONAW
 	; day
 	db 24, KRABBY
 	db 25, ZUBAT
 	db 24, SEEL
 	db 26, KRABBY
 	db 27, GOLBAT
-	db 26, SEEL
-	db 26, SEEL
+	db 26, CROCONAW
+	db 26, WARTORTLE
 	; nite
 	db 24, KRABBY
 	db 25, ZUBAT
@@ -1069,113 +1069,113 @@ JohtoGrassWildMons:
 	def_grass_wildmons SILVER_CAVE_ROOM_1
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
-	db 43, GRAVELER
-	db 44, URSARING
-	db 42, ONIX
-	db 45, MAGMAR
-	db 45, GOLBAT
-	db 20, LARVITAR
-	db 15, LARVITAR
+	db 58, GRAVELER
+	db 59, URSARING
+	db 58, CHANSEY
+	db 60, MAGMAR
+	db 60, MISDREAVUS
+	db 58, LARVITAR
+	db 61, LARVITAR
 	; day
-	db 43, GRAVELER
-	db 44, URSARING
-	db 42, ONIX
-	db 45, MAGMAR
-	db 45, GOLBAT
-	db 20, LARVITAR
-	db 15, LARVITAR
+	db 58, GRAVELER
+	db 59, URSARING
+	db 58, CHANSEY
+	db 60, MAGMAR
+	db 60, MISDREAVUS
+	db 58, LARVITAR
+	db 61, LARVITAR
 	; nite
-	db 43, GRAVELER
-	db 44, GOLBAT
-	db 42, ONIX
-	db 42, GOLBAT
-	db 45, GOLDUCK
-	db 46, GOLBAT
-	db 46, GOLBAT
+	db 58, GRAVELER
+	db 59, MISDREAVUS
+	db 58, CHANSEY
+	db 58, GOLBAT
+	db 60, GOLDUCK
+	db 60, CHANSEY
+	db 61, GOLBAT
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ROOM_2
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
-	db 48, GOLBAT
-	db 48, MACHOKE
-	db 47, URSARING
-	db 46, PARASECT
-	db 48, PARASECT
-	db 15, LARVITAR
-	db 20, LARVITAR
+	db 62, GOLBAT
+	db 62, MACHOKE
+	db 61, URSARING
+	db 60, PARASECT
+	db 62, MISDREAVUS
+	db 59, LARVITAR
+	db 59, PUPITAR
 	; day
-	db 48, GOLBAT
-	db 48, MACHOKE
-	db 47, URSARING
-	db 46, PARASECT
-	db 48, PARASECT
-	db 15, LARVITAR
-	db 20, LARVITAR
+	db 62, GOLBAT
+	db 62, MACHOKE
+	db 61, URSARING
+	db 60, PARASECT
+	db 62, MISDREAVUS
+	db 59, LARVITAR
+	db 59, PUPITAR
 	; nite
-	db 48, GOLBAT
-	db 48, GOLDUCK
-	db 46, GOLBAT
-	db 46, PARASECT
-	db 48, PARASECT
-	db 45, MISDREAVUS
-	db 45, MISDREAVUS
+	db 62, GOLBAT
+	db 62, GOLDUCK
+	db 60, MISDREAVUS
+	db 60, PARASECT
+	db 62, PARASECT
+	db 59, MISDREAVUS
+	db 59, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ROOM_3
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
-	db 51, GOLBAT
-	db 48, ONIX
-	db 48, GRAVELER
-	db 50, URSARING
-	db 20, LARVITAR
-	db 15, LARVITAR
-	db 20, PUPITAR
+	db 64, GOLBAT
+	db 63, CHANSEY
+	db 63, GRAVELER
+	db 64, URSARING
+	db 63, LARVITAR
+	db 64, PUPITAR
+	db 66, PUPITAR
 	; day
-	db 51, GOLBAT
-	db 48, ONIX
-	db 48, GRAVELER
-	db 50, URSARING
-	db 20, LARVITAR
-	db 15, LARVITAR
-	db 20, PUPITAR
+	db 64, GOLBAT
+	db 63, CHANSEY
+	db 63, GRAVELER
+	db 64, URSARING
+	db 63, LARVITAR
+	db 64, PUPITAR
+	db 66, PUPITAR
 	; nite
-	db 51, GOLBAT
-	db 48, ONIX
-	db 48, GRAVELER
-	db 49, GOLBAT
-	db 45, GOLDUCK
-	db 53, GOLBAT
-	db 53, GOLBAT
+	db 64, GOLBAT
+	db 63, CHANSEY
+	db 63, GRAVELER
+	db 63, GOLBAT
+	db 61, GOLDUCK
+	db 66, MISDREAVUS
+	db 66, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ITEM_ROOMS
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
-	db 48, GOLBAT
-	db 46, GOLBAT
-	db 50, GOLBAT
-	db 46, PARASECT
-	db 48, PARASECT
-	db 50, PARASECT
-	db 52, PARASECT
+	db 63, GOLBAT
+	db 61, LARVITAR
+	db 64, MISDREAVUS
+	db 61, PARASECT
+	db 63, PARASECT
+	db 64, PUPITAR
+	db 65, PUPITAR
 	; day
-	db 48, GOLBAT
-	db 46, GOLBAT
-	db 50, GOLBAT
-	db 46, PARASECT
-	db 48, PARASECT
-	db 50, PARASECT
-	db 52, PARASECT
+	db 63, GOLBAT
+	db 61, GOLBAT
+	db 64, MISDREAVUS
+	db 61, PARASECT
+	db 63, PARASECT
+	db 64, PUPITAR
+	db 65, PUPITAR
 	; nite
-	db 45, MISDREAVUS
-	db 48, GOLBAT
-	db 50, GOLBAT
-	db 46, PARASECT
-	db 48, PARASECT
-	db 50, PARASECT
-	db 52, PARASECT
+	db 61, MISDREAVUS
+	db 63, GOLBAT
+	db 64, GOLBAT
+	db 61, PARASECT
+	db 63, PARASECT
+	db 64, MISDREAVUS
+	db 65, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons DARK_CAVE_VIOLET_ENTRANCE
@@ -1184,26 +1184,26 @@ JohtoGrassWildMons:
 	db 3, GEODUDE
 	db 2, ZUBAT
 	db 2, GEODUDE
-	db 4, GEODUDE
-	db 2, TEDDIURSA
-	db 4, ZUBAT
+	db 4, TEDDIURSA
+	db 4, TEDDIURSA
+	db 4, DUNSPARCE
 	db 4, DUNSPARCE
 	; day
 	db 3, GEODUDE
 	db 2, ZUBAT
 	db 2, GEODUDE
-	db 4, GEODUDE
-	db 2, ZUBAT
-	db 4, ZUBAT
+	db 4, TEDDIURSA
+	db 2, PHANPY
+	db 4, DUNSPARCE
 	db 4, DUNSPARCE
 	; nite
 	db 3, GEODUDE
 	db 2, ZUBAT
 	db 2, GEODUDE
-	db 4, GEODUDE
-	db 2, ZUBAT
-	db 4, ZUBAT
+	db 4, PHANPY
 	db 4, DUNSPARCE
+	db 4, DUNSPARCE
+	db 4, TEDDIURSA
 	end_grass_wildmons
 
 	def_grass_wildmons DARK_CAVE_BLACKTHORN_ENTRANCE
@@ -1214,24 +1214,24 @@ JohtoGrassWildMons:
 	db 25, GRAVELER
 	db 25, URSARING
 	db 20, TEDDIURSA
-	db 23, GOLBAT
-	db 23, GOLBAT
+	db 23, PHANPY
+	db 23, WOBBUFFET
 	; day
 	db 23, GEODUDE
 	db 23, ZUBAT
 	db 25, GRAVELER
 	db 25, URSARING
 	db 30, URSARING
-	db 23, GOLBAT
-	db 23, GOLBAT
+	db 23, PHANPY
+	db 23, WOBBUFFET
 	; nite
 	db 23, GEODUDE
 	db 23, ZUBAT
 	db 25, GRAVELER
 	db 20, WOBBUFFET
 	db 25, WOBBUFFET
-	db 23, GOLBAT
-	db 23, GOLBAT
+	db 23, PHANPY
+	db 23, URSARING
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_29
@@ -1243,7 +1243,7 @@ JohtoGrassWildMons:
 	db 3, SENTRET
 	db 2, RATTATA
 	db 3, HOPPIP
-	db 3, HOPPIP
+	db 3, PICHU
 	; day
 	db 2, PIDGEY
 	db 2, SENTRET
@@ -1251,15 +1251,15 @@ JohtoGrassWildMons:
 	db 3, SENTRET
 	db 2, RATTATA
 	db 3, HOPPIP
-	db 3, HOPPIP
+	db 3, PICHU
 	; nite
 	db 2, HOOTHOOT
 	db 2, RATTATA
 	db 3, HOOTHOOT
 	db 3, RATTATA
-	db 2, RATTATA
-	db 3, HOOTHOOT
-	db 3, HOOTHOOT
+	db 2, MURKROW
+	db 3, MURKROW
+	db 3, PICHU
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_30
@@ -1286,8 +1286,8 @@ JohtoGrassWildMons:
 	db 4, POLIWAG
 	db 4, HOOTHOOT
 	db 3, ZUBAT
-	db 4, HOOTHOOT
-	db 4, HOOTHOOT
+	db 4, MURKROW
+	db 4, MURKROW
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_31
@@ -1324,7 +1324,7 @@ JohtoGrassWildMons:
 	db 4, EKANS
 	db 5, RATTATA
 	db 7, BELLSPROUT
-	db 6, HOPPIP
+	db 6, MAREEP
 	db 7, PIDGEY
 	db 7, HOPPIP
 	db 7, HOPPIP
@@ -1332,7 +1332,7 @@ JohtoGrassWildMons:
 	db 4, EKANS
 	db 5, RATTATA
 	db 7, BELLSPROUT
-	db 6, HOPPIP
+	db 6, MAREEP
 	db 7, PIDGEY
 	db 7, HOPPIP
 	db 7, HOPPIP
@@ -1343,7 +1343,7 @@ JohtoGrassWildMons:
 	db 6, ZUBAT
 	db 7, HOOTHOOT
 	db 7, GASTLY
-	db 7, GASTLY
+	db 7, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_33
@@ -1371,7 +1371,7 @@ JohtoGrassWildMons:
 	db 6, ZUBAT
 	db 7, RATTATA
 	db 7, RATTATA
-	db 7, RATTATA
+	db 7, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_34
@@ -1383,23 +1383,23 @@ JohtoGrassWildMons:
 	db 10, ABRA
 	db 12, JIGGLYPUFF
 	db 10, DITTO
-	db 10, DITTO
+	db 10, IGGLYBUFF
 	; day
 	db 10, SNUBBULL
 	db 11, RATTATA
 	db 12, PIDGEY
-	db 10, ABRA
+	db 10, IGGLYBUFF
 	db 12, JIGGLYPUFF
 	db 10, DITTO
-	db 10, DITTO
+	db 10, EEVEE
 	; nite
 	db 12, DROWZEE
 	db 11, RATTATA
 	db 12, HOOTHOOT
 	db 10, ABRA
 	db 12, JIGGLYPUFF
-	db 10, DITTO
-	db 10, DITTO
+	db 10, IGGLYBUFF
+	db 10, EEVEE
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_35
@@ -1410,7 +1410,7 @@ JohtoGrassWildMons:
 	db 13, GROWLITHE
 	db 10, ABRA
 	db 12, JIGGLYPUFF
-	db 10, DITTO
+	db 10, EEVEE
 	db 12, YANMA
 	; day
 	db 12, SNUBBULL
@@ -1418,7 +1418,7 @@ JohtoGrassWildMons:
 	db 13, GROWLITHE
 	db 10, ABRA
 	db 12, JIGGLYPUFF
-	db 10, DITTO
+	db 10, EEVEE
 	db 12, YANMA
 	; nite
 	db 12, DROWZEE
@@ -1437,22 +1437,22 @@ JohtoGrassWildMons:
 	db 4, PIDGEY
 	db 5, BELLSPROUT
 	db 5, GROWLITHE
-	db 5, PIDGEY
-	db 6, PIDGEY
-	db 6, PIDGEY
+	db 5, PICHU
+	db 6, PIKACHU
+	db 6, PIKACHU
 	; day
 	db 4, PIDGEY
 	db 4, PIDGEY
 	db 5, BELLSPROUT
 	db 5, GROWLITHE
-	db 5, PIDGEY
-	db 6, PIDGEY
-	db 6, PIDGEY
+	db 5, PICHU
+	db 6, PIKACHU
+	db 6, VULPIX
 	; nite
 	db 4, SPINARAK
 	db 4, HOOTHOOT
 	db 5, BELLSPROUT
-	db 5, HOOTHOOT
+	db 5, PICHU
 	db 5, HOOTHOOT
 	db 5, GASTLY
 	db 5, GASTLY
@@ -1474,8 +1474,8 @@ JohtoGrassWildMons:
 	db 15, PIDGEY
 	db 16, GROWLITHE
 	db 15, PIDGEOTTO
-	db 15, PIDGEY
-	db 15, PIDGEY
+	db 15, VULPIX
+	db 16, VULPIX
 	; nite
 	db 13, SPINARAK
 	db 14, STANTLER
@@ -1546,48 +1546,48 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
 	db 13, EKANS
-	db 14, SPEAROW
-	db 15, RATTATA
+	db 14, MANKEY
+	db 15, MAREEP
 	db 16, RATICATE
 	db 15, ARBOK
 	db 16, FEAROW
-	db 16, FEAROW
+	db 16, FLAAFFY
 	; day
 	db 13, EKANS
-	db 14, SPEAROW
-	db 15, RATTATA
+	db 14, MANKEY
+	db 15, MAREEP
 	db 16, RATICATE
 	db 15, ARBOK
 	db 16, FEAROW
-	db 16, FEAROW
+	db 16, FLAAFFY
 	; nite
-	db 13, RATTATA
+	db 13, MAREEP
 	db 14, ZUBAT
 	db 15, RATICATE
 	db 16, GOLBAT
 	db 15, MARILL
 	db 16, GOLBAT
-	db 16, GOLBAT
+	db 16, FLAAFFY
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_43
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 15, SENTRET
+	db 15, MAREEP
 	db 16, PIDGEOTTO
 	db 16, FARFETCH_D
 	db 15, FURRET
-	db 17, RATICATE
-	db 17, FURRET
-	db 17, FURRET
+	db 17, FLAAFFY
+	db 17, GIRAFARIG
+	db 17, GIRAFARIG
 	; day
 	db 15, SENTRET
 	db 16, PIDGEOTTO
 	db 16, FARFETCH_D
 	db 15, FURRET
-	db 17, RATICATE
-	db 17, FURRET
-	db 17, FURRET
+	db 17, GIRAFARIG
+	db 17, FLAAFFY
+	db 17, GIRAFARIG
 	; nite
 	db 15, VENONAT
 	db 16, NOCTOWL
@@ -1595,7 +1595,7 @@ JohtoGrassWildMons:
 	db 17, VENONAT
 	db 17, RATICATE
 	db 17, VENOMOTH
-	db 17, VENOMOTH
+	db 17, GIRAFARIG
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_44
@@ -1605,7 +1605,7 @@ JohtoGrassWildMons:
 	db 22, LICKITUNG
 	db 22, BELLSPROUT
 	db 24, WEEPINBELL
-	db 24, LICKITUNG
+	db 24, REMORAID
 	db 26, LICKITUNG
 	db 26, LICKITUNG
 	; day
@@ -1613,7 +1613,7 @@ JohtoGrassWildMons:
 	db 22, LICKITUNG
 	db 22, BELLSPROUT
 	db 24, WEEPINBELL
-	db 24, LICKITUNG
+	db 24, REMORAID
 	db 26, LICKITUNG
 	db 26, LICKITUNG
 	; nite
@@ -1621,7 +1621,7 @@ JohtoGrassWildMons:
 	db 22, POLIWAG
 	db 22, BELLSPROUT
 	db 24, WEEPINBELL
-	db 24, POLIWHIRL
+	db 24, REMORAID
 	db 26, POLIWHIRL
 	db 26, POLIWHIRL
 	end_grass_wildmons
@@ -1685,29 +1685,29 @@ JohtoGrassWildMons:
 	def_grass_wildmons SILVER_CAVE_OUTSIDE
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 41, TANGELA
-	db 42, PONYTA
-	db 42, ARBOK
-	db 44, RAPIDASH
-	db 41, DODUO
-	db 43, DODRIO
-	db 43, DODRIO
+	db 57, TANGELA
+	db 58, PONYTA
+	db 58, ARBOK
+	db 60, RAPIDASH
+	db 57, DODUO
+	db 59, DODRIO
+	db 59, GIRAFARIG
 	; day
-	db 41, TANGELA
-	db 42, PONYTA
-	db 42, ARBOK
-	db 44, RAPIDASH
-	db 41, DODUO
-	db 43, DODRIO
-	db 43, DODRIO
+	db 57, TANGELA
+	db 58, PONYTA
+	db 58, ARBOK
+	db 60, RAPIDASH
+	db 57, DODUO
+	db 59, DODRIO
+	db 59, GIRAFARIG
 	; nite
-	db 41, TANGELA
-	db 42, POLIWHIRL
-	db 42, GOLBAT
-	db 44, POLIWHIRL
-	db 40, GOLBAT
-	db 44, GOLBAT
-	db 44, GOLBAT
+	db 57, TANGELA
+	db 58, POLIWHIRL
+	db 58, GOLBAT
+	db 60, POLIWHIRL
+	db 56, GOLBAT
+	db 60, GOLBAT
+	db 60, GOLBAT
 	end_grass_wildmons
 
 	db -1 ; end

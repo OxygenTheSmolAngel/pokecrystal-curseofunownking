@@ -197,6 +197,48 @@ ElmPhoneGiftText:
 	para "See you later!"
 	done
 
+ElmPhoneCallAboutFossilRevivalText:
+	text "Hello, <PLAY_G>!"
+	line "How's your Gym"
+	cont "Challenge coming"
+	cont "along?"
+
+	para "You got the"
+	line "FOG BADGE?"
+	cont "That's great!"
+
+	para "You're already"
+	line "halfway there,"
+	cont "hahah!"
+
+	para "Soon, you will"
+	line "be able to face"
+	cont "the #MON"
+	cont "League!"
+
+	para "But I'm getting"
+	line "ahead of myself."
+
+	para "Anyways, you're"
+	line "still at Ecruteak"
+	cont "City, right?"
+
+	para "I have a friend"
+	line "at the Ruins of"
+	cont "Alph who wants"
+	cont "to see you."
+
+	para "Could you perhaps"
+	line "go see him when"
+	cont "you can?"
+
+	para "Alright, that's"
+	line "all I got to say."
+
+	para "See you later!"
+	line "Good luck!"
+	done
+
 ElmPhoneGotAholdOfSomethingNeatText:
 	text "Hello, <PLAY_G>?"
 	line "How's it going?"

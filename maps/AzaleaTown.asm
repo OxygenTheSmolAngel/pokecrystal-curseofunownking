@@ -20,7 +20,6 @@ AzaleaTown_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, AzaleaTownInitializeRoomCallback
-	callback MAPCALLBACK_NEWMAP, AzaleaTownFlypointCallback
 
 AzaleaTownNoop1Scene:
 	end
@@ -31,31 +30,28 @@ AzaleaTownNoop2Scene:
 AzaleaTownNoop3Scene:
 	end
 
-AzaleaTownFlypointCallback:
-	setflag ENGINE_FLYPOINT_AZALEA
-	endcallback
-
 AzaleaTownInitializeRoomCallback:
+	setflag ENGINE_FLYPOINT_AZALEA
 	special ToggleDecorationsVisibility
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
 	checkevent EVENT_INITIALIZED_EVENTS
 	iftrue .SkipInitialization
 	callasm InitializeDex
     setval SUICUNE
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval LUGIA
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval CELEBI
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval GOLD
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
     setval UNOWNKING
-    special SetUnseenMon
-    special SetUncaughtMon
+    special Script_SetUnseenMon
+    special Script_SetUncaughtMon
 	jumpstd InitializeEventsScript
 	endcallback
 
@@ -181,6 +177,8 @@ AzaleaTownSlowpokeScript:
 	cry SLOWPOKE
 	waitbutton
 	closetext
+	clearevent EVENT_RIVAL_AZALEA_TOWN
+	setscene SCENE_AZALEATOWN_RIVAL_BATTLE
 	end
 
 UnusedWoosterScript: ; unreferenced
@@ -531,6 +529,6 @@ AzaleaTown_MapEvents:
 	object_event 29,  9, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
 	object_event 15, 15, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
 	object_event  8,  2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WhiteApricornTree, -1
-	object_event 11, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_AZALEA_TOWN
+	object_event 11, 10, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_AZALEA_TOWN
 	object_event 10, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownRocket2Script, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event  6,  5, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownKurtScript, EVENT_AZALEA_TOWN_KURT

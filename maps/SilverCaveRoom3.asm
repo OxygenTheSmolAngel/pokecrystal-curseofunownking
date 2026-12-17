@@ -30,6 +30,18 @@ Red:
 	special FadeInFromBlack
 	pause 30
 	special HealParty
+	setevent EVENT_BEAT_RED
+	setval MEWTWO
+	special MonCheck
+	iftrue .SkipMewtwoCheck
+	pause 10
+	cry MEWTWO
+	opentext
+	writetext MewtwoUnlockText
+	waitbutton
+	closetext
+	clearevent EVENT_BEAT_MEWTWO
+.SkipMewtwoCheck
 	reanchormap
 	credits
 	end
@@ -46,6 +58,14 @@ RedWinLossText:
 RedLeavesText:
 	text "<……>"
 	line "<……>"
+	done
+
+MewtwoUnlockText:
+	text "You hear a cry"
+	line "from far away..."
+
+	para "What could that"
+	line "be about?"
 	done
 
 SilverCaveRoom3_MapEvents:

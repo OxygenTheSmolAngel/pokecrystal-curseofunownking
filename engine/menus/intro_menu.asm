@@ -61,18 +61,38 @@ Option:
 NewGame:
 	xor a
 	ld [wDebugFlags], a
+	farcall CheckVanillaMode
+	ld a, [wScriptVar]
+	and a
+	jr nz, .VanillaMode
 	call ResetWRAM
 	call NewGame_ClearTilemapEtc
 	call InitializeWorld
 	call InitializeParty
 	call InitializeBox
 	farcall _InitTime
+	jr .Continue
 
+.VanillaMode
+	call ResetWRAM
+	call NewGame_ClearTilemapEtc
+	call PlayerProfileSetup
+	call OakSpeech
+	call InitializeWorld
+	xor a
+	ld [wGameTimeHours], a
+	ld [wGameTimeHours + 1], a
+	ld [wGameTimeMinutes], a
+	ld [wGameTimeSeconds], a
+	ld a, SPAWN_VANILLA_HOME
+	jr .SetSpawnpoint
+
+.Continue
+	ld a, SPAWN_HOME
+.SetSpawnpoint
+	ld [wDefaultSpawnpoint], a
 	ld a, LANDMARK_NEW_BARK_TOWN
 	ld [wPrevLandmark], a
-
-	ld a, SPAWN_HOME
-	ld [wDefaultSpawnpoint], a
 
 	ld a, MAPSETUP_WARP
 	ldh [hMapEntryMethod], a
@@ -260,6 +280,10 @@ SetDefaultBoxNames:
 	ld a, c
 	cp NUM_BOXES
 	jr c, .loop
+	farcall CheckVanillaMode
+	ld a, [wScriptVar]
+	and a
+	ret nz
 	ld hl, wBoxNames
 	ld de, .FirstBox
 	call CopyName2
@@ -269,7 +293,36 @@ SetDefaultBoxNames:
 	db "BOX@"
 
 .FirstBox:
+	db "Pandora@"
+
+RepairDefaultBoxNames:
+; Fix the default names written by an older version, which copied the long
+; first box name over box 2 and left box 1 without a terminator.
+; Only the exact broken pattern is repaired, so renamed boxes are kept.
+	ld hl, wBoxNames
+	ld de, .Broken
+	ld b, 14
+.compare
+	ld a, [de]
+	cp [hl]
+	jr nz, .done
+	inc de
+	inc hl
+	dec b
+	jr nz, .compare
+	ld hl, wBoxNames + 7
+	ld [hl], '@'
+	ld hl, wBoxNames + BOX_NAME_LENGTH
+	ld de, .Box2
+	call CopyName2
+.done
+	ret
+
+.Broken:
 	db "Pandora's Box@"
+
+.Box2:
+	db "BOX2@"
 
 InitializeMagikarpHouse:
 	ld hl, wBestMagikarpLengthFeet
@@ -349,6 +402,7 @@ LoadOrRegenerateLuckyIDNumber:
 Continue:
 	farcall TryLoadSaveFile
 	jr c, .FailToLoad
+	call RepairDefaultBoxNames
 	farcall _LoadData
 	call LoadStandardMenuHeader
 	call DisplaySaveInfoOnContinue
@@ -644,7 +698,7 @@ OakSpeech:
 	call RotateFourPalettesLeft
 	call ClearTilemap
 
-	ld de, MUSIC_NONE
+	ld de, MUSIC_ROUTE_30
 	call PlayMusic
 
 	call RotateFourPalettesRight
@@ -998,7 +1052,7 @@ Intro_PlacePlayerSprite:
 	db 10 * TILE_WIDTH + 4,  9 * TILE_WIDTH, 2
 	db 10 * TILE_WIDTH + 4, 10 * TILE_WIDTH, 3
 
-Credits:
+MainMenuCredits:
 	call ClearTilemap
 
       ; Display text

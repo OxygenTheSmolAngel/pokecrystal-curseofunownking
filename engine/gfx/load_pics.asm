@@ -51,8 +51,11 @@ GetUnownLetter:
 GetMonFrontpic:
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
+	cp EGG
+	jr z, .valid_species
 	call IsAPokemon
 	ret c
+.valid_species
 	ldh a, [rWBK]
 	push af
 	call _GetFrontpic
@@ -118,6 +121,8 @@ _GetFrontpic:
 
 GetFrontpicPointer:
 	ld a, [wCurPartySpecies]
+	cp EGG
+	jr z, .egg
 	cp UNOWN
 	jr z, .unown
 	ld a, [wCurPartySpecies]
@@ -139,6 +144,10 @@ GetFrontpicPointer:
 	ld a, d
 	call GetFarWord
 	pop bc
+	ret
+.egg
+	ld b, BANK(UnusedEggPic)
+	ld hl, UnusedEggPic
 	ret
 
 GetAnimatedEnemyFrontpic:

@@ -100,6 +100,11 @@ RuinsOfAlphInnerChamberLastStatue:
     refreshscreen
     special SacrificeMewScript
     setval MEW
+	playsound SFX_SUPER_EFFECTIVE
+	special FlashBloodRed
+	special FlashBloodRed
+	special FlashBloodRedSlow
+	waitsfx
     special PlaySlowCry
     opentext
     writetext SacrificeMew
@@ -114,6 +119,11 @@ RuinsOfAlphInnerChamberLastStatue:
     refreshscreen
     special SacrificeCelebiScript
     setval CELEBI
+	playsound SFX_SUPER_EFFECTIVE
+	special FlashBloodRed
+	special FlashBloodRed
+	special FlashBloodRedSlow
+	waitsfx
     special PlaySlowCry
     opentext
     writetext SacrificeCelebi
@@ -128,6 +138,11 @@ RuinsOfAlphInnerChamberLastStatue:
     refreshscreen
     special SacrificeHoohScript
     setval HO_OH
+	playsound SFX_SUPER_EFFECTIVE
+	special FlashBloodRed
+	special FlashBloodRed
+	special FlashBloodRedSlow
+	waitsfx
     special PlaySlowCry
     opentext
     writetext SacrificeHo_oh
@@ -142,6 +157,11 @@ RuinsOfAlphInnerChamberLastStatue:
     refreshscreen
     special SacrificeLugiaScript
     setval LUGIA
+	playsound SFX_SUPER_EFFECTIVE
+	special FlashBloodRed
+	special FlashBloodRed
+	special FlashBloodRedSlow
+	waitsfx
     special PlaySlowCry
     opentext
     writetext SacrificeLugia
@@ -156,6 +176,11 @@ RuinsOfAlphInnerChamberLastStatue:
     refreshscreen
     special SacrificeMewtwoScript
     setval MEWTWO
+	playsound SFX_SUPER_EFFECTIVE
+	special FlashBloodRed
+	special FlashBloodRed
+	special FlashBloodRedSlow
+	waitsfx
     special PlaySlowCry
     opentext
     writetext SacrificeMewtwo
@@ -170,6 +195,11 @@ RuinsOfAlphInnerChamberLastStatue:
     refreshscreen
     special SacrificeSuicuneScript
     setval SUICUNE
+	playsound SFX_SUPER_EFFECTIVE
+	special FlashBloodRed
+	special FlashBloodRed
+	special FlashBloodRedSlow
+	waitsfx
     special PlaySlowCry
     opentext
     writetext SacrificeSuicune
@@ -177,6 +207,7 @@ RuinsOfAlphInnerChamberLastStatue:
     closetext
     special FadeOutMusic
 	special FadeOutToBlack
+	pause 10
     applymovement PLAYER, HideObjectMovement2
     pause 30
 	; Call assembly so the fourth sound will play
@@ -211,8 +242,6 @@ RuinsOfAlphInnerChamberLastStatue:
 	refreshmap
     waitsfx
     pause 15
-    cry UNOWNKING
-    pause 5
     opentext
     writetext SacrificeSuccess
     waitbutton
@@ -220,19 +249,6 @@ RuinsOfAlphInnerChamberLastStatue:
 	takeitem ESCAPE_ROPE
 	takeitem ESCAPE_ROPE, 1
 	takeitem ESCAPE_ROPE, 2
-    special FadeOutToBlack
-    applymovement PLAYER, HideObjectMovement2
-    pause 120
-    setval UNOWNKING
-    special SetCaughtMon
-    special SetSeenMon
-    pause 5
-    playsound SFX_POTION
-    setval UNOWNKING
-	reanchormap
-    special ShowPokedexEntry
-	closetext
-    applymovement PLAYER, ShowObjectMovement2
 	special RestartMapMusic
     end
 
