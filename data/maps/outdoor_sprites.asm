@@ -163,6 +163,7 @@ CherrygroveGroupSprites:
 	db SPRITE_BUG_CATCHER
 	db SPRITE_COOLTRAINER_F
 	; max 9 of 9 walking sprites
+	db SPRITE_UNOWN
 	db SPRITE_ROCK
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
@@ -307,6 +308,7 @@ DungeonsGroupSprites:
 	db SPRITE_SCIENTIST
 	db SPRITE_UNOWNKING
 	; 9 of max 9 walking sprites
+	db SPRITE_UNOWN
 	db SPRITE_ROCK
 	db SPRITE_GAMEBOY_KID
 	db SPRITE_GROWLITHE

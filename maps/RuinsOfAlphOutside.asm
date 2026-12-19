@@ -4,6 +4,7 @@
 	const RUINSOFALPHOUTSIDE_FISHER
 	const RUINSOFALPHOUTSIDE_YOUNGSTER2
 	const RUINSOFALPHOUTSIDE_YOUNGSTER3
+	const RUINSOFALPHOUTSIDE_UNOWN
 
 RuinsOfAlphOutside_MapScripts:
 	def_scene_scripts
@@ -97,6 +98,27 @@ RuinsOfAlphOutsideYoungster2Script:
 	waitbutton
 	closetext
 	turnobject RUINSOFALPHOUTSIDE_YOUNGSTER3, UP
+	end
+
+RuinsOfAlphOutsideUnownScript:
+	cry UNOWN
+	opentext
+	writetext RuinsOfAlphOutsideUnownText
+	yesorno
+	iffalse .No
+	writetext RuinsOfAlphOutsideUnownYesText
+	waitbutton
+	closetext
+	playsound SFX_WARP_TO
+	special FadeOutToWhite
+	waitsfx
+	warp NEW_BARK_TOWN, 13, 6
+	end
+
+.No:
+	writetext RuinsOfAlphOutsideUnownNoText
+	waitbutton
+	closetext
 	end
 
 TrainerPsychicNathan:
@@ -285,6 +307,25 @@ RuinsOfAlphOutsideYoungster2Text:
 	line "message!"
 	done
 
+RuinsOfAlphOutsideUnownText:
+	text "The UNOWN seems"
+	line "to want to take"
+	cont "you to"
+	cont "NEW BARK TOWN."
+
+	para "Go with it?"
+	done
+
+RuinsOfAlphOutsideUnownYesText:
+	text "The UNOWN hums"
+	line "softly…"
+	done
+
+RuinsOfAlphOutsideUnownNoText:
+	text "The UNOWN looks"
+	line "disappointed."
+	done
+
 RuinsOfAlphOutside_MapEvents:
 	db 0, 0 ; filler
 
@@ -323,3 +364,4 @@ RuinsOfAlphOutside_MapEvents:
 	object_event 14,  8, SPRITE_ROCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RoadblockRockScript, EVENT_UNOWNKING_ROADBLOCKS
 	object_event  6, 20, SPRITE_ROCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RoadblockRockScript, EVENT_UNOWNKING_ROADBLOCKS
 	object_event  2, 18, SPRITE_ROCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RoadblockRockScript, EVENT_UNOWNKING_ROADBLOCKS
+	object_event 13, 14, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideUnownScript, EVENT_UNOWNKING_ROADBLOCKS

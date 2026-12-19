@@ -8,6 +8,7 @@
 	const ROUTE27_POKE_BALL1
 	const ROUTE27_POKE_BALL2
 	const ROUTE27_FISHER
+	const ROUTE27_UNOWN
 
 Route27_MapScripts:
 	def_scene_scripts
@@ -56,6 +57,27 @@ FirstStepIntoKantoScene_Continue:
 
 Route27FisherScript:
 	jumptextfaceplayer Route27FisherText
+
+Route27UnownScript:
+	cry UNOWN
+	opentext
+	writetext Route27UnownText
+	yesorno
+	iffalse .No
+	writetext Route27UnownYesText
+	waitbutton
+	closetext
+	playsound SFX_WARP_TO
+	special FadeOutToWhite
+	waitsfx
+	warp PALLET_TOWN, 12, 12
+	end
+
+.No:
+	writetext Route27UnownNoText
+	waitbutton
+	closetext
+	end
 
 TrainerPsychicGilbert:
 	trainer PSYCHIC_T, GILBERT, EVENT_BEAT_PSYCHIC_GILBERT, PsychicGilbertSeenText, PsychicGilbertBeatenText, 0, .Script
@@ -325,6 +347,25 @@ Route27FisherStepLeftOnceMovement:
 	step LEFT
 	step_end
 
+Route27UnownText:
+	text "The UNOWN seems"
+	line "to want to take"
+	cont "you to"
+	cont "PALLET TOWN."
+
+	para "Go with it?"
+	done
+
+Route27UnownYesText:
+	text "The UNOWN hums"
+	line "softly…"
+	done
+
+Route27UnownNoText:
+	text "The UNOWN looks"
+	line "disappointed."
+	done
+
 Route27FisherHeyText:
 	text "Hey!"
 	done
@@ -501,3 +542,4 @@ Route27_MapEvents:
 	object_event 60, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route27TMSolarbeam, EVENT_ROUTE_27_TM_SOLARBEAM
 	object_event 53, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route27RareCandy, EVENT_ROUTE_27_RARE_CANDY
 	object_event 21, 10, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 3, Route27FisherScript, EVENT_UNOWNKING_AWAKENING
+	object_event 75,  6, SPRITE_UNOWN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route27UnownScript, EVENT_UNOWNKING_ROADBLOCKS
