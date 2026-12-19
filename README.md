@@ -7,6 +7,10 @@
 This ROM Hack is a somewhat faithful recreation of the Curse of the Unown King creepypasta, with some creative liberties taken to make the experience a bit more fresh for those who've read the creepypasta before.
 The base game itself is left as is, with the new content put on top of it. So you can basically play this as if it was a normal completed save file of Crystal or go for the main content hidden from plain sight. The choice is yours!
 
+The new update marks this ROM Hack as a submission for the LuigiKid EXV Challenge. #LuigikidEXVChallenge
+
+WARNING: This hack features a few cases of red flashing lights. If you're epiletic or are sensitive to flashing lights, please be careful. The flashing lights are prevalent in the Ruins of Alph sacrifice event, and one instance in the secret ending.
+
 ## Features
 - Main content hidden in the game, but still accessible ***(Use the photos inside the provided ZIP file as a guide.)***
 
