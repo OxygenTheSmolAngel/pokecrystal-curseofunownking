@@ -1767,6 +1767,35 @@ RuinsOfAlphResearchCenterUnownKingVolume3Text::
 	para "..."
 	done
 
+_FlashingLightsWarningText::
+	text "WARNING!"
+
+	para "This ROM Hack"
+	line "has a few"
+	cont "instances of"
+	cont "flashing"
+	cont "lights."
+
+	para "If you have"
+	line "epilepsy or"
+	cont "are sensitive"
+	cont "to flashing"
+	cont "lights..."
+
+	para "One instance is"
+	line "in a story"
+	cont "scene."
+
+	para "And the other"
+	line "is near the end."
+
+	para "Please, play"
+	line "with caution."
+
+	para "Enjoy the hack!"
+	line "        -Oxygen"
+	done
+
 _CreditsText::
 	text "Pokémon: Curse of"
 	line "the Unown King GSC"

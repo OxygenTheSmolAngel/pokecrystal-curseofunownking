@@ -372,8 +372,19 @@ ClearTilemapEtc:
 	ret
 
 MainMenu_NewGame:
+	farcall CheckVanillaMode
+	ld a, [wScriptVar]
+	and a
+	jr nz, .vanilla
+	ld hl, FlashingLightsWarningText
+	call PrintText
+.vanilla
 	farcall NewGame
 	ret
+
+FlashingLightsWarningText:
+	text_far _FlashingLightsWarningText
+	text_end
 
 MainMenu_Option:
 	farcall Option
