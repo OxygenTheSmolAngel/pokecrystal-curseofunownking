@@ -78,8 +78,7 @@ To conclude this long yapping, I have a message: AI may be able to take our jobs
 Whether you get the ZIP file from the GitHub or the Pokecommunity thread, the process to patch a legal ROM of Pokémon Crystal is the same:
 
 - Ensure you have the ROM you want to patch (Pokémon Crystal [V1.0])
-
-
+- Use a ROM patcher to apply the patch in the ZIP file to your base ROM. (Either an online patcher or FLIPS (https://www.romhacking.net/utilities/704/) )
 - Save the patched ROM anywhere where you can easily find it, and you're done! Now you can play this hack on the emulator of your choice.
 
 ## Credits
