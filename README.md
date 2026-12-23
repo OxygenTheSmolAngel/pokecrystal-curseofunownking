@@ -95,6 +95,8 @@ Whether you get the ZIP file from the GitHub or the Pokecommunity thread, the pr
     
 - Unown King design inspired by: [ScorchVX](https://x.com/ScorchVx) and their design for the Unown King
 
+- Unown King sprites by: NiroMcMuffin
+
 - [Vs. Unown King](https://youtu.be/5Mm3nl1tEQU?si=cG9UYpDgEFhE_JU6) track arranged from: [FNF: Unown King's Curse - Liberation (Composed by Corn_Yumi)](https://youtu.be/Msv0RUMqo5Q?si=EA-iQ6WCm0AcavFS)
 
 - [Battle! Ho-Oh](https://pigu-a.bandcamp.com/album/pok-mon-anniversary-crystal-pigus-arranges) and [Battle! Lugia](https://pigu-a.bandcamp.com/album/pok-mon-anniversary-crystal-pigus-arranges) from Pokémon HG/SS, demixed by Pigu

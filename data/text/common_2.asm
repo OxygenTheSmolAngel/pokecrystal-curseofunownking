@@ -1829,6 +1829,10 @@ _CreditsText::
 	cont "for the Unown"
 	cont "King."
 
+	para "Unown King"
+	line "sprites by:"
+	cont "NiroMcMuffin."
+
 	para "'Vs. Unown King'"
 	line "track arranged"
 	cont "from:"
